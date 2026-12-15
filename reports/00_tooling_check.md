@@ -21,7 +21,7 @@ Post-processing in `pii_ner.py` (lowercasing, word-level decoding, suffix trimmi
 
 ### Smoke test (13 hand-written sentences; NOT an evaluation, one run, made-up values)
 
-Script: `scripts/00_pii_smoke.py`. The IBAN passes mod-97 and the card passes Luhn (both checked in the script). The FIN `5ARB7K2`, ID and VÖEN values are made up.
+Script: a one-off smoke script (not included). The IBAN passes mod-97 and the card passes Luhn (both checked in the script). The FIN `5ARB7K2`, ID and VÖEN values are made up.
 
 | Sentence content | v4 detections |
 |---|---|

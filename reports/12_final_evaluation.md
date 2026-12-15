@@ -1,6 +1,6 @@
 # Final Evaluation Report
 
-Codes used below (`v5`, `G5_tuned`, `M5`, `PostProc`, `OOG`) are explained in [`README.md`](README.md).
+Codes used below (`v5`, `G5_tuned`, `M5`, `PostProc`, `OOG`) are explained in [`reports/README.md`](README.md).
 
 > **Evaluation status (multi-pass disclosure):** `data/oog/texts.jsonl` and `data/gen2/test.jsonl` have been evaluated across multiple iterations (v2 eval, v3 GLiNER and mDeBERTa, v4 GLiNER, recall-eval, and v5), and v3 added OOG-style text families after v2 missed the OOG gate (`6.94%`). Accordingly, neither set is a virgin one-time test; `OOG` should be treated as a semi-dev benchmark. In addition, `OOG` currently has a **single-model annotation** (the pre-registered second independent annotation has not yet been performed).
 
@@ -85,7 +85,7 @@ Pre-registered **per-label** gates (`reports/05b_full_label_prereg.md`): every `
 | `M5` (mDeBERTa v5) | PyTorch CPU | 109.3 ms / 122.2 ms | 243.8 ms / 256.0 ms |
 | `M5` (mDeBERTa v5, `337.77 MB`) | Python `onnxruntime` INT8 CPU | **29.4 ms / 35.4 ms** | **181.6 ms / 196.5 ms** |
 
-> **Quantization note:** Dynamic INT8 quantization (`QInt8`) on GLiNER (`mDeBERTa-v3` backbone inside `gliner`) degraded accuracy on `oog_dev` (`94.69%` leak), so **ONNX FP32 (`model.onnx`)** is used for GLiNER CPU deployment (matching PyTorch predictions while cutting 10-word CPU latency by 3.0x).
+> **Quantisation note:** Dynamic INT8 quantisation (`QInt8`) on GLiNER (`mDeBERTa-v3` backbone inside `gliner`) degraded accuracy on `oog_dev` (`94.69%` leak), so **ONNX FP32 (`model.onnx`)** is used for GLiNER CPU deployment (matching PyTorch predictions while cutting 10-word CPU latency by 3.0x).
 
 ## 6. Known Limits & Follow-Up
 
@@ -93,5 +93,5 @@ Pre-registered **per-label** gates (`reports/05b_full_label_prereg.md`): every `
 - **Name overlap:** `83%` (`180/216`) of OOG person-name spans appear in `train_v5.jsonl` (unseen texts, familiar names). `gen2/test.jsonl` also shares name pools with v5 by design.
 - **Single-annotator OOG:** `data/oog/texts.jsonl` was annotated by one model; the pre-registered second independent annotation is still pending.
 - **Single-model per-label gaps:** Only the ensemble passes every pre-registered per-label gate on `gen2/test`. `G5_tuned + PostProc` fails `BANKACCOUNT` (`79.35%`) and `VEHICLEPLATE` (`91.76%`) and flags `33.1%` of PII-free `gen2/test` docs (`188` spans); `M5_50 + PostProc` fails `VEHICLEPLATE` (`93.41%`) and `BUILDINGNUM` (`89.45%`).
-- **Real-document identifiers & OCR:** `OOG` contains no structured identifiers; `v1_test` OCR conditions (`C1`, `C4`, `C5s`) were not cached locally (`gt__C0` only; OCR-degraded v5 leakage is `not measured`).
+- **Real-document identifiers & OCR:** `OOG` contains no structured identifiers; OCR-degraded text was not evaluated in this report (leakage on OCR-degraded text is `not measured`).
 - **Next steps (v6):** see the Roadmap in `README.md` (distillation into standalone GLiNER v6 + `BANKACCOUNT`/`VEHICLEPLATE` recall fixes + `pii_free` FP reduction + second OOG annotation).

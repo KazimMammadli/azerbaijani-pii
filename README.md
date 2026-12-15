@@ -68,14 +68,15 @@ Case 6 is a known miss: in a nominative news sentence the first public figure st
 4. **Leakage metric** (`src/leak/`): per-span share of personal data left visible, with document bootstrap CIs,
    plus the share of neutral text masked by mistake.
 
-Deployment target: Python + ONNX Runtime, FP32 (INT8 quantisation broke the model). An `mDeBERTa` token classifier
+Deployment target: Python + ONNX Runtime, FP32. Dynamic INT8 quantisation broke the GLiNER model (it leaked 94.69% of
+names on `oog_dev`); the mDeBERTa baseline works in INT8. An `mDeBERTa` token classifier
 and a two-model ensemble were evaluated for comparison; the ensemble is the only system that passes every
 pre-registered per-label gate on synthetic data, but it is not deployed.
 
 ## Limitations
 
 - Real-document quality is measured only for person names, on a reused set with familiar names and one annotator.
-- The single-model system misses the pre-registered recall gate for `BANKACCOUNT` (79%) and `VEHICLEPLATE` (92%)
+- The full system misses the pre-registered recall gate for `BANKACCOUNT` (79%) and `VEHICLEPLATE` (92%)
   on synthetic data, and flags a false span in 33% of PII-free synthetic documents.
 - Tested only on clean typed text, not on text extracted from scanned documents (OCR), where letter errors are
   common. Azerbaijani only.
@@ -99,13 +100,15 @@ More in [`MODEL_CARD.md`](MODEL_CARD.md#limitations).
 | `src/redact/` | Rule layer, rule redactors, look-alike letter folding |
 | `src/leak/` | Leakage metric and report tables |
 | `src/generator/` | First-generation document generator (morphology helpers reused by `src/gen2/`) |
-| `scripts/` | Numbered pipeline stages: `11` training data, `13` final evaluation, `14` ONNX export, `15` strict re-score |
+| `scripts/` | Stages numbered in the order of the work; the final method uses `11` (training data), `13` (evaluation), `14` (ONNX export) and `15` (strict re-score). Full list in [`reports/README.md`](reports/README.md) |
 | `kaggle/` | Kaggle bundling code and the training and evaluation kernels |
 | `reports/` | Numbered study reports, see [`reports/README.md`](reports/README.md) |
 | `data/eval/`, `data/gen2*/` | Evaluation summaries, build statistics and checksums (no dataset files) |
 | `tests/` | Unit and regression tests |
 
 ## Running the code
+
+The code is tested on Python 3.11.
 
 ```bash
 pip install -r requirements.txt
@@ -133,6 +136,12 @@ The project started as retrieval over scanned Azerbaijani documents (internal co
 Kaggle kernel and dataset names). An early study of PII leakage through OCR showed that existing Azerbaijani PII
 detectors miss many names, and the focus moved to building the PII tagger itself. That OCR study is not part of this
 repository.
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button for it).
+
+Contact: open a GitHub issue.
 
 ## Licence
 

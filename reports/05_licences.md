@@ -4,7 +4,7 @@
 
 **Goal being checked:** fine-tune a base model for an Azerbaijani PII tagger, use it commercially in production, and publish the fine-tuned weights under a permissive licence (Apache-2.0 or MIT).
 
-**Method.** Everything was read with `curl` (generic user agent, public pages only, no login, no weights downloaded): Hugging Face model and dataset READMEs (`raw/main/README.md`), the Hub metadata (`/api/models/<id>`, `/api/datasets/<id>`), commit history (`/commits/main`) and the README at old commits, `config.json` files, GitHub `LICENSE` files, the GLiNER paper (arXiv 2311.08526), the CC BY 4.0 legal code, and the Wikimedia Terms of Use. One 1.5 KB byte range of `urchade/pile-mistral-v0.1/data.json` was read to see what the texts look like. Local files read: `~/Projects/az-ner/models/final/az-ner-xlmr/MODEL_CARD.md`, the azWikiNER `README.md`/`CITATION.bib`, and the az-ner and az-rag internal project notes and reports.
+**Method.** Everything was read with `curl` (generic user agent, public pages only, no login, no weights downloaded): Hugging Face model and dataset READMEs (`raw/main/README.md`), the Hub metadata (`/api/models/<id>`, `/api/datasets/<id>`), commit history (`/commits/main`) and the README at old commits, `config.json` files, GitHub `LICENSE` files, the GLiNER paper (arXiv 2311.08526), the CC BY 4.0 legal code, and the Wikimedia Terms of Use. One 1.5 KB byte range of `urchade/pile-mistral-v0.1/data.json` was read to see what the texts look like. Local files read: the `MODEL_CARD.md` of the private `az-ner` checkpoint, the azWikiNER `README.md`/`CITATION.bib`, and the az-ner and az-rag internal project notes and reports.
 
 ---
 
@@ -19,7 +19,7 @@
 | 5 | `LocalDoc/private_ner_azerbaijani_v2` | CC-BY-4.0 | same: end of README has a "CC BY 4.0 License - What It Allows" section | **OK with attribution** (CC BY credit; base is XLM-R, so the MIT notice too) |
 | 6 | `LocalDoc/pii-ner-azerbaijani-v3` | **MIT** | **contradiction:** table row "License: MIT", but the README ends with a "CC BY 4.0 License - What It Allows" section | **OK with attribution** if both sets of notices are kept; **unclear** which licence the author means (section 2.1) |
 | 7 | `LocalDoc/pii-ner-azerbaijani-v4` | CC-BY-NC-4.0 | README header says the same; no licence sentence in the body; model files include `pii_ner.py`, `lexicon.json`, `trim_rules*.json` with no separate licence | **Evaluation only** |
-| 8 | `az-ner-xlmr` (own model, `~/Projects/az-ner/models/final/az-ner-xlmr`) | none (local model card has no licence field) | MODEL_CARD names data "azWikiNER 1.0.0 ... CC BY-SA 4.0"; azWikiNER README says CC BY-SA 4.0 but the Zenodo record says CC BY 4.0 | **Unclear** (share-alike data of conflicting provenance; section 2.2) |
+| 8 | `az-ner-xlmr` (own model, a private `az-ner` checkpoint) | none (local model card has no licence field) | MODEL_CARD names data "azWikiNER 1.0.0 ... CC BY-SA 4.0"; azWikiNER README says CC BY-SA 4.0 but the Zenodo record says CC BY 4.0 | **Unclear** (share-alike data of conflicting provenance; section 2.2) |
 
 Auxiliary items (not base models, but they decide the chain):
 

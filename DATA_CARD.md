@@ -18,7 +18,8 @@ source_datasets:
 This card describes how the training and evaluation data of the current PII redactor are produced. **The JSONL training
 datasets are not distributed, and neither are the name lists, the first-generation synthetic corpus or the source
 lists of the real-text evaluation sets.** What is in this repository: the generator code, build statistics and
-checksums. Model weights are not released either. See [`MODEL_CARD.md`](MODEL_CARD.md).
+checksums. Model weights are not released either. See [`MODEL_CARD.md`](MODEL_CARD.md). The CC BY 4.0 licence in the
+front matter applies to the text of this card only; no data is released under it.
 
 ## 1. Why the datasets are not distributed
 
@@ -112,8 +113,10 @@ upper 7.9%, lower 6.2%.
 | OOG-style prose families | 3,500 | `customer_chat`, `email_thread`, `news_mention`, `medical_note`, `freeform_complaint`, 700 each |
 | Capitalised PII-free hard negatives | 450 | |
 
-These rows come from two earlier rounds: the base rows (first table row) and a later addition (the next two rows). The OOG-style families were added in the later round, after the model trained on the base rows missed the OOG gate. OOG is the set of 36 real Azerbaijani texts (216 person-name spans) used as the real-text test set; see section 5. This is one reason OOG is treated as
-a reused benchmark and not a held-out test (see section 5).
+These rows come from two earlier rounds: the base rows (first table row) and a later addition (the next two rows). The
+OOG-style families were added in the later round, after the model trained on the base rows missed the OOG gate. OOG is
+the set of 36 real Azerbaijani texts (216 person-name spans) used as the real-text test set. This is one reason OOG is
+treated as a reused benchmark and not a held-out test (see section 5).
 
 ### 3.4 External rows: `LocalDoc/pii_ner_azerbaijani_extended`
 
@@ -140,8 +143,10 @@ repository; their sizes were:
 | `eponyms.csv` | 793 | Hand-written Azerbaijani and international eponyms (toponyms, organisations, works, awards) |
 
 Refetching from Wikidata can change the lists.
-Because the current training set includes all project name pools, `gen2/test` (the held-out synthetic test documents, see section 5) is no longer an unseen-name test, and 83% of OOG person-name
-spans (180 of 216) appear as labelled names in the current training data.
+
+Because the current training set includes all project name pools, `gen2/test` (the held-out synthetic test documents,
+see section 5) is no longer an unseen-name test, and 83% of OOG person-name spans (180 of 216) appear as labelled names
+in the current training data.
 
 ## 5. Evaluation sets
 
@@ -153,7 +158,7 @@ spans (180 of 216) appear as labelled names in the current training data.
 | OOG-dev | 143 documents | Development counterpart of OOG. **Not distributed**, nor its source list. Annotation process in `reports/06_oog_dev_adjudication.md` (double annotation, adjudicated) |
 
 OOG caveats: single-model annotation (second annotation pending); evaluated 5+ times across successive model rounds, so it is a
-reused semi-development benchmark; contains no structured identifiers. OOG-dev was used for post-processor selection.
+reused semi-development benchmark; contains no structured identifiers. OOG-dev was used for rule-layer selection.
 Training data has zero text, URL and 8-gram overlap with OOG (checked by `scripts/11_check_dataset.py`).
 
 ## 6. Rebuilding the training data
@@ -184,7 +189,7 @@ snapshot or refetched Wikidata lists may give a different digest.
 
 ## 8. Licences
 
-- Reports and this card: CC BY 4.0.
+- Reports and the text of this card: CC BY 4.0. No dataset is released under it.
 - Code: PolyForm Noncommercial 1.0.0 ([`LICENSE.md`](LICENSE.md)).
 - Any dataset rebuilt from the LocalDoc rows is a CC BY 4.0 derivative and needs attribution to LocalDoc.
 - Wikidata content: CC0. Other third-party notices: [`NOTICE`](NOTICE).

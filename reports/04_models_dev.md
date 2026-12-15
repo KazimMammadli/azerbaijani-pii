@@ -27,15 +27,15 @@ Systems. Single: R3 (LocalDoc v4 with its own post-processing), R2 (the author's
 
 ## Licences and downloads
 
-Read from each model page's README (the `license:` field of the front matter and the licence text in the body), section J. Findings that matter: v2 is CC-BY-4.0 in both places; **v3 says MIT in the metadata and in its table, but the licence text at the end of its README is the CC BY 4.0 explanation** (a contradiction on the page itself); GLiNER `gliner_multi-v2.1` is apache-2.0 (its README table lists the earlier `gliner_multi` release as cc-by-nc-4.0; the licence of its training data `urchade/pile-mistral-v0.1` was not checked here); **v4 (R3) is cc-by-nc-4.0**, which matters for any use beyond research; az-ner's MODEL_CARD has no licence field (training data azWikiNER, CC BY-SA 4.0 per the card). Downloaded into the default Hugging Face hub cache: `LocalDoc/private_ner_azerbaijani_v2` 1.127 GB (weights 1.110 GB), `LocalDoc/pii-ner-azerbaijani-v3` 0.289 GB, `urchade/gliner_multi-v2.1` 1.156 GB (safetensors only, the duplicate `pytorch_model.bin` of 1.16 GB was not fetched); in addition 4.2 MB of config and tokenizer files of `microsoft/mdeberta-v3-base` (MIT), which the `gliner` package needs to build the model (the weights of that backbone were not downloaded). The cache grew by 2.58 GB in total. The `gliner` package (0.2.30) is installed in a separate venv `~/.venvs/gliner` (system site packages of the conda env `aiml`, plus `gliner` and `sentencepiece` 0.2.1; the existing `~/.venvs/ortgpu` and `ocrtest` were not changed). Inference ran locally on the RTX 3060 Laptop (small models, 90 pages): the allowed local exception to the Kaggle-first rule.
+Read from each model page's README (the `license:` field of the front matter and the licence text in the body), section J. Findings that matter: v2 is CC-BY-4.0 in both places; **v3 says MIT in the metadata and in its table, but the licence text at the end of its README is the CC BY 4.0 explanation** (a contradiction on the page itself); GLiNER `gliner_multi-v2.1` is apache-2.0 (its README table lists the earlier `gliner_multi` release as cc-by-nc-4.0; the licence of its training data `urchade/pile-mistral-v0.1` was not checked here); **v4 (R3) is cc-by-nc-4.0**, which matters for any use beyond research; az-ner's MODEL_CARD has no licence field (training data azWikiNER, CC BY-SA 4.0 per the card). Downloaded into the default Hugging Face hub cache: `LocalDoc/private_ner_azerbaijani_v2` 1.127 GB (weights 1.110 GB), `LocalDoc/pii-ner-azerbaijani-v3` 0.289 GB, `urchade/gliner_multi-v2.1` 1.156 GB (safetensors only, the duplicate `pytorch_model.bin` of 1.16 GB was not fetched); in addition 4.2 MB of config and tokenizer files of `microsoft/mdeberta-v3-base` (MIT), which the `gliner` package needs to build the model (the weights of that backbone were not downloaded). The cache grew by 2.58 GB in total. The `gliner` package (0.2.30) is installed in a separate virtual environment (named `gliner`; system site packages of the conda env `aiml`, plus `gliner` and `sentencepiece` 0.2.1; the existing `ortgpu` and `ocrtest` environments were not changed). Inference ran locally on the RTX 3060 Laptop (small models, 90 pages): the allowed local exception to the Kaggle-first rule.
 
 ## Reproduce
 
 ```bash
-systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 ~/.venvs/gliner/bin/python scripts/05_models_dev.py   # run + report (dev only)
-~/.venvs/gliner/bin/python scripts/05_models_dev.py --report-only                                                      # rebuild the tables
-~/.venvs/ortgpu/bin/python -m pytest -o addopts="" -q -p no:warnings -m "not slow" tests                                # fast suite
-~/.venvs/gliner/bin/python -m pytest -o addopts="" -q -m slow tests/test_redact_localdoc.py tests/test_redact_zeroshot.py   # needs the cached models
+python scripts/05_models_dev.py   # run + report (dev only)
+python scripts/05_models_dev.py --report-only                                                      # rebuild the tables
+python -m pytest -o addopts="" -q -p no:warnings -m "not slow" tests                                # fast suite
+python -m pytest -o addopts="" -q -m slow tests/test_redact_localdoc.py tests/test_redact_zeroshot.py   # needs the cached models
 ```
 
 <!-- GENERATED:BEGIN (scripts/05_models_dev.py; do not edit by hand) -->
@@ -555,7 +555,7 @@ Licence as written on each model page (the `license:` field of the README front 
 
 * `FacebookAI/xlm-roberta-base` snapshot `e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`: model.safetensors sha256 `6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb`, sentencepiece.bpe.model sha256 `cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865`, tokenizer.json sha256 `a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c`
 
-* az-ner checkpoint `~/Projects/az-ner/models/final/az-ner-xlmr`: weights sha256 `7692151e2ba4f73f27bbc07ba8076d46874f4d5beb6fd96506c3b8c7dfc0be2a`.
+* a private `az-ner` checkpoint: weights sha256 `7692151e2ba4f73f27bbc07ba8076d46874f4d5beb6fd96506c3b8c7dfc0be2a`.
 
 GLiNER label strings (position = canonical label):
 

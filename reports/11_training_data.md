@@ -1,6 +1,6 @@
 # Training Data Report (final round)
 
-Codes used below (`v2` to `v5` = training rounds) are explained in [`README.md`](README.md).
+Codes used below (`v2` to `v5` = training rounds) are explained in [`reports/README.md`](README.md).
 
 ## 1. Overview
 

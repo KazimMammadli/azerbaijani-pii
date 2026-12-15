@@ -28,7 +28,7 @@ Date: 2026-12-09. **Dev split only, first measurement, not a final result.** Que
 ## Reproduce
 
 ```bash
-systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/05_azner_dev.py       # run + report (dev only)
+python scripts/05_azner_dev.py       # run + report (dev only)
 python scripts/05_azner_dev.py --report-only                                                           # rebuild the tables
 python -m pytest -o addopts="" -q -p no:warnings -m "not slow" tests/test_redact_azner.py             # fast tests
 python -m pytest -o addopts="" -q -m slow tests/test_redact_azner.py                                   # needs the az-ner checkpoint
@@ -572,6 +572,6 @@ Exact case-folded token match against the 4388 distinct PER tokens of az-ner's t
 
 ### L. Provenance
 
-az-ner checkpoint: `~/Projects/az-ner/models/final/az-ner-xlmr`; weights sha256 `7692151e2ba4f73f27bbc07ba8076d46874f4d5beb6fd96506c3b8c7dfc0be2a`; config sha256 `4e5d9687fd503adf28c3341d16d7e4805675eea705cf4ed2bd97231e38022b94`; `src/redact/azner.py` sha256 `c96853717e8803d63d07a4abf5f4bc586f96491a9bbe83fffffd1d84733befd9`.
+az-ner checkpoint: a private `az-ner` checkpoint; weights sha256 `7692151e2ba4f73f27bbc07ba8076d46874f4d5beb6fd96506c3b8c7dfc0be2a`; config sha256 `4e5d9687fd503adf28c3341d16d7e4805675eea705cf4ed2bd97231e38022b94`; `src/redact/azner.py` sha256 `c96853717e8803d63d07a4abf5f4bc586f96491a9bbe83fffffd1d84733befd9`.
 
 <!-- GENERATED:END -->

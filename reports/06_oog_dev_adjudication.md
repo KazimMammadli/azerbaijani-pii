@@ -1,6 +1,6 @@
 # OOG-dev: collection, double annotation and adjudication
 
-OOG-dev is a real-text PII validation set for system selection. The frozen OOG set (`reports/05_oog_set.md`) stays a one-time test. Guide: `reports/06_oog_dev_guide.md`. Manifest (no text): `reports/06_oog_dev_manifest.json`. Texts: `data/oog_dev/texts.jsonl` (git-ignored).
+OOG-dev is a real-text PII validation set for system selection. The frozen OOG set (`reports/05_oog_set.md`) stays a one-time test. Guide: `reports/06_oog_dev_guide.md`. Manifest (no text): `reports/06_oog_dev_manifest.json` (not distributed). Texts: `data/oog_dev/texts.jsonl` (git-ignored, not distributed).
 
 ## Collection
 
@@ -22,7 +22,7 @@ OOG-dev is a real-text PII validation set for system selection. The frozen OOG s
 
 ## Adjudication
 
-The adjudicator is a third model pass. Decisions are encoded in `data/oog_dev/adjudicate.py`.
+The adjudicator is a third model pass. Decisions are encoded in `data/oog_dev/adjudicate.py` (not distributed).
 
 - **Spans both annotators agree on** are kept as they are.
 - **PII spans only one annotator gave** are rejected unless accepted one by one. 112 such items were reviewed by hand. The rules applied:

@@ -6,7 +6,7 @@ All numbers below were computed by `scripts/05_build_oog_check.py` (`--tables`) 
 
 ## 1. What is in the set
 
-36 real Azerbaijani (Latin script) excerpts, stored only in `data/oog/texts.jsonl` (git-ignored, internal evaluation use). Tracked files: `reports/05_oog_manifest.json` (ids, families, source URLs, domains, hashes, span counts, no text), this report, `scripts/05_build_oog_check.py`, `tests/test_oog_set.py`.
+36 real Azerbaijani (Latin script) excerpts, stored only in `data/oog/texts.jsonl` (git-ignored, internal evaluation use, not distributed). Tracked files in the private project (the manifest is not distributed here): `reports/05_oog_manifest.json` (ids, families, source URLs, domains, hashes, span counts, no text), this report, `scripts/05_build_oog_check.py`, `tests/test_oog_set.py`.
 
 Families and id ranges: news oog_001 to oog_013, sample_doc oog_014 to oog_025, pii_free oog_026 to oog_033, hard_negative oog_034 to oog_036.
 

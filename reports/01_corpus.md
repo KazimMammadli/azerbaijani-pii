@@ -32,7 +32,7 @@ Totals: **200 documents, 299 pages, 8,641 entity mentions** (dev 60 docs / 90 pa
 
 Pages per document: application 31x1 + 9x2; certificate 40x1; employment_contract 36x2 + 4x3; loan_extract 40x2; power_of_attorney 34x1 + 6x2.
 
-The five types are an employment contract, a loan agreement extract, an application to a state body, an employer certificate and a power of attorney. No real institution, bank, company, logo or person is used (section 8). The Azerbaijani prose was written by the assistant and has not been reviewed by a native speaker.
+The five types are an employment contract, a loan agreement extract, an application to a state body, an employer certificate and a power of attorney. No real institution, bank, company, logo or person is used (section 8). The Azerbaijani prose was written with a large language model (LLM) and has not been reviewed by a native speaker.
 
 ## 2. Templates and fonts
 
@@ -56,11 +56,11 @@ Page layout is deterministic: block heights are estimated per template, units (h
 
 ## 3. Names: pools, orthography, split, diacritic balance
 
-**Honest provenance.** The 186 CC0 names are too few for a three-way split (reports/00_tooling_check.md). The given names and surname stems were compiled by the assistant from general knowledge, are marked `source="compiled"`, are **not verified against an official register**, and the author is asked to spot-check them (`name_pools.json` is the review file). Native-speaker review of the suffix choices (-ov vs -ev vs -yev, -zadə, -li) and of the case-suffix output is pending.
+**Honest provenance.** The 186 CC0 names are too few for a three-way split (reports/00_tooling_check.md). The given names and surname stems were compiled with a large language model (LLM) from general knowledge, are marked `source="compiled"`, are **not verified against an official register**, and the author is asked to spot-check them (`name_pools.json` is the review file). Native-speaker review of the suffix choices (-ov vs -ev vs -yev, -zadə, -li) and of the case-suffix output is pending.
 
 Construction (`src/generator/names.py`):
 
-1. **Orthography.** Every name has `name_orthography`: `native`, `russified` (Russian-style Latin spelling of a native name, e.g. Lala, Madina, Lamiya, Sarvan, Gabil) or `foreign` (e.g. Diana, Elina, Svetlana, Roza). Only `native` names enter the pools, both pools alike; 39 names were excluded (listed in `name_pools.json -> dropped.non_native`). Native spellings replaced the Latinised ones (Sərvan, Qabil, Cəmal, Yaqublu). The labels are the assistant's judgment. `Balaş` (gender mismatch seen in a loan document) was removed.
+1. **Orthography.** Every name has `name_orthography`: `native`, `russified` (Russian-style Latin spelling of a native name, e.g. Lala, Madina, Lamiya, Sarvan, Gabil) or `foreign` (e.g. Diana, Elina, Svetlana, Roza). Only `native` names enter the pools, both pools alike; 39 names were excluded (listed in `name_pools.json -> dropped.non_native`). Native spellings replaced the Latinised ones (Sərvan, Qabil, Cəmal, Yaqublu). The labels are LLM judgments. `Balaş` (gender mismatch seen in a loan document) was removed.
 2. Normalization = lowercase, `İ->i`, then `ə->e ı->i ğ->g ş->s ç->c ö->o ü->u`.
 3. **Collision rule on full inflected-form sets.** For every given name and surname stem the set of normalized forms (base, and all five case forms under both vowel-harmony classes, for both genders of the surname) is built. A name is dropped if its set intersects the held-out CC0 form set or the document vocabulary (every string constant of `content.py` and `lexicon.py`, so names equal to ordinary words such as Dövlət, Gəncə, Azadlıq, Baxış are excluded); 82 were dropped. After the pool split, docs-pool names whose forms intersect a pool-B form are dropped too (7). Result: the form sets of pool A, pool B and held-out CC0 are pairwise empty (asserted in `tests/test_names.py`).
 4. **Stratified split.** Inside each stratum (given names: gender x has-diacritic; stems: has-diacritic) atoms are sorted by `sha256("az-rag-name-split-v1:" + normalized atom)` and alternate A, B, A, ...; a given name and a stem with the same normalized form land in the same pool. The assignment depends only on the name lists, not on the global seed.
@@ -193,7 +193,7 @@ Document-level split, stratified by doc_type: per type, ids are shuffled with a 
 ## 9. Limitations
 
 - **Easier than real data.** Clean rendered text, one language, few layouts, formulaic sentences, names from a compiled list of common names, no handwriting, stamps, tables or scan noise. Scores here are an upper bound for real scans; step 3 adds degradations, and C5 phone photos are the reality check.
-- Names are assistant-compiled and unverified, including the `name_orthography` labels; case-suffix output keeps a final `k`/`q` unsoftened, which may not match standard orthography for every name.
+- Names are LLM-compiled and unverified, including the `name_orthography` labels; case-suffix output keeps a final `k`/`q` unsoftened, which may not match standard orthography for every name.
 - Small pools: 123 surname stems and 14 plain female given names in the docs pool; names repeat across documents (test: 146 distinct given names for 331 persons, 4 repeated full names).
 - The 50% target is met for the base-form mention set and for persons; the inflected and capitalised mentions are slightly below 50% and are not targeted.
 - Few passports (68) and personal VÖEN (34).
@@ -204,8 +204,8 @@ Document-level split, stratified by doc_type: per type, ids are shuffled with a 
 ## 10. How to rebuild
 
 ```bash
-systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/02_build_synth.py             # first build (fails if the frozen hash would change)
-systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/02_build_synth.py --refreeze  # deliberate change of the test split
+python scripts/02_build_synth.py             # first build (fails if the frozen hash would change)
+python scripts/02_build_synth.py --refreeze  # deliberate change of the test split
 python scripts/02_corpus_stats.py                 # tables used in this report
 python -m pytest                                  # 97 tests
 ```

@@ -14,9 +14,14 @@ The reports are a dated lab record and keep the short codes used during the work
 | `PostProc` | The rule layer (`src/redact/postproc.py`). |
 | `OOG`, `oog_dev` | The 36 real Azerbaijani texts (216 person names) used as the real-text test set, and its development counterpart. |
 | `gen2/test` | 800 held-out synthetic documents. |
+| `az-rag` | Internal codename of the parent project (retrieval over scanned documents). It is still visible in some Kaggle kernel and dataset names. |
+| `az-ner` | An earlier private Azerbaijani NER project of the same author. Its checkpoint was one of the compared detectors in the `04` reports. It is not part of this repository. |
+
+Paths under `data/` and `models/` that the reports cite but that are not in the repository are not distributed. This covers the training and test JSONL files, the real-text set, the name lists, manifests such as `05_oog_manifest.json`, model checkpoints and helper scripts such as `data/oog_dev/adjudicate.py`.
 
 The project began with a study of PII leakage through OCR of scanned pages. Its code and reports are not part of this
-repository; some rows of the `04` reports (conditions `C1` to `C4`) come from that study's OCR output.
+repository; some rows of the `04` reports (conditions `C1` to `C4`) come from that study's OCR output. Some early
+reports still refer to its tools (Tesseract, EasyOCR, `docangle`) and OCR conditions (`C1` to `C5s`).
 
 | File | Content |
 |---|---|
@@ -31,7 +36,7 @@ repository; some rows of the `04` reports (conditions `C1` to `C4`) come from th
 | `11_training_data.md` | Final training data: counts, name resources, checks |
 | `12_final_evaluation.md` | Final evaluation with disclosures |
 
-Script stages in `scripts/`: `00_*` name fetch and a smoke test of an existing PII model; `02` synthetic corpus;
+Script stages in `scripts/`: `00_*` name fetch and merge; `02` synthetic corpus;
 `05` detector comparisons, real-text set, name-origin probe; `06` real-text dev set and PII datasets; `07`-`08` v2
 evaluation; `09`-`10` v2 and v3 training data; `11_*` v5 names, dataset build and acceptance check; `12` template and
 dev evaluation; `13` final v5 evaluation; `14` ONNX export and benchmark; `15` strict-coverage re-score.

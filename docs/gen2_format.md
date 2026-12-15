@@ -1,5 +1,7 @@
 # gen2 Synthetic Data Format & Template Specification
 
+This is the reference specification of the template and output format of the `gen2` generator. The name inputs it mentions are not distributed.
+
 `src/gen2/` is a deterministic, text-level synthetic generator for Azerbaijani PII tagging (`GEN2_VERSION = "2.0.0"`). Every sample is derived from an integer seed via SHA-256 keyed streams (`derive_seed` / `rng_for`), with exact character offsets computed by concatenating `Piece` objects (`text[start:end] == span["text"]` by construction).
 
 ## 1. JSONL Output Schema
@@ -144,8 +146,8 @@ Layouts span `formal`, `form`, `table`, `prose`, `email`, `chat`, and `ocr_like`
 ## 7. Disjointness Guarantees
 
 1. **Name pools (`src/gen2/namebank.py`):**
-   - `NameBank` loads **only** Pool B (`"train2"` in `data/synth/name_pools.json`).
-   - Pool A (`"docs"`) and held-out CC0 (`data/names/az_names_cc0.csv`) inflected forms are placed in `bank.forbidden` and never sampled. Any Pool B atom whose native or transliterated (`intl`/`ru`) forms collide with `bank.forbidden` is dropped at load time. Static word lists (`STREET_WORDS`, `DISTRICTS`, `CITIES`, `POSITIONS`) are filtered against `bank.forbidden`.
+   - `NameBank` loads **only** Pool B (`"train2"` in `data/synth/name_pools.json` (not distributed)).
+   - Pool A (`"docs"`) and held-out CC0 (`data/names/az_names_cc0.csv`, not distributed) inflected forms are placed in `bank.forbidden` and never sampled. Any Pool B atom whose native or transliterated (`intl`/`ru`) forms collide with `bank.forbidden` is dropped at load time. Static word lists (`STREET_WORDS`, `DISTRICTS`, `CITIES`, `POSITIONS`) are filtered against `bank.forbidden`.
    - Pool B atoms are split into `train` (85%) and `val` (15%, also used for `test`) with disjoint normalized inflected-form sets (`tr.forms & va.forms == set()`).
 2. **Template disjointness (`src/gen2/render.py`):**
    - `train` and `val` templates live in `src/gen2/families/{contracts,banking,official,forms,pii_free}.py`, while `v2-test` (`split="test"`) templates live in `src/gen2/families/test_independent.py` (clean-room authored independently from the written spec).

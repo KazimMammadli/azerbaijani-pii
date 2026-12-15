@@ -1,10 +1,12 @@
 # 05 Full-Label Azerbaijani PII Model Report (`az-pii-gliner` & `az-pii-xlmr`)
 
+> **Historical report (second training round).** Its licence and release plans are superseded: the code is under PolyForm Noncommercial 1.0.0 (see [`LICENSE.md`](../LICENSE.md) and [`NOTICE`](../NOTICE)) and no model weights are released.
+
 Date: `2026-12-09`  
 Status: Final one-shot evaluation complete (`v2-test`, `v1-test gt__C0`, `OOG`).  
 Artifacts:
-- Primary model: [`models/final/az-pii-gliner`](../models/final/az-pii-gliner) (`gliner-s42`, Arm `G`, `th=0.4`)
-- Pure-MIT companion: [`models/final/az-pii-xlmr`](../models/final/az-pii-xlmr) (`xlmr-s42`, Arm `X`, `th=0.8`)
+- Primary model: `models/final/az-pii-gliner` (`gliner-s42`, Arm `G`, `th=0.4`)
+- Pure-MIT companion: `models/final/az-pii-xlmr` (`xlmr-s42`, Arm `X`, `th=0.8`)
 - Dataset & statistics: [`data/gen2/dataset_stats.json`](../data/gen2/dataset_stats.json), [`data/gen2/FROZEN_GEN2_TEST.sha256`](../data/gen2/FROZEN_GEN2_TEST.sha256)
 - Verified evaluation JSONs: [`data/eval/pii_dev_gliner.json`](../data/eval/pii_dev_gliner.json), [`data/eval/pii_dev_xlmr_l2.json`](../data/eval/pii_dev_xlmr_l2.json), [`data/eval/pii_final_test_gliner.json`](../data/eval/pii_final_test_gliner.json), [`data/eval/pii_final_test_xlmr.json`](../data/eval/pii_final_test_xlmr.json)
 
@@ -111,7 +113,7 @@ Noise augmentation (`_noise_mixer` in [`scripts/06_build_pii_datasets.py`](../sc
 - **Template disjointness:** `v2-test` templates (`src/gen2/families/test_independent.py`) are clean-room authored from specification with word 8-gram Jaccard `<= 0.05` against `train`/`val` templates (`tests/test_gen2.py`).
 - **Frozen hashes:**
   - `v2-test` ([`data/gen2/FROZEN_GEN2_TEST.sha256`](../data/gen2/FROZEN_GEN2_TEST.sha256)): `73effef9ebd173ff909099efdb9eef5683e0a8f8b46ffca68ff40cf41408be13  test.jsonl`
-  - `OOG` ([`reports/05_oog_manifest.json`](05_oog_manifest.json)): `6234d42df7708d13d6f08032ed7416fa33ac50c0d2ecb7fc0d401a3fedf2546b`
+  - `OOG` (`reports/05_oog_manifest.json`): `6234d42df7708d13d6f08032ed7416fa33ac50c0d2ecb7fc0d401a3fedf2546b`
 
 ---
 
@@ -307,7 +309,7 @@ masked_text = mask(text, redactor=redactor, style="tag")
 
 Executed on CPU (`CUDA_VISIBLE_DEVICES=""`) against the exported final models:
 
-**1. `az-pii-gliner` (`~/.venvs/gliner/bin/python`):**
+**1. `az-pii-gliner` (`python`):**
 
 ```bash
 python -m src.pii_train.api \
@@ -369,7 +371,7 @@ Verified output:
 
 See [`reports/05_licences.md`](05_licences.md) (public Hub reading, not legal advice):
 
-- **Repository code (`az-rag`):** Apache License 2.0 ([`LICENSE`](../LICENSE)).
+- **Repository code (`az-rag`):** Apache License 2.0 (`LICENSE`).
 - **`az-pii-gliner`:** Fine-tuned derivative of `urchade/gliner_multi-v2.1` (Apache-2.0; backbone `microsoft/mdeberta-v3-base`, MIT, Copyright (c) Microsoft Corporation; Reference: Zaratiana et al., arXiv:2311.08526). Released under Apache-2.0 with CC-BY-4.0 training-data attribution below. *Caveat:* `urchade/pile-mistral-v0.1` carries `apache-2.0` Hub metadata, while underlying Pile source passage rights are undocumented on the dataset card.
 - **`az-pii-xlmr`:** Fine-tuned derivative of `FacebookAI/xlm-roberta-base` (MIT, Copyright (c) Facebook, Inc. and its affiliates; Reference: Conneau et al., arXiv:1911.02116). Released under Apache-2.0 (MIT notice preserved) with CC-BY-4.0 training-data attribution below.
 - **Training data attribution (`LocalDoc/pii_ner_azerbaijani_extended`):** Contains `15,000` filtered, source-balanced rows derived from [`LocalDoc/pii_ner_azerbaijani_extended`](https://huggingface.co/datasets/LocalDoc/pii_ner_azerbaijani_extended) (licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Licensor: LocalDoc; includes GPT-4-generated rows per the upstream dataset card). Changes made: filtered out rows colliding with Pool A/CC0 names, non-birth `DATE` rows, and `DRIVERLICENSENUM` rows, dropped `TIME`/`AGE`, mapped `ZIPCODE` to `POSTCODE`, and expanded stem spans to full Azerbaijani inflected words.

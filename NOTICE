@@ -44,6 +44,7 @@ The code downloads or builds on the following third-party works. They keep their
    This notice does not imply endorsement by the licensor.
 
 5. LocalDoc Private NER Azerbaijani v2 (`LocalDoc/private_ner_azerbaijani_v2`)
+   URL: https://huggingface.co/LocalDoc/private_ner_azerbaijani_v2
    Evaluated and fine-tuned as an experimental comparison arm (`L2`) under
    CC BY 4.0 (Licensor: LocalDoc).
 
