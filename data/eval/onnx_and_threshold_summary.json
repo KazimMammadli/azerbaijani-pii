@@ -1,0 +1,66 @@
+{
+  "xlmr_onnx": {
+    "size_mb": {
+      "pytorch_fp32": 1058.5,
+      "onnx_fp32": 1058.7,
+      "onnx_int8": 265.4
+    },
+    "cpu_latency_ms_per_doc": {
+      "pytorch_fp32": 516.16,
+      "onnx_fp32": 414.19,
+      "onnx_int8": 295.17,
+      "speedup_int8_vs_pytorch": 1.75
+    },
+    "v2_val_micro_f1": {
+      "pytorch_fp32": 0.9758,
+      "onnx_fp32": 0.9758,
+      "onnx_int8": 0.9679,
+      "onnx_int8_clean": 0.9691,
+      "onnx_int8_pii_free_fp": 0.0
+    }
+  },
+  "gliner_per_label_tuning": {
+    "baseline_global_0.4": {
+      "v2_val_micro_f1": 0.9865,
+      "v2_val_macro_f1": 0.9809,
+      "v2_val_clean_micro_f1": 0.9873,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 6,
+        "fp_spans": 6,
+        "fp_doc_rate": 0.0375
+      }
+    },
+    "tuned_per_label": {
+      "v2_val_micro_f1": 0.9874,
+      "v2_val_macro_f1": 0.9818,
+      "v2_val_clean_micro_f1": 0.988,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 0,
+        "fp_spans": 0,
+        "fp_doc_rate": 0.0
+      },
+      "label_thresholds": {
+        "GIVENNAME": 0.25,
+        "SURNAME": 0.25,
+        "PATRONYMIC": 0.9,
+        "FIN": 0.25,
+        "IDCARDNUM": 0.25,
+        "PASSPORTNUM": 0.25,
+        "TAXNUM": 0.25,
+        "IBAN": 0.25,
+        "BANKACCOUNT": 0.25,
+        "CREDITCARDNUMBER": 0.35,
+        "TELEPHONENUM": 0.25,
+        "EMAIL": 0.25,
+        "DATE": 0.25,
+        "STREET": 0.4,
+        "BUILDINGNUM": 0.9,
+        "CITY": 0.25,
+        "POSTCODE": 0.3,
+        "VEHICLEPLATE": 0.25
+      }
+    }
+  }
+}

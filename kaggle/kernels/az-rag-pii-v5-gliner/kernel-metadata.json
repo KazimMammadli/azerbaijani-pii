@@ -1,0 +1,18 @@
+{
+  "id": "kazimmammadli/az-rag-pii-v5-gliner",
+  "title": "az-rag-pii-v5-gliner",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "kazimmammadli/az-rag-pii-v5-src",
+    "kazimmammadli/az-rag-eval-bundle",
+    "kazimmammadli/az-rag-pii-v2-weights"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

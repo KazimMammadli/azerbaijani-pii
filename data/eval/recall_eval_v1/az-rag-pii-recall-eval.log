@@ -1,0 +1,56 @@
+[{"stream_name":"stdout","time":25.627260755000002,"data":"inputs: /kaggle/input/datasets/kazimmammadli/az-rag-pii-v2-weights/gliner-v2-s42 /kaggle/input/datasets/kazimmammadli/az-rag-pii-v2-weights/xlmr-v2-s42 /kaggle/input/notebooks/kazimmammadli/az-rag-pii-v3-mdeberta/models/mdeberta-v3-best /kaggle/input/notebooks/kazimmammadli/az-rag-pii-v4-gliner/models/gliner-v4-s42\n"}
+,{"stream_name":"stderr","time":86.719023981,"data":"\rLoading weights:   0%|          | 0/200 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 6/200 [00:00\u003c00:03, 54.84it/s]\rLoading weights:  16%|█▋        | 33/200 [00:00\u003c00:01, 155.79it/s]\rLoading weights:  24%|██▍       | 49/200 [00:00\u003c00:01, 117.60it/s]\rLoading weights:  31%|███       | 62/200 [00:00\u003c00:01, 82.55it/s] \rLoading weights:  36%|███▌      | 72/200 [00:00\u003c00:01, 79.59it/s]\rLoading weights:  40%|████      | 81/200 [00:00\u003c00:01, 69.68it/s]\rLoading weights:  44%|████▍     | 89/200 [00:01\u003c00:02, 55.00it/s]\rLoading weights:  50%|████▉     | 99/200 [00:01\u003c00:01, 59.95it/s]\rLoading weights:  54%|█████▍    | 108/200 [00:01\u003c00:01, 62.77it/s]\rLoading weights:  59%|█████▉    | 118/200 [00:01\u003c00:01, 69.42it/s]\rLoading weights:  63%|██████▎   | 126/200 [00:01\u003c00:01, 60.58it/s]\rLoading weights:  66%|██████▋   | 133/200 [00:01\u003c00:01, 61.95it/s]\rLoading weights:  70%|███████   | 141/200 [00:01\u003c00:00, 62.70it/s]\rLoading weights:  74%|███████▍  | 148/200 [00:02\u003c00:00, 54.71it/s]\rLoading weights:  77%|███████▋  | 154/200 [00:02\u003c00:00, 51.93it/s]\rLoading weights:  81%|████████  | 162/200 [00:02\u003c00:00, 55.28it/s]\rLoading weights:  84%|████████▍ | 168/200 [00:02\u003c00:00, 53.23it/s]\rLoading weights:  92%|█████████▏| 183/200 [00:02\u003c00:00, 73.74it/s]\rLoading weights:  97%|█████████▋| 194/200 [00:02\u003c00:00, 77.78it/s]\rLoading weights: 100%|██████████| 200/200 [00:02\u003c00:00, 71.42it/s]\n"}
+,{"stream_name":"stderr","time":107.247808758,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights:   6%|▌         | 12/199 [00:00\u003c00:02, 62.49it/s]\rLoading weights:  17%|█▋        | 33/199 [00:00\u003c00:02, 60.51it/s]\rLoading weights:  21%|██        | 42/199 [00:00\u003c00:03, 47.56it/s]\rLoading weights:  26%|██▌       | 51/199 [00:00\u003c00:02, 53.72it/s]\rLoading weights:  29%|██▊       | 57/199 [00:01\u003c00:02, 51.55it/s]\rLoading weights:  32%|███▏      | 63/199 [00:01\u003c00:02, 45.50it/s]\rLoading weights:  36%|███▌      | 71/199 [00:01\u003c00:02, 46.94it/s]\rLoading weights:  43%|████▎     | 85/199 [00:01\u003c00:01, 62.20it/s]\rLoading weights:  46%|████▌     | 92/199 [00:01\u003c00:01, 55.57it/s]\rLoading weights:  49%|████▉     | 98/199 [00:01\u003c00:02, 50.08it/s]\rLoading weights:  53%|█████▎    | 106/199 [00:02\u003c00:02, 39.29it/s]\rLoading weights:  58%|█████▊    | 115/199 [00:02\u003c00:01, 43.42it/s]\rLoading weights:  60%|██████    | 120/199 [00:02\u003c00:01, 43.02it/s]\rLoading weights:  63%|██████▎   | 125/199 [00:02\u003c00:01, 42.77it/s]\rLoading weights:  65%|██████▌   | 130/199 [00:03\u003c00:02, 25.80it/s]\rLoading weights:  70%|███████   | 140/199 [00:03\u003c00:01, 31.23it/s]\rLoading weights:  72%|███████▏  | 144/199 [00:03\u003c00:01, 31.66it/s]\rLoading weights:  75%|███████▍  | 149/199 [00:03\u003c00:01, 33.14it/s]\rLoading weights:  77%|███████▋  | 153/199 [00:03\u003c00:01, 29.54it/s]\rLoading weights:  79%|███████▉  | 157/199 [00:03\u003c00:01, 31.38it/s]\rLoading weights:  82%|████████▏ | 164/199 [00:03\u003c00:00, 38.18it/s]\rLoading weights:  85%|████████▍ | 169/199 [00:04\u003c00:01, 25.95it/s]\rLoading weights:  88%|████████▊ | 176/199 [00:04\u003c00:00, 32.55it/s]\rLoading weights:  94%|█████████▍| 187/199 [00:04\u003c00:00, 42.97it/s]\rLoading weights: 100%|██████████| 199/199 [00:04\u003c00:00, 43.27it/s]\n"}
+,{"stream_name":"stdout","time":171.777567447,"data":"[val] G2_tuned: leaks 31/10448 neutral 0.0946\n"}
+,{"stream_name":"stdout","time":171.926680059,"data":"[val] G2_cap50: leaks 30/10448 neutral 0.0946\n"}
+,{"stream_name":"stdout","time":172.072503359,"data":"[val] G2_all25: leaks 29/10448 neutral 0.1303\n"}
+,{"stream_name":"stdout","time":202.271121301,"data":"[val] G4_tuned: leaks 22/10448 neutral 0.0\n"}
+,{"stream_name":"stdout","time":202.417557921,"data":"[val] G4_cap50: leaks 22/10448 neutral 0.0\n"}
+,{"stream_name":"stdout","time":223.322786257,"data":"[val] M_80: leaks 130/10448 neutral 0.0\n"}
+,{"stream_name":"stdout","time":244.530205191,"data":"[val] M_50: leaks 118/10448 neutral 0.0\n"}
+,{"stream_name":"stdout","time":265.408663844,"data":"[val] M_30: leaks 118/10448 neutral 0.0\n"}
+,{"stream_name":"stdout","time":278.316093318,"data":"[val] X_70: leaks 163/10448 neutral 0.0\n"}
+,{"stream_name":"stdout","time":291.083754074,"data":"[val] X_50: leaks 149/10448 neutral 0.0\n"}
+,{"stream_name":"stdout","time":291.452322759,"data":"[val] R1np: leaks 6478/10448 neutral 2.7733\n"}
+,{"stream_name":"stdout","time":291.613202504,"data":"[val] G2_tuned+M_80: leaks 8/10448 neutral 0.0946\n"}
+,{"stream_name":"stdout","time":291.780412934,"data":"[val] G2_tuned+M_50: leaks 8/10448 neutral 0.0946\n"}
+,{"stream_name":"stdout","time":291.943278277,"data":"[val] G2_cap50+M_50: leaks 8/10448 neutral 0.0946\n"}
+,{"stream_name":"stdout","time":292.10799346,"data":"[val] G2_tuned+X_70: leaks 5/10448 neutral 0.0946\n"}
+,{"stream_name":"stdout","time":292.269955774,"data":"[val] G2_tuned+G4_tuned: leaks 15/10448 neutral 0.0946\n"}
+,{"stream_name":"stdout","time":292.437634371,"data":"[val] G4_tuned+M_80: leaks 5/10448 neutral 0.0\n"}
+,{"stream_name":"stdout","time":292.595503037,"data":"[val] G2_tuned+R1np: leaks 24/10448 neutral 2.8679\n"}
+,{"stream_name":"stdout","time":292.767309146,"data":"[val] G2_tuned+M_80+R1np: leaks 8/10448 neutral 2.8679\n"}
+,{"stream_name":"stdout","time":292.947275758,"data":"[val] G2_cap50+M_50+R1np: leaks 8/10448 neutral 2.8679\n"}
+,{"stream_name":"stdout","time":293.133078791,"data":"[val] G2_tuned+G4_tuned+M_80: leaks 5/10448 neutral 0.0946\n"}
+,{"stream_name":"stdout","time":293.332460604,"data":"[val] G2_tuned+X_70+M_80+R1np: leaks 4/10448 neutral 2.8679\n"}
+,{"stream_name":"stdout","time":334.893075724,"data":"SELECTED (validation only): G2_tuned+X_70 | top5: ['G2_tuned+X_70', 'G2_tuned+G4_tuned+M_80', 'G4_tuned+M_80', 'G2_tuned+M_80', 'G2_tuned+M_50']\n"}
+,{"stream_name":"stdout","time":391.889473496,"data":"[test] G2_tuned: v2-test leaks 172 | OOG names leak 0.0787 pii leak 0.0857 | OOG FP/1k 6.9886\n"}
+,{"stream_name":"stdout","time":392.031941899,"data":"[test] G2_cap50: v2-test leaks 171 | OOG names leak 0.0787 pii leak 0.0857 | OOG FP/1k 6.9886\n"}
+,{"stream_name":"stdout","time":392.167697653,"data":"[test] G2_all25: v2-test leaks 165 | OOG names leak 0.0787 pii leak 0.0857 | OOG FP/1k 6.9886\n"}
+,{"stream_name":"stdout","time":449.51410863,"data":"[test] G4_tuned: v2-test leaks 141 | OOG names leak 0.1667 pii leak 0.1755 | OOG FP/1k 2.5413\n"}
+,{"stream_name":"stdout","time":449.662374828,"data":"[test] G4_cap50: v2-test leaks 126 | OOG names leak 0.1667 pii leak 0.1755 | OOG FP/1k 3.1766\n"}
+,{"stream_name":"stdout","time":475.337343492,"data":"[test] M_80: v2-test leaks 116 | OOG names leak 0.2269 pii leak 0.2163 | OOG FP/1k 0.6353\n"}
+,{"stream_name":"stdout","time":500.668752124,"data":"[test] M_50: v2-test leaks 95 | OOG names leak 0.1852 pii leak 0.1714 | OOG FP/1k 1.2706\n"}
+,{"stream_name":"stdout","time":526.666742645,"data":"[test] M_30: v2-test leaks 92 | OOG names leak 0.1852 pii leak 0.1673 | OOG FP/1k 1.2706\n"}
+,{"stream_name":"stdout","time":541.71193159,"data":"[test] X_70: v2-test leaks 202 | OOG names leak 0.213 pii leak 0.1918 | OOG FP/1k 1.2706\n"}
+,{"stream_name":"stdout","time":556.492836318,"data":"[test] X_50: v2-test leaks 151 | OOG names leak 0.1944 pii leak 0.1755 | OOG FP/1k 1.2706\n"}
+,{"stream_name":"stdout","time":556.874131318,"data":"[test] R1np: v2-test leaks 5170 | OOG names leak 1.0 pii leak 0.902 | OOG FP/1k 0.0\n"}
+,{"stream_name":"stdout","time":557.039261583,"data":"[test] G2_tuned+M_80: v2-test leaks 34 | OOG names leak 0.0741 pii leak 0.0735 | OOG FP/1k 7.6239\n"}
+,{"stream_name":"stdout","time":557.211291644,"data":"[test] G2_tuned+M_50: v2-test leaks 31 | OOG names leak 0.0509 pii leak 0.049 | OOG FP/1k 8.2592\n"}
+,{"stream_name":"stdout","time":557.378419866,"data":"[test] G2_cap50+M_50: v2-test leaks 31 | OOG names leak 0.0509 pii leak 0.049 | OOG FP/1k 8.2592\n"}
+,{"stream_name":"stdout","time":557.621097258,"data":"[test] G2_tuned+X_70: v2-test leaks 64 | OOG names leak 0.0741 pii leak 0.0694 | OOG FP/1k 8.2592\n"}
+,{"stream_name":"stdout","time":557.788992305,"data":"[test] G2_tuned+G4_tuned: v2-test leaks 87 | OOG names leak 0.0694 pii leak 0.0776 | OOG FP/1k 9.5299\n"}
+,{"stream_name":"stdout","time":557.937762328,"data":"[test] G4_tuned+M_80: v2-test leaks 33 | OOG names leak 0.1389 pii leak 0.1347 | OOG FP/1k 3.1766\n"}
+,{"stream_name":"stdout","time":558.096809568,"data":"[test] G2_tuned+R1np: v2-test leaks 127 | OOG names leak 0.0787 pii leak 0.0776 | OOG FP/1k 6.9886\n"}
+,{"stream_name":"stdout","time":558.266627458,"data":"[test] G2_tuned+M_80+R1np: v2-test leaks 34 | OOG names leak 0.0741 pii leak 0.0735 | OOG FP/1k 7.6239\n"}
+,{"stream_name":"stdout","time":558.442966879,"data":"[test] G2_cap50+M_50+R1np: v2-test leaks 31 | OOG names leak 0.0509 pii leak 0.049 | OOG FP/1k 8.2592\n"}
+,{"stream_name":"stdout","time":558.616411162,"data":"[test] G2_tuned+G4_tuned+M_80: v2-test leaks 29 | OOG names leak 0.0648 pii leak 0.0653 | OOG FP/1k 10.1652\n"}
+,{"stream_name":"stdout","time":558.804644461,"data":"[test] G2_tuned+X_70+M_80+R1np: v2-test leaks 30 | OOG names leak 0.0741 pii leak 0.0694 | OOG FP/1k 8.8945\n"}
+,{"stream_name":"stdout","time":650.758778121,"data":"RECALL_EVAL_COMPLETE\n"}
+,{"stream_name":"stderr","time":659.821572181,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":659.821605661,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":660.075463777,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":660.075495679,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":660.89954394,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":661.992251639,"data":"[NbConvertApp] Writing 327179 bytes to __results__.html\n"}
+]

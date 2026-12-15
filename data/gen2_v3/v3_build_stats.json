@@ -1,0 +1,33 @@
+{
+  "v2_rows": 38339,
+  "new_oog_rows": 3500,
+  "new_neg_rows": 450,
+  "train_v3_total": 42289,
+  "train_gliner_v3_total": 23550,
+  "leakage_hits": 0,
+  "new_families": {
+    "oog_customer_chat": 700,
+    "oog_email_thread": 700,
+    "oog_news_mention": 700,
+    "oog_medical_note": 700,
+    "oog_freeform_complaint": 700,
+    "v3_cap_pii_free": 450
+  },
+  "new_labels": {
+    "CITY": 1672,
+    "STREET": 1451,
+    "GIVENNAME": 3721,
+    "SURNAME": 3721,
+    "TELEPHONENUM": 2261,
+    "IBAN": 521,
+    "BANKACCOUNT": 533,
+    "FIN": 1589,
+    "DATE": 1110,
+    "EMAIL": 1493,
+    "CREDITCARDNUMBER": 510,
+    "TAXNUM": 712,
+    "PATRONYMIC": 1267,
+    "VEHICLEPLATE": 346,
+    "PASSPORTNUM": 354
+  }
+}

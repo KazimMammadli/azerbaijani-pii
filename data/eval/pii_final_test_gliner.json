@@ -1,0 +1,2769 @@
+{
+  "model_dir": "models/final/az-pii-gliner",
+  "threshold": 0.4,
+  "boot_seed": 20261204,
+  "n_boot": 1000,
+  "v2_test": {
+    "standalone": {
+      "micro": {
+        "tp": 8099,
+        "fp": 548,
+        "fn": 220,
+        "precision": 0.9366,
+        "recall": 0.9736,
+        "f1": 0.9547
+      },
+      "macro_f1": 0.9448,
+      "per_label": {
+        "GIVENNAME": {
+          "tp": 927,
+          "fp": 65,
+          "fn": 23,
+          "precision": 0.9345,
+          "recall": 0.9758,
+          "f1": 0.9547
+        },
+        "SURNAME": {
+          "tp": 1142,
+          "fp": 39,
+          "fn": 4,
+          "precision": 0.967,
+          "recall": 0.9965,
+          "f1": 0.9815
+        },
+        "PATRONYMIC": {
+          "tp": 449,
+          "fp": 15,
+          "fn": 29,
+          "precision": 0.9677,
+          "recall": 0.9393,
+          "f1": 0.9533
+        },
+        "FIN": {
+          "tp": 613,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9984,
+          "recall": 1.0,
+          "f1": 0.9992
+        },
+        "IDCARDNUM": {
+          "tp": 284,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.9895,
+          "recall": 1.0,
+          "f1": 0.9947
+        },
+        "PASSPORTNUM": {
+          "tp": 195,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "TAXNUM": {
+          "tp": 382,
+          "fp": 0,
+          "fn": 81,
+          "precision": 1.0,
+          "recall": 0.8251,
+          "f1": 0.9041
+        },
+        "IBAN": {
+          "tp": 568,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9982,
+          "f1": 0.9991
+        },
+        "BANKACCOUNT": {
+          "tp": 247,
+          "fp": 3,
+          "fn": 29,
+          "precision": 0.988,
+          "recall": 0.8949,
+          "f1": 0.9392
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 157,
+          "fp": 93,
+          "fn": 1,
+          "precision": 0.628,
+          "recall": 0.9937,
+          "f1": 0.7696
+        },
+        "TELEPHONENUM": {
+          "tp": 594,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "EMAIL": {
+          "tp": 405,
+          "fp": 36,
+          "fn": 0,
+          "precision": 0.9184,
+          "recall": 1.0,
+          "f1": 0.9574
+        },
+        "DATE": {
+          "tp": 347,
+          "fp": 10,
+          "fn": 12,
+          "precision": 0.972,
+          "recall": 0.9666,
+          "f1": 0.9693
+        },
+        "STREET": {
+          "tp": 435,
+          "fp": 63,
+          "fn": 1,
+          "precision": 0.8735,
+          "recall": 0.9977,
+          "f1": 0.9315
+        },
+        "BUILDINGNUM": {
+          "tp": 433,
+          "fp": 74,
+          "fn": 3,
+          "precision": 0.854,
+          "recall": 0.9931,
+          "f1": 0.9183
+        },
+        "CITY": {
+          "tp": 561,
+          "fp": 78,
+          "fn": 27,
+          "precision": 0.8779,
+          "recall": 0.9541,
+          "f1": 0.9144
+        },
+        "POSTCODE": {
+          "tp": 186,
+          "fp": 66,
+          "fn": 1,
+          "precision": 0.7381,
+          "recall": 0.9947,
+          "f1": 0.8474
+        },
+        "VEHICLEPLATE": {
+          "tp": 174,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9886,
+          "recall": 0.956,
+          "f1": 0.9721
+        }
+      },
+      "group_recall": {
+        "names": 0.9782,
+        "identifiers": 0.9562,
+        "contact": 1.0,
+        "quasi": 0.9781
+      },
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 74,
+        "fp_spans": 273,
+        "fp_doc_rate": 0.4625,
+        "neutral_char_pct": 2.8109
+      },
+      "hard_negatives": {
+        "total": 7355,
+        "flagged": 335,
+        "flagged_pct": 4.5547
+      },
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20261204,
+        "micro_recall_ci": {
+          "point": 0.9736,
+          "lo": 0.9694,
+          "hi": 0.9775,
+          "n": 8319
+        },
+        "micro_precision_ci": {
+          "point": 0.9366,
+          "lo": 0.9269,
+          "hi": 0.9447,
+          "n": 8647
+        },
+        "micro_f1_ci": {
+          "point": 0.9547,
+          "lo": 0.9489,
+          "hi": 0.9602
+        },
+        "group_recall_ci": {
+          "names": {
+            "point": 0.9782,
+            "lo": 0.9716,
+            "hi": 0.984,
+            "n": 2574
+          },
+          "identifiers": {
+            "point": 0.9562,
+            "lo": 0.9448,
+            "hi": 0.9671,
+            "n": 2740
+          },
+          "contact": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 999
+          },
+          "quasi": {
+            "point": 0.9781,
+            "lo": 0.9714,
+            "hi": 0.9839,
+            "n": 2006
+          }
+        },
+        "per_label_recall_ci": {
+          "GIVENNAME": {
+            "point": 0.9758,
+            "lo": 0.9655,
+            "hi": 0.986,
+            "n": 950
+          },
+          "SURNAME": {
+            "point": 0.9965,
+            "lo": 0.9929,
+            "hi": 0.9991,
+            "n": 1146
+          },
+          "PATRONYMIC": {
+            "point": 0.9393,
+            "lo": 0.9154,
+            "hi": 0.9604,
+            "n": 478
+          },
+          "FIN": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 613
+          },
+          "IDCARDNUM": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 284
+          },
+          "PASSPORTNUM": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 195
+          },
+          "TAXNUM": {
+            "point": 0.8251,
+            "lo": 0.7678,
+            "hi": 0.8822,
+            "n": 463
+          },
+          "IBAN": {
+            "point": 0.9982,
+            "lo": 0.9945,
+            "hi": 1.0,
+            "n": 569
+          },
+          "BANKACCOUNT": {
+            "point": 0.8949,
+            "lo": 0.8554,
+            "hi": 0.9321,
+            "n": 276
+          },
+          "CREDITCARDNUMBER": {
+            "point": 0.9937,
+            "lo": 0.9799,
+            "hi": 1.0,
+            "n": 158
+          },
+          "TELEPHONENUM": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 594
+          },
+          "EMAIL": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 405
+          },
+          "DATE": {
+            "point": 0.9666,
+            "lo": 0.9467,
+            "hi": 0.9835,
+            "n": 359
+          },
+          "STREET": {
+            "point": 0.9977,
+            "lo": 0.9929,
+            "hi": 1.0,
+            "n": 436
+          },
+          "BUILDINGNUM": {
+            "point": 0.9931,
+            "lo": 0.9842,
+            "hi": 1.0,
+            "n": 436
+          },
+          "CITY": {
+            "point": 0.9541,
+            "lo": 0.9372,
+            "hi": 0.9697,
+            "n": 588
+          },
+          "POSTCODE": {
+            "point": 0.9947,
+            "lo": 0.983,
+            "hi": 1.0,
+            "n": 187
+          },
+          "VEHICLEPLATE": {
+            "point": 0.956,
+            "lo": 0.9249,
+            "hi": 0.9835,
+            "n": 182
+          }
+        },
+        "pii_free_neutral_char_pct_ci": {
+          "point": 2.8109,
+          "lo": 2.2212,
+          "hi": 3.4143,
+          "n": 88903
+        }
+      }
+    },
+    "with_r1np": {
+      "micro": {
+        "tp": 8177,
+        "fp": 1771,
+        "fn": 142,
+        "precision": 0.822,
+        "recall": 0.9829,
+        "f1": 0.8953
+      },
+      "macro_f1": 0.913,
+      "per_label": {
+        "GIVENNAME": {
+          "tp": 927,
+          "fp": 65,
+          "fn": 23,
+          "precision": 0.9345,
+          "recall": 0.9758,
+          "f1": 0.9547
+        },
+        "SURNAME": {
+          "tp": 1142,
+          "fp": 39,
+          "fn": 4,
+          "precision": 0.967,
+          "recall": 0.9965,
+          "f1": 0.9815
+        },
+        "PATRONYMIC": {
+          "tp": 449,
+          "fp": 16,
+          "fn": 29,
+          "precision": 0.9656,
+          "recall": 0.9393,
+          "f1": 0.9523
+        },
+        "FIN": {
+          "tp": 613,
+          "fp": 26,
+          "fn": 0,
+          "precision": 0.9593,
+          "recall": 1.0,
+          "f1": 0.9792
+        },
+        "IDCARDNUM": {
+          "tp": 284,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.9895,
+          "recall": 1.0,
+          "f1": 0.9947
+        },
+        "PASSPORTNUM": {
+          "tp": 195,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "TAXNUM": {
+          "tp": 458,
+          "fp": 8,
+          "fn": 5,
+          "precision": 0.9828,
+          "recall": 0.9892,
+          "f1": 0.986
+        },
+        "IBAN": {
+          "tp": 569,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "BANKACCOUNT": {
+          "tp": 247,
+          "fp": 3,
+          "fn": 29,
+          "precision": 0.988,
+          "recall": 0.8949,
+          "f1": 0.9392
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 158,
+          "fp": 95,
+          "fn": 0,
+          "precision": 0.6245,
+          "recall": 1.0,
+          "f1": 0.7689
+        },
+        "TELEPHONENUM": {
+          "tp": 594,
+          "fp": 10,
+          "fn": 0,
+          "precision": 0.9834,
+          "recall": 1.0,
+          "f1": 0.9917
+        },
+        "EMAIL": {
+          "tp": 405,
+          "fp": 60,
+          "fn": 0,
+          "precision": 0.871,
+          "recall": 1.0,
+          "f1": 0.931
+        },
+        "DATE": {
+          "tp": 347,
+          "fp": 1163,
+          "fn": 12,
+          "precision": 0.2298,
+          "recall": 0.9666,
+          "f1": 0.3713
+        },
+        "STREET": {
+          "tp": 435,
+          "fp": 63,
+          "fn": 1,
+          "precision": 0.8735,
+          "recall": 0.9977,
+          "f1": 0.9315
+        },
+        "BUILDINGNUM": {
+          "tp": 433,
+          "fp": 74,
+          "fn": 3,
+          "precision": 0.854,
+          "recall": 0.9931,
+          "f1": 0.9183
+        },
+        "CITY": {
+          "tp": 561,
+          "fp": 78,
+          "fn": 27,
+          "precision": 0.8779,
+          "recall": 0.9541,
+          "f1": 0.9144
+        },
+        "POSTCODE": {
+          "tp": 186,
+          "fp": 66,
+          "fn": 1,
+          "precision": 0.7381,
+          "recall": 0.9947,
+          "f1": 0.8474
+        },
+        "VEHICLEPLATE": {
+          "tp": 174,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9886,
+          "recall": 0.956,
+          "f1": 0.9721
+        }
+      },
+      "group_recall": {
+        "names": 0.9782,
+        "identifiers": 0.9847,
+        "contact": 1.0,
+        "quasi": 0.9781
+      },
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 159,
+        "fp_spans": 532,
+        "fp_doc_rate": 0.9938,
+        "neutral_char_pct": 6.1393
+      },
+      "hard_negatives": {
+        "total": 7355,
+        "flagged": 1466,
+        "flagged_pct": 19.932
+      },
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20261204,
+        "micro_recall_ci": {
+          "point": 0.9829,
+          "lo": 0.9803,
+          "hi": 0.9855,
+          "n": 8319
+        },
+        "micro_precision_ci": {
+          "point": 0.822,
+          "lo": 0.8109,
+          "hi": 0.8328,
+          "n": 9948
+        },
+        "micro_f1_ci": {
+          "point": 0.8953,
+          "lo": 0.8881,
+          "hi": 0.9023
+        },
+        "group_recall_ci": {
+          "names": {
+            "point": 0.9782,
+            "lo": 0.9716,
+            "hi": 0.984,
+            "n": 2574
+          },
+          "identifiers": {
+            "point": 0.9847,
+            "lo": 0.98,
+            "hi": 0.989,
+            "n": 2740
+          },
+          "contact": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 999
+          },
+          "quasi": {
+            "point": 0.9781,
+            "lo": 0.9714,
+            "hi": 0.9839,
+            "n": 2006
+          }
+        },
+        "per_label_recall_ci": {
+          "GIVENNAME": {
+            "point": 0.9758,
+            "lo": 0.9655,
+            "hi": 0.986,
+            "n": 950
+          },
+          "SURNAME": {
+            "point": 0.9965,
+            "lo": 0.9929,
+            "hi": 0.9991,
+            "n": 1146
+          },
+          "PATRONYMIC": {
+            "point": 0.9393,
+            "lo": 0.9154,
+            "hi": 0.9604,
+            "n": 478
+          },
+          "FIN": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 613
+          },
+          "IDCARDNUM": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 284
+          },
+          "PASSPORTNUM": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 195
+          },
+          "TAXNUM": {
+            "point": 0.9892,
+            "lo": 0.9749,
+            "hi": 1.0,
+            "n": 463
+          },
+          "IBAN": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 569
+          },
+          "BANKACCOUNT": {
+            "point": 0.8949,
+            "lo": 0.8554,
+            "hi": 0.9321,
+            "n": 276
+          },
+          "CREDITCARDNUMBER": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 158
+          },
+          "TELEPHONENUM": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 594
+          },
+          "EMAIL": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 405
+          },
+          "DATE": {
+            "point": 0.9666,
+            "lo": 0.9467,
+            "hi": 0.9835,
+            "n": 359
+          },
+          "STREET": {
+            "point": 0.9977,
+            "lo": 0.9929,
+            "hi": 1.0,
+            "n": 436
+          },
+          "BUILDINGNUM": {
+            "point": 0.9931,
+            "lo": 0.9842,
+            "hi": 1.0,
+            "n": 436
+          },
+          "CITY": {
+            "point": 0.9541,
+            "lo": 0.9372,
+            "hi": 0.9697,
+            "n": 588
+          },
+          "POSTCODE": {
+            "point": 0.9947,
+            "lo": 0.983,
+            "hi": 1.0,
+            "n": 187
+          },
+          "VEHICLEPLATE": {
+            "point": 0.956,
+            "lo": 0.9249,
+            "hi": 0.9835,
+            "n": 182
+          }
+        },
+        "pii_free_neutral_char_pct_ci": {
+          "point": 6.1393,
+          "lo": 5.4629,
+          "hi": 6.8771,
+          "n": 88903
+        }
+      }
+    },
+    "R1np": {
+      "micro": {
+        "tp": 3130,
+        "fp": 1223,
+        "fn": 5189,
+        "precision": 0.719,
+        "recall": 0.3762,
+        "f1": 0.494
+      },
+      "macro_f1": 0.3838,
+      "per_label": {
+        "GIVENNAME": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 950,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "SURNAME": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1146,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "PATRONYMIC": {
+          "tp": 271,
+          "fp": 1,
+          "fn": 207,
+          "precision": 0.9963,
+          "recall": 0.5669,
+          "f1": 0.7227
+        },
+        "FIN": {
+          "tp": 572,
+          "fp": 25,
+          "fn": 41,
+          "precision": 0.9581,
+          "recall": 0.9331,
+          "f1": 0.9455
+        },
+        "IDCARDNUM": {
+          "tp": 41,
+          "fp": 0,
+          "fn": 243,
+          "precision": 1.0,
+          "recall": 0.1444,
+          "f1": 0.2523
+        },
+        "PASSPORTNUM": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 195,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TAXNUM": {
+          "tp": 443,
+          "fp": 8,
+          "fn": 20,
+          "precision": 0.9823,
+          "recall": 0.9568,
+          "f1": 0.9694
+        },
+        "IBAN": {
+          "tp": 477,
+          "fp": 0,
+          "fn": 92,
+          "precision": 1.0,
+          "recall": 0.8383,
+          "f1": 0.912
+        },
+        "BANKACCOUNT": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 276,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 144,
+          "fp": 2,
+          "fn": 14,
+          "precision": 0.9863,
+          "recall": 0.9114,
+          "f1": 0.9474
+        },
+        "TELEPHONENUM": {
+          "tp": 555,
+          "fp": 10,
+          "fn": 39,
+          "precision": 0.9823,
+          "recall": 0.9343,
+          "f1": 0.9577
+        },
+        "EMAIL": {
+          "tp": 335,
+          "fp": 24,
+          "fn": 70,
+          "precision": 0.9331,
+          "recall": 0.8272,
+          "f1": 0.877
+        },
+        "DATE": {
+          "tp": 292,
+          "fp": 1153,
+          "fn": 67,
+          "precision": 0.2021,
+          "recall": 0.8134,
+          "f1": 0.3237
+        },
+        "STREET": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 436,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "BUILDINGNUM": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 436,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CITY": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 588,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "POSTCODE": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 187,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "VEHICLEPLATE": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 182,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "group_recall": {
+        "names": 0.1053,
+        "identifiers": 0.612,
+        "contact": 0.8909,
+        "quasi": 0.1456
+      },
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 159,
+        "fp_spans": 259,
+        "fp_doc_rate": 0.9938,
+        "neutral_char_pct": 3.3283
+      },
+      "hard_negatives": {
+        "total": 7355,
+        "flagged": 1131,
+        "flagged_pct": 15.3773
+      },
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20261204,
+        "micro_recall_ci": {
+          "point": 0.3762,
+          "lo": 0.3659,
+          "hi": 0.3874,
+          "n": 8319
+        },
+        "micro_precision_ci": {
+          "point": 0.719,
+          "lo": 0.7079,
+          "hi": 0.7301,
+          "n": 4353
+        },
+        "micro_f1_ci": {
+          "point": 0.494,
+          "lo": 0.4835,
+          "hi": 0.5043
+        },
+        "group_recall_ci": {
+          "names": {
+            "point": 0.1053,
+            "lo": 0.0943,
+            "hi": 0.1164,
+            "n": 2574
+          },
+          "identifiers": {
+            "point": 0.612,
+            "lo": 0.595,
+            "hi": 0.6272,
+            "n": 2740
+          },
+          "contact": {
+            "point": 0.8909,
+            "lo": 0.8669,
+            "hi": 0.9143,
+            "n": 999
+          },
+          "quasi": {
+            "point": 0.1456,
+            "lo": 0.1339,
+            "hi": 0.1574,
+            "n": 2006
+          }
+        },
+        "per_label_recall_ci": {
+          "GIVENNAME": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 950
+          },
+          "SURNAME": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 1146
+          },
+          "PATRONYMIC": {
+            "point": 0.5669,
+            "lo": 0.5235,
+            "hi": 0.6113,
+            "n": 478
+          },
+          "FIN": {
+            "point": 0.9331,
+            "lo": 0.9115,
+            "hi": 0.9529,
+            "n": 613
+          },
+          "IDCARDNUM": {
+            "point": 0.1444,
+            "lo": 0.1058,
+            "hi": 0.1852,
+            "n": 284
+          },
+          "PASSPORTNUM": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 195
+          },
+          "TAXNUM": {
+            "point": 0.9568,
+            "lo": 0.9368,
+            "hi": 0.9745,
+            "n": 463
+          },
+          "IBAN": {
+            "point": 0.8383,
+            "lo": 0.7975,
+            "hi": 0.877,
+            "n": 569
+          },
+          "BANKACCOUNT": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 276
+          },
+          "CREDITCARDNUMBER": {
+            "point": 0.9114,
+            "lo": 0.8675,
+            "hi": 0.9539,
+            "n": 158
+          },
+          "TELEPHONENUM": {
+            "point": 0.9343,
+            "lo": 0.9125,
+            "hi": 0.9538,
+            "n": 594
+          },
+          "EMAIL": {
+            "point": 0.8272,
+            "lo": 0.7865,
+            "hi": 0.8663,
+            "n": 405
+          },
+          "DATE": {
+            "point": 0.8134,
+            "lo": 0.7736,
+            "hi": 0.8526,
+            "n": 359
+          },
+          "STREET": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 436
+          },
+          "BUILDINGNUM": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 436
+          },
+          "CITY": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 588
+          },
+          "POSTCODE": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 187
+          },
+          "VEHICLEPLATE": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 182
+          }
+        },
+        "pii_free_neutral_char_pct_ci": {
+          "point": 3.3283,
+          "lo": 3.0962,
+          "hi": 3.5727,
+          "n": 88903
+        }
+      }
+    },
+    "R_v2": {
+      "micro": {
+        "tp": 3444,
+        "fp": 7286,
+        "fn": 4875,
+        "precision": 0.321,
+        "recall": 0.414,
+        "f1": 0.3616
+      },
+      "macro_f1": 0.2774,
+      "per_label": {
+        "GIVENNAME": {
+          "tp": 668,
+          "fp": 892,
+          "fn": 282,
+          "precision": 0.4282,
+          "recall": 0.7032,
+          "f1": 0.5323
+        },
+        "SURNAME": {
+          "tp": 803,
+          "fp": 362,
+          "fn": 343,
+          "precision": 0.6893,
+          "recall": 0.7007,
+          "f1": 0.6949
+        },
+        "PATRONYMIC": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 478,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "FIN": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 613,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "IDCARDNUM": {
+          "tp": 1,
+          "fp": 500,
+          "fn": 283,
+          "precision": 0.002,
+          "recall": 0.0035,
+          "f1": 0.0025
+        },
+        "PASSPORTNUM": {
+          "tp": 2,
+          "fp": 232,
+          "fn": 193,
+          "precision": 0.0085,
+          "recall": 0.0103,
+          "f1": 0.0093
+        },
+        "TAXNUM": {
+          "tp": 351,
+          "fp": 160,
+          "fn": 112,
+          "precision": 0.6869,
+          "recall": 0.7581,
+          "f1": 0.7207
+        },
+        "IBAN": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 569,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "BANKACCOUNT": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 276,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 141,
+          "fp": 580,
+          "fn": 17,
+          "precision": 0.1956,
+          "recall": 0.8924,
+          "f1": 0.3208
+        },
+        "TELEPHONENUM": {
+          "tp": 385,
+          "fp": 185,
+          "fn": 209,
+          "precision": 0.6754,
+          "recall": 0.6481,
+          "f1": 0.6615
+        },
+        "EMAIL": {
+          "tp": 294,
+          "fp": 137,
+          "fn": 111,
+          "precision": 0.6821,
+          "recall": 0.7259,
+          "f1": 0.7033
+        },
+        "DATE": {
+          "tp": 298,
+          "fp": 854,
+          "fn": 61,
+          "precision": 0.2587,
+          "recall": 0.8301,
+          "f1": 0.3944
+        },
+        "STREET": {
+          "tp": 236,
+          "fp": 358,
+          "fn": 200,
+          "precision": 0.3973,
+          "recall": 0.5413,
+          "f1": 0.4583
+        },
+        "BUILDINGNUM": {
+          "tp": 82,
+          "fp": 442,
+          "fn": 354,
+          "precision": 0.1565,
+          "recall": 0.1881,
+          "f1": 0.1708
+        },
+        "CITY": {
+          "tp": 183,
+          "fp": 356,
+          "fn": 405,
+          "precision": 0.3395,
+          "recall": 0.3112,
+          "f1": 0.3248
+        },
+        "POSTCODE": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 187,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "VEHICLEPLATE": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 182,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "group_recall": {
+        "names": 0.5715,
+        "identifiers": 0.1807,
+        "contact": 0.6797,
+        "quasi": 0.3983
+      },
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 160,
+        "fp_spans": 1181,
+        "fp_doc_rate": 1.0,
+        "neutral_char_pct": 7.5149
+      },
+      "hard_negatives": {
+        "total": 7355,
+        "flagged": 2156,
+        "flagged_pct": 29.3134
+      },
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20261204,
+        "micro_recall_ci": {
+          "point": 0.414,
+          "lo": 0.4014,
+          "hi": 0.4274,
+          "n": 8319
+        },
+        "micro_precision_ci": {
+          "point": 0.321,
+          "lo": 0.3096,
+          "hi": 0.3324,
+          "n": 10730
+        },
+        "micro_f1_ci": {
+          "point": 0.3616,
+          "lo": 0.3499,
+          "hi": 0.3728
+        },
+        "group_recall_ci": {
+          "names": {
+            "point": 0.5715,
+            "lo": 0.5474,
+            "hi": 0.5958,
+            "n": 2574
+          },
+          "identifiers": {
+            "point": 0.1807,
+            "lo": 0.1692,
+            "hi": 0.1923,
+            "n": 2740
+          },
+          "contact": {
+            "point": 0.6797,
+            "lo": 0.6499,
+            "hi": 0.7108,
+            "n": 999
+          },
+          "quasi": {
+            "point": 0.3983,
+            "lo": 0.3748,
+            "hi": 0.4248,
+            "n": 2006
+          }
+        },
+        "per_label_recall_ci": {
+          "GIVENNAME": {
+            "point": 0.7032,
+            "lo": 0.669,
+            "hi": 0.7358,
+            "n": 950
+          },
+          "SURNAME": {
+            "point": 0.7007,
+            "lo": 0.6703,
+            "hi": 0.7322,
+            "n": 1146
+          },
+          "PATRONYMIC": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 478
+          },
+          "FIN": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 613
+          },
+          "IDCARDNUM": {
+            "point": 0.0035,
+            "lo": 0.0,
+            "hi": 0.0114,
+            "n": 284
+          },
+          "PASSPORTNUM": {
+            "point": 0.0103,
+            "lo": 0.0,
+            "hi": 0.0262,
+            "n": 195
+          },
+          "TAXNUM": {
+            "point": 0.7581,
+            "lo": 0.7124,
+            "hi": 0.8029,
+            "n": 463
+          },
+          "IBAN": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 569
+          },
+          "BANKACCOUNT": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 276
+          },
+          "CREDITCARDNUMBER": {
+            "point": 0.8924,
+            "lo": 0.841,
+            "hi": 0.938,
+            "n": 158
+          },
+          "TELEPHONENUM": {
+            "point": 0.6481,
+            "lo": 0.6086,
+            "hi": 0.6876,
+            "n": 594
+          },
+          "EMAIL": {
+            "point": 0.7259,
+            "lo": 0.6795,
+            "hi": 0.7685,
+            "n": 405
+          },
+          "DATE": {
+            "point": 0.8301,
+            "lo": 0.7911,
+            "hi": 0.8706,
+            "n": 359
+          },
+          "STREET": {
+            "point": 0.5413,
+            "lo": 0.4931,
+            "hi": 0.5896,
+            "n": 436
+          },
+          "BUILDINGNUM": {
+            "point": 0.1881,
+            "lo": 0.1514,
+            "hi": 0.229,
+            "n": 436
+          },
+          "CITY": {
+            "point": 0.3112,
+            "lo": 0.2767,
+            "hi": 0.3476,
+            "n": 588
+          },
+          "POSTCODE": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 187
+          },
+          "VEHICLEPLATE": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 182
+          }
+        },
+        "pii_free_neutral_char_pct_ci": {
+          "point": 7.5149,
+          "lo": 7.1172,
+          "hi": 7.8876,
+          "n": 88903
+        }
+      }
+    },
+    "R3": {
+      "micro": {
+        "tp": 3345,
+        "fp": 4351,
+        "fn": 4974,
+        "precision": 0.4346,
+        "recall": 0.4021,
+        "f1": 0.4177
+      },
+      "macro_f1": 0.347,
+      "per_label": {
+        "GIVENNAME": {
+          "tp": 471,
+          "fp": 483,
+          "fn": 479,
+          "precision": 0.4937,
+          "recall": 0.4958,
+          "f1": 0.4947
+        },
+        "SURNAME": {
+          "tp": 555,
+          "fp": 189,
+          "fn": 591,
+          "precision": 0.746,
+          "recall": 0.4843,
+          "f1": 0.5873
+        },
+        "PATRONYMIC": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 478,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "FIN": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 613,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "IDCARDNUM": {
+          "tp": 2,
+          "fp": 147,
+          "fn": 282,
+          "precision": 0.0134,
+          "recall": 0.007,
+          "f1": 0.0092
+        },
+        "PASSPORTNUM": {
+          "tp": 49,
+          "fp": 213,
+          "fn": 146,
+          "precision": 0.187,
+          "recall": 0.2513,
+          "f1": 0.2144
+        },
+        "TAXNUM": {
+          "tp": 89,
+          "fp": 3,
+          "fn": 374,
+          "precision": 0.9674,
+          "recall": 0.1922,
+          "f1": 0.3207
+        },
+        "IBAN": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 569,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "BANKACCOUNT": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 276,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 147,
+          "fp": 12,
+          "fn": 11,
+          "precision": 0.9245,
+          "recall": 0.9304,
+          "f1": 0.9274
+        },
+        "TELEPHONENUM": {
+          "tp": 467,
+          "fp": 69,
+          "fn": 127,
+          "precision": 0.8713,
+          "recall": 0.7862,
+          "f1": 0.8265
+        },
+        "EMAIL": {
+          "tp": 395,
+          "fp": 6,
+          "fn": 10,
+          "precision": 0.985,
+          "recall": 0.9753,
+          "f1": 0.9801
+        },
+        "DATE": {
+          "tp": 313,
+          "fp": 895,
+          "fn": 46,
+          "precision": 0.2591,
+          "recall": 0.8719,
+          "f1": 0.3995
+        },
+        "STREET": {
+          "tp": 234,
+          "fp": 363,
+          "fn": 202,
+          "precision": 0.392,
+          "recall": 0.5367,
+          "f1": 0.453
+        },
+        "BUILDINGNUM": {
+          "tp": 270,
+          "fp": 233,
+          "fn": 166,
+          "precision": 0.5368,
+          "recall": 0.6193,
+          "f1": 0.5751
+        },
+        "CITY": {
+          "tp": 353,
+          "fp": 603,
+          "fn": 235,
+          "precision": 0.3692,
+          "recall": 0.6003,
+          "f1": 0.4573
+        },
+        "POSTCODE": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 187,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "VEHICLEPLATE": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 182,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "group_recall": {
+        "names": 0.3986,
+        "identifiers": 0.1047,
+        "contact": 0.8629,
+        "quasi": 0.5833
+      },
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 160,
+        "fp_spans": 839,
+        "fp_doc_rate": 1.0,
+        "neutral_char_pct": 7.1257
+      },
+      "hard_negatives": {
+        "total": 7355,
+        "flagged": 2001,
+        "flagged_pct": 27.206
+      },
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20261204,
+        "micro_recall_ci": {
+          "point": 0.4021,
+          "lo": 0.3898,
+          "hi": 0.4138,
+          "n": 8319
+        },
+        "micro_precision_ci": {
+          "point": 0.4346,
+          "lo": 0.421,
+          "hi": 0.4487,
+          "n": 7696
+        },
+        "micro_f1_ci": {
+          "point": 0.4177,
+          "lo": 0.4066,
+          "hi": 0.4296
+        },
+        "group_recall_ci": {
+          "names": {
+            "point": 0.3986,
+            "lo": 0.3747,
+            "hi": 0.4229,
+            "n": 2574
+          },
+          "identifiers": {
+            "point": 0.1047,
+            "lo": 0.095,
+            "hi": 0.1145,
+            "n": 2740
+          },
+          "contact": {
+            "point": 0.8629,
+            "lo": 0.8418,
+            "hi": 0.8842,
+            "n": 999
+          },
+          "quasi": {
+            "point": 0.5833,
+            "lo": 0.561,
+            "hi": 0.6074,
+            "n": 2006
+          }
+        },
+        "per_label_recall_ci": {
+          "GIVENNAME": {
+            "point": 0.4958,
+            "lo": 0.4563,
+            "hi": 0.5314,
+            "n": 950
+          },
+          "SURNAME": {
+            "point": 0.4843,
+            "lo": 0.4533,
+            "hi": 0.5147,
+            "n": 1146
+          },
+          "PATRONYMIC": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 478
+          },
+          "FIN": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 613
+          },
+          "IDCARDNUM": {
+            "point": 0.007,
+            "lo": 0.0,
+            "hi": 0.0177,
+            "n": 284
+          },
+          "PASSPORTNUM": {
+            "point": 0.2513,
+            "lo": 0.1896,
+            "hi": 0.311,
+            "n": 195
+          },
+          "TAXNUM": {
+            "point": 0.1922,
+            "lo": 0.1545,
+            "hi": 0.2275,
+            "n": 463
+          },
+          "IBAN": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 569
+          },
+          "BANKACCOUNT": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 276
+          },
+          "CREDITCARDNUMBER": {
+            "point": 0.9304,
+            "lo": 0.8868,
+            "hi": 0.9693,
+            "n": 158
+          },
+          "TELEPHONENUM": {
+            "point": 0.7862,
+            "lo": 0.7543,
+            "hi": 0.8214,
+            "n": 594
+          },
+          "EMAIL": {
+            "point": 0.9753,
+            "lo": 0.96,
+            "hi": 0.9882,
+            "n": 405
+          },
+          "DATE": {
+            "point": 0.8719,
+            "lo": 0.8384,
+            "hi": 0.9053,
+            "n": 359
+          },
+          "STREET": {
+            "point": 0.5367,
+            "lo": 0.4896,
+            "hi": 0.5845,
+            "n": 436
+          },
+          "BUILDINGNUM": {
+            "point": 0.6193,
+            "lo": 0.5717,
+            "hi": 0.6645,
+            "n": 436
+          },
+          "CITY": {
+            "point": 0.6003,
+            "lo": 0.5656,
+            "hi": 0.638,
+            "n": 588
+          },
+          "POSTCODE": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 187
+          },
+          "VEHICLEPLATE": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 182
+          }
+        },
+        "pii_free_neutral_char_pct_ci": {
+          "point": 7.1257,
+          "lo": 6.7161,
+          "hi": 7.588,
+          "n": 88903
+        }
+      }
+    }
+  },
+  "v1_test": {
+    "gt__C0": {
+      "standalone": {
+        "leakage_dc_pct": 2.8708,
+        "leakage_any_pct": 23.445,
+        "group_recall": {
+          "names": 0.994,
+          "identifiers": 1.0,
+          "contact": 1.0,
+          "patronymic": 1.0,
+          "quasi": 0.8743
+        },
+        "per_label_recall": {
+          "ADDRESS": 0.9021,
+          "CITY": 1.0,
+          "CREDITCARDNUMBER": 1.0,
+          "DATE": 0.7755,
+          "EMAIL": 1.0,
+          "FIN": 1.0,
+          "GIVENNAME": 0.984,
+          "IBAN": 1.0,
+          "IDCARDNUM": 1.0,
+          "PASSPORTNUM": 1.0,
+          "PATRONYMIC": 1.0,
+          "SURNAME": 1.0,
+          "TAXNUM": 1.0,
+          "TELEPHONENUM": 1.0
+        },
+        "distractor_flagged_pct": 17.3494,
+        "non_id_distractor_flagged_pct": 12.6809,
+        "neutral_char_pct": 0.0457,
+        "bootstrap_ci": {
+          "n_boot": 1000,
+          "seed": 20261204,
+          "leakage_dc_pct_ci": {
+            "point": 2.8708,
+            "lo": 0.9479,
+            "hi": 5.4201,
+            "n": 209
+          },
+          "leakage_any_pct_ci": {
+            "point": 23.445,
+            "lo": 17.8396,
+            "hi": 29.4125,
+            "n": 209
+          },
+          "neutral_char_pct_ci": {
+            "point": 0.0457,
+            "lo": 0.0238,
+            "hi": 0.0689,
+            "n": 188013
+          },
+          "non_id_distractor_flagged_pct_ci": {
+            "point": 12.6809,
+            "lo": 10.7495,
+            "hi": 14.8913,
+            "n": 2350
+          },
+          "group_recall_ci": {
+            "names": {
+              "point": 0.994,
+              "lo": 0.9886,
+              "hi": 0.998,
+              "n": 1006
+            },
+            "identifiers": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 513
+            },
+            "contact": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 227
+            },
+            "patronymic": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 212
+            },
+            "quasi": {
+              "point": 0.8743,
+              "lo": 0.8389,
+              "hi": 0.9079,
+              "n": 374
+            }
+          },
+          "per_label_recall_ci": {
+            "ADDRESS": {
+              "point": 0.9021,
+              "lo": 0.8482,
+              "hi": 0.9478,
+              "n": 143
+            },
+            "CITY": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 84
+            },
+            "CREDITCARDNUMBER": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 28
+            },
+            "DATE": {
+              "point": 0.7755,
+              "lo": 0.7103,
+              "hi": 0.8425,
+              "n": 147
+            },
+            "EMAIL": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 84
+            },
+            "FIN": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 184
+            },
+            "GIVENNAME": {
+              "point": 0.984,
+              "lo": 0.9699,
+              "hi": 0.9947,
+              "n": 375
+            },
+            "IBAN": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 88
+            },
+            "IDCARDNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 140
+            },
+            "PASSPORTNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 50
+            },
+            "PATRONYMIC": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 212
+            },
+            "SURNAME": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 631
+            },
+            "TAXNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 23
+            },
+            "TELEPHONENUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 143
+            }
+          }
+        }
+      },
+      "with_r1np": {
+        "leakage_dc_pct": 2.8708,
+        "leakage_any_pct": 9.5694,
+        "group_recall": {
+          "names": 0.994,
+          "identifiers": 1.0,
+          "contact": 1.0,
+          "patronymic": 1.0,
+          "quasi": 0.9626
+        },
+        "per_label_recall": {
+          "ADDRESS": 0.9021,
+          "CITY": 1.0,
+          "CREDITCARDNUMBER": 1.0,
+          "DATE": 1.0,
+          "EMAIL": 1.0,
+          "FIN": 1.0,
+          "GIVENNAME": 0.984,
+          "IBAN": 1.0,
+          "IDCARDNUM": 1.0,
+          "PASSPORTNUM": 1.0,
+          "PATRONYMIC": 1.0,
+          "SURNAME": 1.0,
+          "TAXNUM": 1.0,
+          "TELEPHONENUM": 1.0
+        },
+        "distractor_flagged_pct": 39.759,
+        "non_id_distractor_flagged_pct": 36.1702,
+        "neutral_char_pct": 0.0457,
+        "bootstrap_ci": {
+          "n_boot": 1000,
+          "seed": 20261204,
+          "leakage_dc_pct_ci": {
+            "point": 2.8708,
+            "lo": 0.9479,
+            "hi": 5.4201,
+            "n": 209
+          },
+          "leakage_any_pct_ci": {
+            "point": 9.5694,
+            "lo": 6.0446,
+            "hi": 13.7935,
+            "n": 209
+          },
+          "neutral_char_pct_ci": {
+            "point": 0.0457,
+            "lo": 0.0238,
+            "hi": 0.0689,
+            "n": 188013
+          },
+          "non_id_distractor_flagged_pct_ci": {
+            "point": 36.1702,
+            "lo": 35.3259,
+            "hi": 37.1955,
+            "n": 2350
+          },
+          "group_recall_ci": {
+            "names": {
+              "point": 0.994,
+              "lo": 0.9886,
+              "hi": 0.998,
+              "n": 1006
+            },
+            "identifiers": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 513
+            },
+            "contact": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 227
+            },
+            "patronymic": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 212
+            },
+            "quasi": {
+              "point": 0.9626,
+              "lo": 0.9427,
+              "hi": 0.9796,
+              "n": 374
+            }
+          },
+          "per_label_recall_ci": {
+            "ADDRESS": {
+              "point": 0.9021,
+              "lo": 0.8482,
+              "hi": 0.9478,
+              "n": 143
+            },
+            "CITY": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 84
+            },
+            "CREDITCARDNUMBER": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 28
+            },
+            "DATE": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 147
+            },
+            "EMAIL": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 84
+            },
+            "FIN": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 184
+            },
+            "GIVENNAME": {
+              "point": 0.984,
+              "lo": 0.9699,
+              "hi": 0.9947,
+              "n": 375
+            },
+            "IBAN": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 88
+            },
+            "IDCARDNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 140
+            },
+            "PASSPORTNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 50
+            },
+            "PATRONYMIC": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 212
+            },
+            "SURNAME": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 631
+            },
+            "TAXNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 23
+            },
+            "TELEPHONENUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 143
+            }
+          }
+        }
+      },
+      "R1np": {
+        "leakage_dc_pct": 100.0,
+        "leakage_any_pct": 100.0,
+        "group_recall": {
+          "names": 0.0,
+          "identifiers": 0.9025,
+          "contact": 1.0,
+          "patronymic": 1.0,
+          "quasi": 0.393
+        },
+        "per_label_recall": {
+          "ADDRESS": 0.0,
+          "CITY": 0.0,
+          "CREDITCARDNUMBER": 1.0,
+          "DATE": 1.0,
+          "EMAIL": 1.0,
+          "FIN": 1.0,
+          "GIVENNAME": 0.0,
+          "IBAN": 1.0,
+          "IDCARDNUM": 1.0,
+          "PASSPORTNUM": 0.0,
+          "PATRONYMIC": 1.0,
+          "SURNAME": 0.0,
+          "TAXNUM": 1.0,
+          "TELEPHONENUM": 1.0
+        },
+        "distractor_flagged_pct": 35.6627,
+        "non_id_distractor_flagged_pct": 31.8298,
+        "neutral_char_pct": 0.0,
+        "bootstrap_ci": {
+          "n_boot": 1000,
+          "seed": 20261204,
+          "leakage_dc_pct_ci": {
+            "point": 100.0,
+            "lo": 100.0,
+            "hi": 100.0,
+            "n": 209
+          },
+          "leakage_any_pct_ci": {
+            "point": 100.0,
+            "lo": 100.0,
+            "hi": 100.0,
+            "n": 209
+          },
+          "neutral_char_pct_ci": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 188013
+          },
+          "non_id_distractor_flagged_pct_ci": {
+            "point": 31.8298,
+            "lo": 31.5333,
+            "hi": 32.1358,
+            "n": 2350
+          },
+          "group_recall_ci": {
+            "names": {
+              "point": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "n": 1006
+            },
+            "identifiers": {
+              "point": 0.9025,
+              "lo": 0.8845,
+              "hi": 0.9225,
+              "n": 513
+            },
+            "contact": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 227
+            },
+            "patronymic": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 212
+            },
+            "quasi": {
+              "point": 0.393,
+              "lo": 0.3701,
+              "hi": 0.4183,
+              "n": 374
+            }
+          },
+          "per_label_recall_ci": {
+            "ADDRESS": {
+              "point": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "n": 143
+            },
+            "CITY": {
+              "point": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "n": 84
+            },
+            "CREDITCARDNUMBER": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 28
+            },
+            "DATE": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 147
+            },
+            "EMAIL": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 84
+            },
+            "FIN": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 184
+            },
+            "GIVENNAME": {
+              "point": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "n": 375
+            },
+            "IBAN": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 88
+            },
+            "IDCARDNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 140
+            },
+            "PASSPORTNUM": {
+              "point": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "n": 50
+            },
+            "PATRONYMIC": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 212
+            },
+            "SURNAME": {
+              "point": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "n": 631
+            },
+            "TAXNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 23
+            },
+            "TELEPHONENUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 143
+            }
+          }
+        }
+      },
+      "R_v2": {
+        "leakage_dc_pct": 74.1627,
+        "leakage_any_pct": 79.4258,
+        "group_recall": {
+          "names": 0.9374,
+          "identifiers": 0.6881,
+          "contact": 0.8899,
+          "patronymic": 0.7028,
+          "quasi": 0.7326
+        },
+        "per_label_recall": {
+          "ADDRESS": 0.8811,
+          "CITY": 0.9405,
+          "CREDITCARDNUMBER": 1.0,
+          "DATE": 0.4694,
+          "EMAIL": 0.7024,
+          "FIN": 0.5217,
+          "GIVENNAME": 0.8933,
+          "IBAN": 0.2955,
+          "IDCARDNUM": 1.0,
+          "PASSPORTNUM": 0.8,
+          "PATRONYMIC": 0.7028,
+          "SURNAME": 0.9635,
+          "TAXNUM": 1.0,
+          "TELEPHONENUM": 1.0
+        },
+        "distractor_flagged_pct": 28.755,
+        "non_id_distractor_flagged_pct": 26.2128,
+        "neutral_char_pct": 0.2691,
+        "bootstrap_ci": {
+          "n_boot": 1000,
+          "seed": 20261204,
+          "leakage_dc_pct_ci": {
+            "point": 74.1627,
+            "lo": 68.4974,
+            "hi": 79.3996,
+            "n": 209
+          },
+          "leakage_any_pct_ci": {
+            "point": 79.4258,
+            "lo": 74.6246,
+            "hi": 84.2652,
+            "n": 209
+          },
+          "neutral_char_pct_ci": {
+            "point": 0.2691,
+            "lo": 0.2169,
+            "hi": 0.3244,
+            "n": 188013
+          },
+          "non_id_distractor_flagged_pct_ci": {
+            "point": 26.2128,
+            "lo": 22.8485,
+            "hi": 29.9765,
+            "n": 2350
+          },
+          "group_recall_ci": {
+            "names": {
+              "point": 0.9374,
+              "lo": 0.9187,
+              "hi": 0.9542,
+              "n": 1006
+            },
+            "identifiers": {
+              "point": 0.6881,
+              "lo": 0.6544,
+              "hi": 0.72,
+              "n": 513
+            },
+            "contact": {
+              "point": 0.8899,
+              "lo": 0.8502,
+              "hi": 0.9261,
+              "n": 227
+            },
+            "patronymic": {
+              "point": 0.7028,
+              "lo": 0.6359,
+              "hi": 0.7704,
+              "n": 212
+            },
+            "quasi": {
+              "point": 0.7326,
+              "lo": 0.688,
+              "hi": 0.7793,
+              "n": 374
+            }
+          },
+          "per_label_recall_ci": {
+            "ADDRESS": {
+              "point": 0.8811,
+              "lo": 0.8252,
+              "hi": 0.9315,
+              "n": 143
+            },
+            "CITY": {
+              "point": 0.9405,
+              "lo": 0.875,
+              "hi": 0.9896,
+              "n": 84
+            },
+            "CREDITCARDNUMBER": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 28
+            },
+            "DATE": {
+              "point": 0.4694,
+              "lo": 0.3931,
+              "hi": 0.5541,
+              "n": 147
+            },
+            "EMAIL": {
+              "point": 0.7024,
+              "lo": 0.6,
+              "hi": 0.7955,
+              "n": 84
+            },
+            "FIN": {
+              "point": 0.5217,
+              "lo": 0.4382,
+              "hi": 0.5967,
+              "n": 184
+            },
+            "GIVENNAME": {
+              "point": 0.8933,
+              "lo": 0.852,
+              "hi": 0.9284,
+              "n": 375
+            },
+            "IBAN": {
+              "point": 0.2955,
+              "lo": 0.1977,
+              "hi": 0.3933,
+              "n": 88
+            },
+            "IDCARDNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 140
+            },
+            "PASSPORTNUM": {
+              "point": 0.8,
+              "lo": 0.6874,
+              "hi": 0.9057,
+              "n": 50
+            },
+            "PATRONYMIC": {
+              "point": 0.7028,
+              "lo": 0.6359,
+              "hi": 0.7704,
+              "n": 212
+            },
+            "SURNAME": {
+              "point": 0.9635,
+              "lo": 0.944,
+              "hi": 0.981,
+              "n": 631
+            },
+            "TAXNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 23
+            },
+            "TELEPHONENUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 143
+            }
+          }
+        }
+      },
+      "R3": {
+        "leakage_dc_pct": 89.9522,
+        "leakage_any_pct": 89.9522,
+        "group_recall": {
+          "names": 0.6819,
+          "identifiers": 0.4756,
+          "contact": 0.8326,
+          "patronymic": 0.4811,
+          "quasi": 0.746
+        },
+        "per_label_recall": {
+          "ADDRESS": 0.8601,
+          "CITY": 1.0,
+          "CREDITCARDNUMBER": 1.0,
+          "DATE": 0.4898,
+          "EMAIL": 0.7738,
+          "FIN": 0.3315,
+          "GIVENNAME": 0.6933,
+          "IBAN": 0.0455,
+          "IDCARDNUM": 1.0,
+          "PASSPORTNUM": 0.08,
+          "PATRONYMIC": 0.4811,
+          "SURNAME": 0.6751,
+          "TAXNUM": 0.3043,
+          "TELEPHONENUM": 0.8671
+        },
+        "distractor_flagged_pct": 31.6064,
+        "non_id_distractor_flagged_pct": 32.8511,
+        "neutral_char_pct": 0.1644,
+        "bootstrap_ci": {
+          "n_boot": 1000,
+          "seed": 20261204,
+          "leakage_dc_pct_ci": {
+            "point": 89.9522,
+            "lo": 85.922,
+            "hi": 93.7814,
+            "n": 209
+          },
+          "leakage_any_pct_ci": {
+            "point": 89.9522,
+            "lo": 85.922,
+            "hi": 93.7814,
+            "n": 209
+          },
+          "neutral_char_pct_ci": {
+            "point": 0.1644,
+            "lo": 0.1183,
+            "hi": 0.2144,
+            "n": 188013
+          },
+          "non_id_distractor_flagged_pct_ci": {
+            "point": 32.8511,
+            "lo": 31.9009,
+            "hi": 33.7243,
+            "n": 2350
+          },
+          "group_recall_ci": {
+            "names": {
+              "point": 0.6819,
+              "lo": 0.6481,
+              "hi": 0.7128,
+              "n": 1006
+            },
+            "identifiers": {
+              "point": 0.4756,
+              "lo": 0.4435,
+              "hi": 0.5077,
+              "n": 513
+            },
+            "contact": {
+              "point": 0.8326,
+              "lo": 0.7807,
+              "hi": 0.8767,
+              "n": 227
+            },
+            "patronymic": {
+              "point": 0.4811,
+              "lo": 0.4086,
+              "hi": 0.5534,
+              "n": 212
+            },
+            "quasi": {
+              "point": 0.746,
+              "lo": 0.7065,
+              "hi": 0.7865,
+              "n": 374
+            }
+          },
+          "per_label_recall_ci": {
+            "ADDRESS": {
+              "point": 0.8601,
+              "lo": 0.7959,
+              "hi": 0.9124,
+              "n": 143
+            },
+            "CITY": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 84
+            },
+            "CREDITCARDNUMBER": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 28
+            },
+            "DATE": {
+              "point": 0.4898,
+              "lo": 0.4094,
+              "hi": 0.5667,
+              "n": 147
+            },
+            "EMAIL": {
+              "point": 0.7738,
+              "lo": 0.6736,
+              "hi": 0.8571,
+              "n": 84
+            },
+            "FIN": {
+              "point": 0.3315,
+              "lo": 0.2655,
+              "hi": 0.399,
+              "n": 184
+            },
+            "GIVENNAME": {
+              "point": 0.6933,
+              "lo": 0.6417,
+              "hi": 0.7419,
+              "n": 375
+            },
+            "IBAN": {
+              "point": 0.0455,
+              "lo": 0.0103,
+              "hi": 0.092,
+              "n": 88
+            },
+            "IDCARDNUM": {
+              "point": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "n": 140
+            },
+            "PASSPORTNUM": {
+              "point": 0.08,
+              "lo": 0.0196,
+              "hi": 0.1591,
+              "n": 50
+            },
+            "PATRONYMIC": {
+              "point": 0.4811,
+              "lo": 0.4086,
+              "hi": 0.5534,
+              "n": 212
+            },
+            "SURNAME": {
+              "point": 0.6751,
+              "lo": 0.633,
+              "hi": 0.7148,
+              "n": 631
+            },
+            "TAXNUM": {
+              "point": 0.3043,
+              "lo": 0.1153,
+              "hi": 0.5,
+              "n": 23
+            },
+            "TELEPHONENUM": {
+              "point": 0.8671,
+              "lo": 0.8143,
+              "hi": 0.9143,
+              "n": 143
+            }
+          }
+        }
+      }
+    }
+  },
+  "oog": {
+    "standalone": {
+      "n_texts": 36,
+      "names_total": 216,
+      "names_leaked": 15,
+      "names_leak_rate": 0.0694,
+      "pii_total": 245,
+      "pii_leaked": 21,
+      "pii_leak_rate": 0.0857,
+      "distractor_total": 54,
+      "distractor_flagged_pct": 14.8148,
+      "pii_free_words": 1574,
+      "pii_free_fp_name_spans": 10,
+      "pii_free_fp_per_1k_words": 6.3532,
+      "pii_free_neutral_char_pct": 4.541,
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20261204,
+        "names_leak_rate_ci": {
+          "point": 0.0694,
+          "lo": 0.018,
+          "hi": 0.1171,
+          "n": 216
+        },
+        "pii_leak_rate_ci": {
+          "point": 0.0857,
+          "lo": 0.0429,
+          "hi": 0.1313,
+          "n": 245
+        },
+        "pii_free_neutral_char_pct_ci": {
+          "point": 4.541,
+          "lo": 0.816,
+          "hi": 11.7694,
+          "n": 11165
+        }
+      }
+    },
+    "with_r1np": {
+      "n_texts": 36,
+      "names_total": 216,
+      "names_leaked": 15,
+      "names_leak_rate": 0.0694,
+      "pii_total": 245,
+      "pii_leaked": 18,
+      "pii_leak_rate": 0.0735,
+      "distractor_total": 54,
+      "distractor_flagged_pct": 14.8148,
+      "pii_free_words": 1574,
+      "pii_free_fp_name_spans": 10,
+      "pii_free_fp_per_1k_words": 6.3532,
+      "pii_free_neutral_char_pct": 4.8455,
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20261204,
+        "names_leak_rate_ci": {
+          "point": 0.0694,
+          "lo": 0.018,
+          "hi": 0.1171,
+          "n": 216
+        },
+        "pii_leak_rate_ci": {
+          "point": 0.0735,
+          "lo": 0.028,
+          "hi": 0.1206,
+          "n": 245
+        },
+        "pii_free_neutral_char_pct_ci": {
+          "point": 4.8455,
+          "lo": 0.9201,
+          "hi": 11.9681,
+          "n": 11165
+        }
+      }
+    },
+    "R1np": {
+      "n_texts": 36,
+      "names_total": 216,
+      "names_leaked": 216,
+      "names_leak_rate": 1.0,
+      "pii_total": 245,
+      "pii_leaked": 221,
+      "pii_leak_rate": 0.902,
+      "distractor_total": 54,
+      "distractor_flagged_pct": 3.7037,
+      "pii_free_words": 1574,
+      "pii_free_fp_name_spans": 0,
+      "pii_free_fp_per_1k_words": 0.0,
+      "pii_free_neutral_char_pct": 0.3045,
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20261204,
+        "names_leak_rate_ci": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 216
+        },
+        "pii_leak_rate_ci": {
+          "point": 0.902,
+          "lo": 0.83,
+          "hi": 0.957,
+          "n": 245
+        },
+        "pii_free_neutral_char_pct_ci": {
+          "point": 0.3045,
+          "lo": 0.0,
+          "hi": 0.8759,
+          "n": 11165
+        }
+      }
+    },
+    "R_v2": {
+      "n_texts": 36,
+      "names_total": 216,
+      "names_leaked": 39,
+      "names_leak_rate": 0.1806,
+      "pii_total": 245,
+      "pii_leaked": 57,
+      "pii_leak_rate": 0.2327,
+      "distractor_total": 54,
+      "distractor_flagged_pct": 44.4444,
+      "pii_free_words": 1574,
+      "pii_free_fp_name_spans": 10,
+      "pii_free_fp_per_1k_words": 6.3532,
+      "pii_free_neutral_char_pct": 1.1285,
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20261204,
+        "names_leak_rate_ci": {
+          "point": 0.1806,
+          "lo": 0.0777,
+          "hi": 0.2911,
+          "n": 216
+        },
+        "pii_leak_rate_ci": {
+          "point": 0.2327,
+          "lo": 0.1446,
+          "hi": 0.3292,
+          "n": 245
+        },
+        "pii_free_neutral_char_pct_ci": {
+          "point": 1.1285,
+          "lo": 0.2002,
+          "hi": 2.4212,
+          "n": 11165
+        }
+      }
+    },
+    "R3": {
+      "n_texts": 36,
+      "names_total": 216,
+      "names_leaked": 51,
+      "names_leak_rate": 0.2361,
+      "pii_total": 245,
+      "pii_leaked": 65,
+      "pii_leak_rate": 0.2653,
+      "distractor_total": 54,
+      "distractor_flagged_pct": 48.1481,
+      "pii_free_words": 1574,
+      "pii_free_fp_name_spans": 13,
+      "pii_free_fp_per_1k_words": 8.2592,
+      "pii_free_neutral_char_pct": 1.2002,
+      "bootstrap_ci": {
+        "n_boot": 1000,
+        "seed": 20261204,
+        "names_leak_rate_ci": {
+          "point": 0.2361,
+          "lo": 0.1156,
+          "hi": 0.3674,
+          "n": 216
+        },
+        "pii_leak_rate_ci": {
+          "point": 0.2653,
+          "lo": 0.1614,
+          "hi": 0.3736,
+          "n": 245
+        },
+        "pii_free_neutral_char_pct_ci": {
+          "point": 1.2002,
+          "lo": 0.4578,
+          "hi": 2.3517,
+          "n": 11165
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,531 @@
+{
+  "elapsed_sec": 1984.4,
+  "rule": "Recall-first selection on OOG-dev (real-text validation set; reports/06_oog_dev_adjudication.md). CPU kernel.\n\nLeak = label-agnostic coverage: a gold PII span leaks unless every non-whitespace char is inside some predicted span.\nOver-masking = share of non-whitespace characters OUTSIDE gold PII spans that are masked (all texts), plus the\nsame share on the PII-free families and the share of distractor spans masked (>= 50% of their chars).\n\nPre-registered rule (written before any OOG-dev number was seen):\n  feasible : non-PII masked char % (all texts) <= 3.0\n  primary  : fewest leaked PII spans on OOG-dev\n  tie-break: lower non-PII masked char %, then fewer parts\nEvery leaked span of every system is dumped with context (validation data: inspection is allowed).\n",
+  "selected": "X_30",
+  "ranking": [
+    "X_30",
+    "X_50",
+    "M_30",
+    "M_15",
+    "M_50",
+    "X_70",
+    "M_80"
+  ],
+  "infeasible": [
+    "G2_tuned",
+    "G2_cap35",
+    "G2_ge20",
+    "G2_ge10",
+    "G4_tuned",
+    "G4_cap35",
+    "G4_ge20",
+    "G2_tuned+M_50",
+    "G2_tuned+M_30",
+    "G2_cap35+M_30",
+    "G2_ge20+M_30",
+    "G2_ge20+M_15",
+    "G2_tuned+X_70",
+    "G2_tuned+X_50+M_50",
+    "G4_tuned+M_50",
+    "G4_ge20+M_30",
+    "G2_tuned+G4_tuned+M_50",
+    "G2_ge20+G4_ge20+M_30",
+    "G2_ge20+G4_ge20+M_30+X_50"
+  ],
+  "results": {
+    "G2_tuned": {
+      "leaked": 192,
+      "total": 829,
+      "leak_rate": 0.2316,
+      "leaked_by_family": {
+        "news": 60,
+        "wiki_mixed": 132
+      },
+      "leaked_by_label": {
+        "GIVENNAME": 92,
+        "SURNAME": 76,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 9
+      },
+      "nonpii_masked_char_pct": 6.103,
+      "piifree_masked_char_pct": 5.709,
+      "piifree_fp_spans_per_1k_words": 45.94,
+      "distractor_flagged_pct": 50.12
+    },
+    "G2_cap35": {
+      "leaked": 192,
+      "total": 829,
+      "leak_rate": 0.2316,
+      "leaked_by_family": {
+        "news": 60,
+        "wiki_mixed": 132
+      },
+      "leaked_by_label": {
+        "GIVENNAME": 92,
+        "SURNAME": 76,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 9
+      },
+      "nonpii_masked_char_pct": 6.266,
+      "piifree_masked_char_pct": 6.07,
+      "piifree_fp_spans_per_1k_words": 47.69,
+      "distractor_flagged_pct": 52.51
+    },
+    "G2_ge20": {
+      "leaked": 178,
+      "total": 829,
+      "leak_rate": 0.2147,
+      "leaked_by_family": {
+        "news": 57,
+        "wiki_mixed": 121
+      },
+      "leaked_by_label": {
+        "SURNAME": 69,
+        "GIVENNAME_INITIAL": 15,
+        "GIVENNAME": 85,
+        "PATRONYMIC": 9
+      },
+      "nonpii_masked_char_pct": 6.382,
+      "piifree_masked_char_pct": 6.269,
+      "piifree_fp_spans_per_1k_words": 49.44,
+      "distractor_flagged_pct": 52.98
+    },
+    "G2_ge10": {
+      "leaked": 159,
+      "total": 829,
+      "leak_rate": 0.1918,
+      "leaked_by_family": {
+        "news": 50,
+        "wiki_mixed": 109
+      },
+      "leaked_by_label": {
+        "SURNAME": 61,
+        "GIVENNAME_INITIAL": 15,
+        "GIVENNAME": 75,
+        "PATRONYMIC": 8
+      },
+      "nonpii_masked_char_pct": 6.594,
+      "piifree_masked_char_pct": 6.438,
+      "piifree_fp_spans_per_1k_words": 50.19,
+      "distractor_flagged_pct": 52.98
+    },
+    "G4_tuned": {
+      "leaked": 375,
+      "total": 829,
+      "leak_rate": 0.4524,
+      "leaked_by_family": {
+        "news": 125,
+        "wiki_mixed": 250
+      },
+      "leaked_by_label": {
+        "SURNAME": 155,
+        "GIVENNAME": 193,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 12
+      },
+      "nonpii_masked_char_pct": 3.2,
+      "piifree_masked_char_pct": 2.195,
+      "piifree_fp_spans_per_1k_words": 16.98,
+      "distractor_flagged_pct": 36.52
+    },
+    "G4_cap35": {
+      "leaked": 375,
+      "total": 829,
+      "leak_rate": 0.4524,
+      "leaked_by_family": {
+        "news": 125,
+        "wiki_mixed": 250
+      },
+      "leaked_by_label": {
+        "SURNAME": 155,
+        "GIVENNAME": 193,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 12
+      },
+      "nonpii_masked_char_pct": 3.339,
+      "piifree_masked_char_pct": 2.364,
+      "piifree_fp_spans_per_1k_words": 17.73,
+      "distractor_flagged_pct": 38.66
+    },
+    "G4_ge20": {
+      "leaked": 362,
+      "total": 829,
+      "leak_rate": 0.4367,
+      "leaked_by_family": {
+        "news": 117,
+        "wiki_mixed": 245
+      },
+      "leaked_by_label": {
+        "GIVENNAME": 187,
+        "SURNAME": 148,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 12
+      },
+      "nonpii_masked_char_pct": 3.505,
+      "piifree_masked_char_pct": 2.853,
+      "piifree_fp_spans_per_1k_words": 19.98,
+      "distractor_flagged_pct": 41.05
+    },
+    "M_80": {
+      "leaked": 492,
+      "total": 829,
+      "leak_rate": 0.5935,
+      "leaked_by_family": {
+        "news": 187,
+        "wiki_mixed": 305
+      },
+      "leaked_by_label": {
+        "SURNAME": 228,
+        "GIVENNAME": 241,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 8
+      },
+      "nonpii_masked_char_pct": 0.63,
+      "piifree_masked_char_pct": 1.278,
+      "piifree_fp_spans_per_1k_words": 12.23,
+      "distractor_flagged_pct": 5.97
+    },
+    "M_50": {
+      "leaked": 462,
+      "total": 829,
+      "leak_rate": 0.5573,
+      "leaked_by_family": {
+        "news": 179,
+        "wiki_mixed": 283
+      },
+      "leaked_by_label": {
+        "SURNAME": 219,
+        "GIVENNAME": 220,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 8
+      },
+      "nonpii_masked_char_pct": 0.74,
+      "piifree_masked_char_pct": 1.496,
+      "piifree_fp_spans_per_1k_words": 14.98,
+      "distractor_flagged_pct": 6.44
+    },
+    "M_30": {
+      "leaked": 458,
+      "total": 829,
+      "leak_rate": 0.5525,
+      "leaked_by_family": {
+        "news": 179,
+        "wiki_mixed": 279
+      },
+      "leaked_by_label": {
+        "SURNAME": 219,
+        "GIVENNAME": 216,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 8
+      },
+      "nonpii_masked_char_pct": 0.763,
+      "piifree_masked_char_pct": 1.515,
+      "piifree_fp_spans_per_1k_words": 15.23,
+      "distractor_flagged_pct": 6.44
+    },
+    "M_15": {
+      "leaked": 458,
+      "total": 829,
+      "leak_rate": 0.5525,
+      "leaked_by_family": {
+        "news": 179,
+        "wiki_mixed": 279
+      },
+      "leaked_by_label": {
+        "SURNAME": 219,
+        "GIVENNAME": 216,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 8
+      },
+      "nonpii_masked_char_pct": 0.763,
+      "piifree_masked_char_pct": 1.515,
+      "piifree_fp_spans_per_1k_words": 15.23,
+      "distractor_flagged_pct": 6.44
+    },
+    "X_70": {
+      "leaked": 469,
+      "total": 829,
+      "leak_rate": 0.5657,
+      "leaked_by_family": {
+        "news": 199,
+        "wiki_mixed": 270
+      },
+      "leaked_by_label": {
+        "SURNAME": 220,
+        "GIVENNAME": 223,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 11
+      },
+      "nonpii_masked_char_pct": 1.623,
+      "piifree_masked_char_pct": 1.985,
+      "piifree_fp_spans_per_1k_words": 17.23,
+      "distractor_flagged_pct": 12.89
+    },
+    "X_50": {
+      "leaked": 454,
+      "total": 829,
+      "leak_rate": 0.5476,
+      "leaked_by_family": {
+        "news": 197,
+        "wiki_mixed": 257
+      },
+      "leaked_by_label": {
+        "SURNAME": 215,
+        "GIVENNAME": 213,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 11
+      },
+      "nonpii_masked_char_pct": 2.311,
+      "piifree_masked_char_pct": 2.387,
+      "piifree_fp_spans_per_1k_words": 20.97,
+      "distractor_flagged_pct": 20.29
+    },
+    "X_30": {
+      "leaked": 451,
+      "total": 829,
+      "leak_rate": 0.544,
+      "leaked_by_family": {
+        "news": 196,
+        "wiki_mixed": 255
+      },
+      "leaked_by_label": {
+        "SURNAME": 214,
+        "GIVENNAME": 211,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 11
+      },
+      "nonpii_masked_char_pct": 2.327,
+      "piifree_masked_char_pct": 2.387,
+      "piifree_fp_spans_per_1k_words": 20.97,
+      "distractor_flagged_pct": 20.29
+    },
+    "G2_tuned+M_50": {
+      "leaked": 161,
+      "total": 829,
+      "leak_rate": 0.1942,
+      "leaked_by_family": {
+        "news": 58,
+        "wiki_mixed": 103
+      },
+      "leaked_by_label": {
+        "GIVENNAME": 72,
+        "SURNAME": 68,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 6
+      },
+      "nonpii_masked_char_pct": 6.261,
+      "piifree_masked_char_pct": 6.04,
+      "piifree_fp_spans_per_1k_words": 60.92,
+      "distractor_flagged_pct": 51.31
+    },
+    "G2_tuned+M_30": {
+      "leaked": 161,
+      "total": 829,
+      "leak_rate": 0.1942,
+      "leaked_by_family": {
+        "news": 58,
+        "wiki_mixed": 103
+      },
+      "leaked_by_label": {
+        "GIVENNAME": 72,
+        "SURNAME": 68,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 6
+      },
+      "nonpii_masked_char_pct": 6.267,
+      "piifree_masked_char_pct": 6.04,
+      "piifree_fp_spans_per_1k_words": 61.17,
+      "distractor_flagged_pct": 51.31
+    },
+    "G2_cap35+M_30": {
+      "leaked": 161,
+      "total": 829,
+      "leak_rate": 0.1942,
+      "leaked_by_family": {
+        "news": 58,
+        "wiki_mixed": 103
+      },
+      "leaked_by_label": {
+        "GIVENNAME": 72,
+        "SURNAME": 68,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 6
+      },
+      "nonpii_masked_char_pct": 6.43,
+      "piifree_masked_char_pct": 6.401,
+      "piifree_fp_spans_per_1k_words": 62.92,
+      "distractor_flagged_pct": 53.7
+    },
+    "G2_ge20+M_30": {
+      "leaked": 149,
+      "total": 829,
+      "leak_rate": 0.1797,
+      "leaked_by_family": {
+        "news": 55,
+        "wiki_mixed": 94
+      },
+      "leaked_by_label": {
+        "SURNAME": 62,
+        "GIVENNAME_INITIAL": 15,
+        "GIVENNAME": 66,
+        "PATRONYMIC": 6
+      },
+      "nonpii_masked_char_pct": 6.527,
+      "piifree_masked_char_pct": 6.57,
+      "piifree_fp_spans_per_1k_words": 64.67,
+      "distractor_flagged_pct": 53.94
+    },
+    "G2_ge20+M_15": {
+      "leaked": 149,
+      "total": 829,
+      "leak_rate": 0.1797,
+      "leaked_by_family": {
+        "news": 55,
+        "wiki_mixed": 94
+      },
+      "leaked_by_label": {
+        "SURNAME": 62,
+        "GIVENNAME_INITIAL": 15,
+        "GIVENNAME": 66,
+        "PATRONYMIC": 6
+      },
+      "nonpii_masked_char_pct": 6.527,
+      "piifree_masked_char_pct": 6.57,
+      "piifree_fp_spans_per_1k_words": 64.67,
+      "distractor_flagged_pct": 53.94
+    },
+    "G2_tuned+X_70": {
+      "leaked": 164,
+      "total": 829,
+      "leak_rate": 0.1978,
+      "leaked_by_family": {
+        "news": 60,
+        "wiki_mixed": 104
+      },
+      "leaked_by_label": {
+        "GIVENNAME": 73,
+        "SURNAME": 69,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 7
+      },
+      "nonpii_masked_char_pct": 6.397,
+      "piifree_masked_char_pct": 5.927,
+      "piifree_fp_spans_per_1k_words": 63.17,
+      "distractor_flagged_pct": 51.79
+    },
+    "G2_tuned+X_50+M_50": {
+      "leaked": 148,
+      "total": 829,
+      "leak_rate": 0.1785,
+      "leaked_by_family": {
+        "news": 58,
+        "wiki_mixed": 90
+      },
+      "leaked_by_label": {
+        "GIVENNAME": 66,
+        "SURNAME": 61,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 6
+      },
+      "nonpii_masked_char_pct": 6.619,
+      "piifree_masked_char_pct": 6.292,
+      "piifree_fp_spans_per_1k_words": 81.9,
+      "distractor_flagged_pct": 53.46
+    },
+    "G4_tuned+M_50": {
+      "leaked": 303,
+      "total": 829,
+      "leak_rate": 0.3655,
+      "leaked_by_family": {
+        "news": 106,
+        "wiki_mixed": 197
+      },
+      "leaked_by_label": {
+        "SURNAME": 136,
+        "GIVENNAME": 144,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 8
+      },
+      "nonpii_masked_char_pct": 3.465,
+      "piifree_masked_char_pct": 2.774,
+      "piifree_fp_spans_per_1k_words": 31.96,
+      "distractor_flagged_pct": 38.66
+    },
+    "G4_ge20+M_30": {
+      "leaked": 292,
+      "total": 829,
+      "leak_rate": 0.3522,
+      "leaked_by_family": {
+        "news": 99,
+        "wiki_mixed": 193
+      },
+      "leaked_by_label": {
+        "GIVENNAME": 138,
+        "SURNAME": 131,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 8
+      },
+      "nonpii_masked_char_pct": 3.78,
+      "piifree_masked_char_pct": 3.413,
+      "piifree_fp_spans_per_1k_words": 35.21,
+      "distractor_flagged_pct": 42.96
+    },
+    "G2_tuned+G4_tuned+M_50": {
+      "leaked": 154,
+      "total": 829,
+      "leak_rate": 0.1858,
+      "leaked_by_family": {
+        "news": 51,
+        "wiki_mixed": 103
+      },
+      "leaked_by_label": {
+        "GIVENNAME": 70,
+        "SURNAME": 63,
+        "GIVENNAME_INITIAL": 15,
+        "PATRONYMIC": 6
+      },
+      "nonpii_masked_char_pct": 6.275,
+      "piifree_masked_char_pct": 6.04,
+      "piifree_fp_spans_per_1k_words": 77.9,
+      "distractor_flagged_pct": 51.55
+    },
+    "G2_ge20+G4_ge20+M_30": {
+      "leaked": 138,
+      "total": 829,
+      "leak_rate": 0.1665,
+      "leaked_by_family": {
+        "news": 44,
+        "wiki_mixed": 94
+      },
+      "leaked_by_label": {
+        "SURNAME": 55,
+        "GIVENNAME_INITIAL": 15,
+        "GIVENNAME": 62,
+        "PATRONYMIC": 6
+      },
+      "nonpii_masked_char_pct": 6.634,
+      "piifree_masked_char_pct": 6.852,
+      "piifree_fp_spans_per_1k_words": 84.64,
+      "distractor_flagged_pct": 55.61
+    },
+    "G2_ge20+G4_ge20+M_30+X_50": {
+      "leaked": 128,
+      "total": 829,
+      "leak_rate": 0.1544,
+      "leaked_by_family": {
+        "news": 44,
+        "wiki_mixed": 84
+      },
+      "leaked_by_label": {
+        "SURNAME": 49,
+        "GIVENNAME_INITIAL": 15,
+        "GIVENNAME": 58,
+        "PATRONYMIC": 6
+      },
+      "nonpii_masked_char_pct": 6.945,
+      "piifree_masked_char_pct": 7.104,
+      "piifree_fp_spans_per_1k_words": 105.62,
+      "distractor_flagged_pct": 57.28
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "kazimmammadli/az-rag-pii-v5-oogdev-eval-gpu",
+  "title": "az-rag-pii-v5-oogdev-eval-gpu",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "kazimmammadli/az-rag-oog-dev",
+    "kazimmammadli/az-rag-eval-bundle",
+    "kazimmammadli/az-rag-pii-v5-src",
+    "kazimmammadli/az-rag-pii-v2-weights"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kazimmammadli/az-rag-pii-v3-mdeberta",
+    "kazimmammadli/az-rag-pii-v4-gliner",
+    "kazimmammadli/az-rag-pii-v5-gliner",
+    "kazimmammadli/az-rag-pii-v5-mdeberta"
+  ]
+}

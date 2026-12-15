@@ -1,0 +1,794 @@
+{
+  "xlmr_v2_sweep": {
+    "0.4": {
+      "v2_val_micro_f1": 0.9746,
+      "v2_val_macro_f1": 0.9738,
+      "v2_val_clean_micro_f1": 0.9768,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 0,
+        "fp_spans": 0,
+        "fp_doc_rate": 0.0,
+        "neutral_char_pct": 0.0
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 53,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9636,
+          "recall": 0.9815,
+          "f1": 0.9725
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 107,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "TAXNUM": {
+          "tp": 575,
+          "fp": 14,
+          "fn": 14,
+          "precision": 0.9762,
+          "recall": 0.9762,
+          "f1": 0.9762
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.9815,
+          "recall": 1.0,
+          "f1": 0.9907
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "VEHICLEPLATE": {
+          "tp": 151,
+          "fp": 29,
+          "fn": 8,
+          "precision": 0.8389,
+          "recall": 0.9497,
+          "f1": 0.8909
+        }
+      }
+    },
+    "0.5": {
+      "v2_val_micro_f1": 0.9748,
+      "v2_val_macro_f1": 0.9742,
+      "v2_val_clean_micro_f1": 0.9769,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 0,
+        "fp_spans": 0,
+        "fp_doc_rate": 0.0,
+        "neutral_char_pct": 0.0
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 53,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9636,
+          "recall": 0.9815,
+          "f1": 0.9725
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 107,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "TAXNUM": {
+          "tp": 575,
+          "fp": 14,
+          "fn": 14,
+          "precision": 0.9762,
+          "recall": 0.9762,
+          "f1": 0.9762
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.9815,
+          "recall": 1.0,
+          "f1": 0.9907
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "VEHICLEPLATE": {
+          "tp": 151,
+          "fp": 27,
+          "fn": 8,
+          "precision": 0.8483,
+          "recall": 0.9497,
+          "f1": 0.8961
+        }
+      }
+    },
+    "0.6": {
+      "v2_val_micro_f1": 0.9755,
+      "v2_val_macro_f1": 0.9752,
+      "v2_val_clean_micro_f1": 0.9775,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 0,
+        "fp_spans": 0,
+        "fp_doc_rate": 0.0,
+        "neutral_char_pct": 0.0
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 53,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9636,
+          "recall": 0.9815,
+          "f1": 0.9725
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 107,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "TAXNUM": {
+          "tp": 575,
+          "fp": 14,
+          "fn": 14,
+          "precision": 0.9762,
+          "recall": 0.9762,
+          "f1": 0.9762
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.9815,
+          "recall": 1.0,
+          "f1": 0.9907
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "VEHICLEPLATE": {
+          "tp": 151,
+          "fp": 24,
+          "fn": 8,
+          "precision": 0.8629,
+          "recall": 0.9497,
+          "f1": 0.9042
+        }
+      }
+    },
+    "0.7": {
+      "v2_val_micro_f1": 0.9763,
+      "v2_val_macro_f1": 0.9761,
+      "v2_val_clean_micro_f1": 0.9783,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 0,
+        "fp_spans": 0,
+        "fp_doc_rate": 0.0,
+        "neutral_char_pct": 0.0
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 53,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9636,
+          "recall": 0.9815,
+          "f1": 0.9725
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 107,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "TAXNUM": {
+          "tp": 575,
+          "fp": 14,
+          "fn": 14,
+          "precision": 0.9762,
+          "recall": 0.9762,
+          "f1": 0.9762
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.986,
+          "recall": 1.0,
+          "f1": 0.993
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "VEHICLEPLATE": {
+          "tp": 151,
+          "fp": 23,
+          "fn": 8,
+          "precision": 0.8678,
+          "recall": 0.9497,
+          "f1": 0.9069
+        }
+      }
+    },
+    "0.8": {
+      "v2_val_micro_f1": 0.9771,
+      "v2_val_macro_f1": 0.9772,
+      "v2_val_clean_micro_f1": 0.9786,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 0,
+        "fp_spans": 0,
+        "fp_doc_rate": 0.0,
+        "neutral_char_pct": 0.0
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 53,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9636,
+          "recall": 0.9815,
+          "f1": 0.9725
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 107,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "TAXNUM": {
+          "tp": 575,
+          "fp": 14,
+          "fn": 14,
+          "precision": 0.9762,
+          "recall": 0.9762,
+          "f1": 0.9762
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9953,
+          "recall": 1.0,
+          "f1": 0.9976
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "VEHICLEPLATE": {
+          "tp": 151,
+          "fp": 20,
+          "fn": 8,
+          "precision": 0.883,
+          "recall": 0.9497,
+          "f1": 0.9152
+        }
+      }
+    }
+  },
+  "xlmr_v2_onnx_int8": {
+    "size_mb": 265.4,
+    "cpu_ms_per_doc": 152.74,
+    "v2_val_micro_f1": 0.9567,
+    "v2_val_macro_f1": 0.9539,
+    "pii_free": {
+      "total_docs": 160,
+      "fp_docs": 0,
+      "fp_spans": 0,
+      "fp_doc_rate": 0.0,
+      "neutral_char_pct": 0.0
+    }
+  },
+  "gliner_v2_sweep": {
+    "0.3": {
+      "v2_val_micro_f1": 0.989,
+      "v2_val_macro_f1": 0.9832,
+      "v2_val_clean_micro_f1": 0.9897,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 5,
+        "fp_spans": 6,
+        "fp_doc_rate": 0.0312,
+        "neutral_char_pct": 0.1249
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 103,
+          "fp": 16,
+          "fn": 4,
+          "precision": 0.8655,
+          "recall": 0.9626,
+          "f1": 0.9115
+        },
+        "TAXNUM": {
+          "tp": 589,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.9856,
+          "recall": 1.0,
+          "f1": 0.9927
+        },
+        "VEHICLEPLATE": {
+          "tp": 153,
+          "fp": 10,
+          "fn": 6,
+          "precision": 0.9387,
+          "recall": 0.9623,
+          "f1": 0.9503
+        }
+      }
+    },
+    "0.4": {
+      "v2_val_micro_f1": 0.9891,
+      "v2_val_macro_f1": 0.9834,
+      "v2_val_clean_micro_f1": 0.9898,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 5,
+        "fp_spans": 6,
+        "fp_doc_rate": 0.0312,
+        "neutral_char_pct": 0.1249
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 103,
+          "fp": 16,
+          "fn": 4,
+          "precision": 0.8655,
+          "recall": 0.9626,
+          "f1": 0.9115
+        },
+        "TAXNUM": {
+          "tp": 589,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.9856,
+          "recall": 1.0,
+          "f1": 0.9927
+        },
+        "VEHICLEPLATE": {
+          "tp": 153,
+          "fp": 10,
+          "fn": 6,
+          "precision": 0.9387,
+          "recall": 0.9623,
+          "f1": 0.9503
+        }
+      }
+    },
+    "0.5": {
+      "v2_val_micro_f1": 0.9893,
+      "v2_val_macro_f1": 0.9834,
+      "v2_val_clean_micro_f1": 0.9899,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 5,
+        "fp_spans": 5,
+        "fp_doc_rate": 0.0312,
+        "neutral_char_pct": 0.0946
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 102,
+          "fp": 16,
+          "fn": 5,
+          "precision": 0.8644,
+          "recall": 0.9533,
+          "f1": 0.9067
+        },
+        "TAXNUM": {
+          "tp": 589,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.9897,
+          "recall": 1.0,
+          "f1": 0.9948
+        },
+        "VEHICLEPLATE": {
+          "tp": 153,
+          "fp": 10,
+          "fn": 6,
+          "precision": 0.9387,
+          "recall": 0.9623,
+          "f1": 0.9503
+        }
+      }
+    },
+    "0.6": {
+      "v2_val_micro_f1": 0.9893,
+      "v2_val_macro_f1": 0.9835,
+      "v2_val_clean_micro_f1": 0.9899,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 5,
+        "fp_spans": 5,
+        "fp_doc_rate": 0.0312,
+        "neutral_char_pct": 0.0946
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 102,
+          "fp": 16,
+          "fn": 5,
+          "precision": 0.8644,
+          "recall": 0.9533,
+          "f1": 0.9067
+        },
+        "TAXNUM": {
+          "tp": 589,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.9897,
+          "recall": 1.0,
+          "f1": 0.9948
+        },
+        "VEHICLEPLATE": {
+          "tp": 153,
+          "fp": 9,
+          "fn": 6,
+          "precision": 0.9444,
+          "recall": 0.9623,
+          "f1": 0.9533
+        }
+      }
+    },
+    "0.7": {
+      "v2_val_micro_f1": 0.9891,
+      "v2_val_macro_f1": 0.9829,
+      "v2_val_clean_micro_f1": 0.9898,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 5,
+        "fp_spans": 5,
+        "fp_doc_rate": 0.0312,
+        "neutral_char_pct": 0.0946
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 101,
+          "fp": 16,
+          "fn": 6,
+          "precision": 0.8632,
+          "recall": 0.9439,
+          "f1": 0.9018
+        },
+        "TAXNUM": {
+          "tp": 589,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.9897,
+          "recall": 1.0,
+          "f1": 0.9948
+        },
+        "VEHICLEPLATE": {
+          "tp": 151,
+          "fp": 9,
+          "fn": 8,
+          "precision": 0.9437,
+          "recall": 0.9497,
+          "f1": 0.9467
+        }
+      }
+    },
+    "0.8": {
+      "v2_val_micro_f1": 0.989,
+      "v2_val_macro_f1": 0.9822,
+      "v2_val_clean_micro_f1": 0.9898,
+      "pii_free": {
+        "total_docs": 160,
+        "fp_docs": 5,
+        "fp_spans": 5,
+        "fp_doc_rate": 0.0312,
+        "neutral_char_pct": 0.0946
+      },
+      "key_labels": {
+        "BANKACCOUNT": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CREDITCARDNUMBER": {
+          "tp": 98,
+          "fp": 16,
+          "fn": 9,
+          "precision": 0.8596,
+          "recall": 0.9159,
+          "f1": 0.8869
+        },
+        "TAXNUM": {
+          "tp": 589,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PASSPORTNUM": {
+          "tp": 212,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PATRONYMIC": {
+          "tp": 479,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.9897,
+          "recall": 1.0,
+          "f1": 0.9948
+        },
+        "VEHICLEPLATE": {
+          "tp": 151,
+          "fp": 8,
+          "fn": 8,
+          "precision": 0.9497,
+          "recall": 0.9497,
+          "f1": 0.9497
+        }
+      }
+    }
+  },
+  "gliner_v2_tuned": {
+    "v2_val_micro_f1": 0.9896,
+    "v2_val_macro_f1": 0.9841,
+    "v2_val_clean_micro_f1": 0.9903,
+    "pii_free": {
+      "total_docs": 160,
+      "fp_docs": 5,
+      "fp_spans": 5,
+      "fp_doc_rate": 0.0312,
+      "neutral_char_pct": 0.0946
+    },
+    "key_labels": {
+      "BANKACCOUNT": {
+        "tp": 54,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CREDITCARDNUMBER": {
+        "tp": 103,
+        "fp": 16,
+        "fn": 4,
+        "precision": 0.8655,
+        "recall": 0.9626,
+        "f1": 0.9115
+      },
+      "TAXNUM": {
+        "tp": 589,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PASSPORTNUM": {
+        "tp": 212,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PATRONYMIC": {
+        "tp": 479,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.9897,
+        "recall": 1.0,
+        "f1": 0.9948
+      },
+      "VEHICLEPLATE": {
+        "tp": 153,
+        "fp": 9,
+        "fn": 6,
+        "precision": 0.9444,
+        "recall": 0.9623,
+        "f1": 0.9533
+      }
+    },
+    "label_thresholds": {
+      "GIVENNAME": 0.35,
+      "SURNAME": 0.35,
+      "PATRONYMIC": 0.5,
+      "FIN": 0.35,
+      "IDCARDNUM": 0.8,
+      "PASSPORTNUM": 0.35,
+      "TAXNUM": 0.35,
+      "IBAN": 0.35,
+      "BANKACCOUNT": 0.35,
+      "CREDITCARDNUMBER": 0.35,
+      "TELEPHONENUM": 0.35,
+      "EMAIL": 0.35,
+      "DATE": 0.35,
+      "STREET": 0.85,
+      "BUILDINGNUM": 0.35,
+      "CITY": 0.35,
+      "POSTCODE": 0.85,
+      "VEHICLEPLATE": 0.6
+    }
+  },
+  "ensemble_xlmr07_plus_gliner_tuned": {
+    "v2_val_micro_f1": 0.9878,
+    "v2_val_macro_f1": 0.9842,
+    "pii_free": {
+      "total_docs": 160,
+      "fp_docs": 5,
+      "fp_spans": 5,
+      "fp_doc_rate": 0.0312,
+      "neutral_char_pct": 0.0946
+    }
+  }
+}
