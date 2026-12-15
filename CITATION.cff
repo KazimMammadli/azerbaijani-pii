@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or its evaluation method, please cite it as below."
+title: "azerbaijani-pii: detection and masking of personal data in Azerbaijani text"
+type: software
+authors:
+  - family-names: Mammadli
+    given-names: Kazim
+repository-code: "https://github.com/KazimMammadli/azerbaijani-pii"
+license: LicenseRef-PolyForm-Noncommercial-1.0.0
+version: "5.0"
+date-released: "2026-12-15"
+keywords:
+  - personal data
+  - PII
+  - named entity recognition
+  - Azerbaijani
+  - GLiNER
+  - privacy
