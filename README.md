@@ -22,11 +22,20 @@ invented.
 
 ## Results at a glance
 
-On 36 real Azerbaijani texts (216 person-name spans), the full system (fine-tuned model plus rule layer)
-leaves **1.39% of names visible** when a name counts as hidden once at least half of it is masked (3 of 216, 95% CI
-0.0 to 3.8%), and **1.85%** when the whole name must be masked (4 of 216). It masks 1.44% of PII-free neutral
-characters by mistake.
-On 800 synthetic held-out documents it reaches micro F1 0.948 over 18 labels.
+Person names left visible after masking, on 36 real Azerbaijani texts with 216 names. A name counts as hidden when at
+least half of it is masked; the strict column needs the whole name masked. F1 is span-level micro F1 over 18 labels on
+800 held-out synthetic documents.
+
+| System | Names visible | Names visible, strict | F1, synthetic |
+|---|---:|---:|---:|
+| Earlier GLiNER model alone | 6.94% (15/216) | – | – |
+| Fine-tuned model alone | 4.17% (9/216) | 4.63% | – |
+| **Full system: model + rule layer** | **1.39% (3/216)** | **1.85% (4/216)** | **0.948** |
+| Ensemble with an mDeBERTa model (not deployed) | 0.00% (0/216) | 0.46% | 0.946 |
+
+For the full system the 95% confidence interval of the first figure is 0.0–3.8%, and it masks 1.44% of PII-free
+neutral characters by mistake. A 10-word sentence takes 42 ms on a laptop GPU
+(RTX 3060, PyTorch) and 57 ms on CPU (ONNX Runtime, FP32), median.
 
 Read these numbers with their caveats: the real-text set has been reused across development rounds, most of its
 names also appear in training data, and it contains no identifiers. Full tables and disclosures are in
@@ -57,6 +66,13 @@ Case 6 is a known miss: in a nominative news sentence the first public figure st
 - **Chat text** without capitalisation.
 
 ## How it works
+
+```mermaid
+flowchart LR
+    G[("Synthetic data<br/>74,789 rows")] --> M["Fine-tuned GLiNER<br/>18 labels"]
+    M --> R["Rule layer"]
+    R --> O["Masked text"]
+```
 
 1. **Synthetic data** (`src/gen2/`): template-driven contracts, forms, statements, news, biographies and chat, with
    valid-checksum identifiers (IBAN mod-97, card Luhn), all six grammatical cases and spelling noise
