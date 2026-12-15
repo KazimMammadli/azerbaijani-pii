@@ -1,0 +1,159 @@
+1
+00:00:01,100 --> 00:00:07,293
+This is azerbaijani-pii: a model that finds personal data in Azerbaijani text,
+
+2
+00:00:07,293 --> 00:00:08,325
+and masks it.
+
+3
+00:00:08,675 --> 00:00:12,788
+Every result in this video is a real run on a laptop GPU.
+
+4
+00:00:12,788 --> 00:00:15,025
+The model weights stay private.
+
+5
+00:00:16,687 --> 00:00:18,437
+Why is this hard?
+
+6
+00:00:19,694 --> 00:00:23,194
+Names change their endings with grammatical case.
+
+7
+00:00:23,544 --> 00:00:27,769
+Metro stations and buildings carry the names of famous people.
+
+8
+00:00:28,119 --> 00:00:33,019
+And real messages mix Azerbaijani letters, plain ASCII and Cyrillic.
+
+9
+00:00:34,677 --> 00:00:36,902
+So the system has two layers.
+
+10
+00:00:38,164 --> 00:00:42,837
+A fine-tuned GLiNER model tags eighteen kinds of personal data,
+
+11
+00:00:42,837 --> 00:00:44,914
+each with its own threshold.
+
+12
+00:00:45,264 --> 00:00:49,454
+Then a rule layer adds checksum-checked IBANs and card numbers,
+
+13
+00:00:49,454 --> 00:00:52,114
+phone numbers, patronymics and initials.
+
+14
+00:00:53,778 --> 00:00:59,103
+Let's run it. First, a chat message typed without Azerbaijani letters.
+
+15
+00:01:00,362 --> 00:01:04,037
+The name, the phone number and the email address are masked.
+
+16
+00:01:05,294 --> 00:01:11,067
+Next, an HR order. Surname, first name, patronymic and the personal ID code
+
+17
+00:01:11,067 --> 00:01:12,144
+are all found.
+
+18
+00:01:12,494 --> 00:01:17,404
+The appointment date stays visible, because only birth dates count as personal
+
+19
+00:01:17,404 --> 00:01:17,719
+here.
+
+20
+00:01:19,386 --> 00:01:21,311
+A bank text message.
+
+21
+00:01:22,575 --> 00:01:26,546
+The customer's name, the IBAN and the card number are hidden.
+
+22
+00:01:26,546 --> 00:01:29,150
+The amount is not personal, so it stays.
+
+23
+00:01:30,415 --> 00:01:34,518
+A contract with one name in Cyrillic and one in Latin script.
+
+24
+00:01:34,518 --> 00:01:36,065
+Both people are masked.
+
+25
+00:01:36,415 --> 00:01:39,419
+The Russian patronymic gets the surname label,
+
+26
+00:01:39,419 --> 00:01:42,815
+so the label is wrong, but the name is still hidden.
+
+27
+00:01:44,477 --> 00:01:47,377
+Names with case endings are the hard part.
+
+28
+00:01:48,636 --> 00:01:51,520
+Four names, each with a different case ending,
+
+29
+00:01:51,520 --> 00:01:52,461
+are all caught.
+
+30
+00:01:53,723 --> 00:01:56,604
+And places named after people stay visible:
+
+31
+00:01:56,604 --> 00:02:00,423
+the metro station and the cultural centre are not masked.
+
+32
+00:02:02,090 --> 00:02:07,136
+On thirty-six real Azerbaijani texts, the share of names left visible fell
+
+33
+00:02:07,136 --> 00:02:10,409
+from almost seven percent in an earlier version,
+
+34
+00:02:10,409 --> 00:02:12,590
+to one point four percent today.
+
+35
+00:02:13,847 --> 00:02:18,881
+It is not perfect. Bank account numbers are caught only seventy-nine percent
+
+36
+00:02:18,881 --> 00:02:22,855
+of the time, one clean document in three gets a false alarm,
+
+37
+00:02:22,855 --> 00:02:25,372
+and the real-text set has been reused.
+
+38
+00:02:25,722 --> 00:02:28,722
+All of it is written down in the repository.
+
+39
+00:02:30,385 --> 00:02:34,198
+The code, the method and the full evaluation are on GitHub.
+
+40
+00:02:34,198 --> 00:02:36,460
+The model weights are not released.
