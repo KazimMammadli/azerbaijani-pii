@@ -1,0 +1,44 @@
+__pycache__/
+.ipynb_checkpoints/
+.env
+
+# generated data and artifacts
+data/images/
+data/ocr/
+data/c5_photos/
+checkpoints/
+mlruns/
+mlartifacts/
+mlflow.db
+outputs/
+data/synth/pdf/
+.pytest_cache/
+data/leak/
+
+# out-of-generator evaluation texts (real third-party excerpts, internal use only)
+data/oog/
+data/oog_dev/
+
+# trained model weights, Kaggle outputs, external raw downloads, large generated JSONLs
+models/
+kaggle_outputs/
+kaggle/dataset_az_rag_pii_src/
+kaggle/dataset_az_rag_pii_v5_src/
+kaggle/dataset_az_rag_oog_dev/
+data/external/
+data/gen2/*.jsonl
+data/gen2_v5/
+data/names_v5/raw/
+rust_redactor/target/
+data/gen2_v2/*.jsonl
+data/gen2_v3/*.jsonl
+kaggle/dataset_az_rag_pii_v2_src/
+kaggle/dataset_az_rag_pii_v3_src/
+# leak/FP dumps quote real third-party text around spans (internal use only)
+data/eval/oogdev_eval_v1/oogdev_leaks.json
+data/eval/oogdev_eval_v1/oogdev_fp_spans.json
+
+# datasets are not distributed
+data/synth/
+data/names/
+data/names_v5/

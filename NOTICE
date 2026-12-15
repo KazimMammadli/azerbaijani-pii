@@ -1,0 +1,54 @@
+Required Notice: Copyright 2026 Kazim Mammadli (https://github.com/KazimMammadli)
+
+azerbaijani-pii — Azerbaijani PII detection and redaction (code, synthetic-data generator, evaluation)
+
+Licensing of this repository:
+- Source code (src/, scripts/, kaggle/, tests/, rust_redactor/): PolyForm Noncommercial License 1.0.0
+  (LICENSE.md, https://polyformproject.org/licenses/noncommercial/1.0.0). Commercial use needs a
+  separate licence from the copyright holder.
+- Reports and documentation:
+  Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+- Trained model weights, datasets, name lists and evaluation texts are not released and are not part
+  of this repository.
+
+The code downloads or builds on the following third-party works. They keep their own licences:
+
+1. GLiNER (`urchade/gliner_multi-v2.1`)
+   Copyright the GLiNER authors. Licensed under the Apache License, Version 2.0
+   (https://www.apache.org/licenses/LICENSE-2.0).
+   Reference: Urchade Zaratiana, Nadi Tomeh, Pierre Holat, Thierry Charnois,
+   "GLiNER: Generalist Model for Named Entity Recognition using Bidirectional
+   Transformer", arXiv:2311.08526.
+
+2. Microsoft DeBERTa v3 (`microsoft/mdeberta-v3-base`)
+   Copyright (c) Microsoft Corporation. Licensed under the MIT License.
+   Reference: Pengcheng He, Jianfeng Gao, Weizhu Chen, "DeBERTaV3: Improving
+   DeBERTa using ELECTRA-Style Pre-Training with Gradient-Disentangled
+   Embedding Sharing", arXiv:2111.09543.
+
+3. XLM-RoBERTa (`FacebookAI/xlm-roberta-base`)
+   Copyright (c) Facebook, Inc. and its affiliates. Licensed under the MIT
+   License.
+   Reference: Alexis Conneau et al., "Unsupervised Cross-lingual Representation
+   Learning at Scale", arXiv:1911.02116.
+
+4. PII NER Azerbaijani Extended (`LocalDoc/pii_ner_azerbaijani_extended`)
+   Licensor: LocalDoc. Licensed under Creative Commons Attribution 4.0
+   International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+   URL: https://huggingface.co/datasets/LocalDoc/pii_ner_azerbaijani_extended
+   Modifications: filtered for name-pool/CC0 disjointness, birth-date-only DATE
+   policy, and schema compatibility (`DRIVERLICENSENUM`, `TIME`, `AGE` removed;
+   `ZIPCODE` mapped to `POSTCODE`); stem spans expanded to full inflected words;
+   subsampled (15,000 rows in the first release; 20,000 rows with priority for rare labels from v2 on)
+   and merged with `gen2` synthetic documents.
+   This notice does not imply endorsement by the licensor.
+
+5. LocalDoc Private NER Azerbaijani v2 (`LocalDoc/private_ner_azerbaijani_v2`)
+   Evaluated and fine-tuned as an experimental comparison arm (`L2`) under
+   CC BY 4.0 (Licensor: LocalDoc).
+
+6. Wikidata (https://www.wikidata.org), CC0 1.0. Name labels, genders, years and occupations
+   used to build the (unreleased) name lists were retrieved from the Wikidata SPARQL endpoint.
+
+7. Rust crates used by rust_redactor/ (fetched by Cargo, not vendored): gline-rs 1.1 (Apache-2.0),
+   orp 1.0 (Apache-2.0), ort 2.0 (MIT OR Apache-2.0).

@@ -1,0 +1,27 @@
+# Versions of the environment the test suite was run with (Python 3.11).
+# Model training and evaluation ran in Kaggle kernels (see kaggle/kernels/*), whose base image may differ.
+
+# Core: models, post-processor, leakage metric, data builders
+torch==2.5.1
+transformers==5.16.1
+tokenizers==0.23.1
+safetensors==0.8.0
+huggingface_hub==1.29.0
+gliner==0.2.30
+onnxruntime==1.30.0
+onnx==1.17.0
+numpy==2.3.5
+pyarrow==25.0.1
+rapidfuzz==3.14.7
+
+# First-generation document generator (renders synthetic pages)
+jinja2==3.1.6
+weasyprint==70.0
+fonttools==4.63.0
+pymupdf==1.28.2
+
+# Real-text set builders (scripts/05_*, scripts/06_*)
+trafilatura==2.4.0
+
+# Tests
+pytest==9.2.0
