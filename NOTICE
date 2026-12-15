@@ -3,7 +3,7 @@ Required Notice: Copyright 2026 Kazim Mammadli (https://github.com/KazimMammadli
 azerbaijani-pii — Azerbaijani PII detection and redaction (code, synthetic-data generator, evaluation)
 
 Licensing of this repository:
-- Source code (src/, scripts/, kaggle/, tests/, rust_redactor/): PolyForm Noncommercial License 1.0.0
+- Source code (src/, scripts/, kaggle/, tests/): PolyForm Noncommercial License 1.0.0
   (LICENSE.md, https://polyformproject.org/licenses/noncommercial/1.0.0). Commercial use needs a
   separate licence from the copyright holder.
 - Reports and documentation:
@@ -50,5 +50,3 @@ The code downloads or builds on the following third-party works. They keep their
 6. Wikidata (https://www.wikidata.org), CC0 1.0. Name labels, genders, years and occupations
    used to build the (unreleased) name lists were retrieved from the Wikidata SPARQL endpoint.
 
-7. Rust crates used by rust_redactor/ (fetched by Cargo, not vendored): gline-rs 1.1 (Apache-2.0),
-   orp 1.0 (Apache-2.0), ort 2.0 (MIT OR Apache-2.0).

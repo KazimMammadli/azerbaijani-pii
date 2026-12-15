@@ -1,12 +1,12 @@
-"""Acceptance check for the v5 PII training data (see reports/11_v5_data.md).
+"""Acceptance check for the v5 PII training data (see reports/11_training_data.md).
 
 Never runs a model. Reads the v5 output and name lists, plus the frozen evaluation sets, which it uses only for
 exact-hash and word n-gram overlap and never prints. Exit code 0 means every hard check passed.
 
 Usage:
-  python scripts/11_check_v5_dataset.py            # full acceptance check
-  python scripts/11_check_v5_dataset.py --quick    # skip the contamination scan (development only)
-  python scripts/11_check_v5_dataset.py --report   # reviewer-only extra numbers; not part of acceptance
+  python scripts/11_check_dataset.py            # full acceptance check
+  python scripts/11_check_dataset.py --quick    # skip the contamination scan (development only)
+  python scripts/11_check_dataset.py --report   # reviewer-only extra numbers; not part of acceptance
 """
 from __future__ import annotations
 
@@ -209,8 +209,8 @@ def check_csvs() -> NameIndex:
 # ------------------------------------------------------------------ outputs
 def check_files() -> tuple[list[str], list[str]]:
     for p in (V5 / "train_v5.jsonl", V5 / "train_gliner_v5.jsonl", V5 / "v5_build_stats.json",
-              ROOT / "scripts" / "11_build_pii_v5_dataset.py", ROOT / "scripts" / "11_fetch_names_v5.py",
-              ROOT / "reports" / "11_v5_data.md", NAMES / "SOURCES.md"):
+              ROOT / "scripts" / "11_build_pii_dataset.py", ROOT / "scripts" / "11_fetch_names.py",
+              ROOT / "reports" / "11_training_data.md", NAMES / "SOURCES.md"):
         if not p.exists():
             fail(f"missing {p.relative_to(ROOT)}")
     if not (V5 / "train_v5.jsonl").exists() or not (V5 / "train_gliner_v5.jsonl").exists():

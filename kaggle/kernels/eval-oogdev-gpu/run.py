@@ -36,11 +36,11 @@ M3_DIR = _find("config.json", lambda p: p.parent.name == "mdeberta-v3-best").par
 G4_DIR = _find("gliner_config.json", lambda p: p.parent.name == "gliner-v4-s42").parent
 G4_TH = json.loads(_find("gliner_v4_label_thresholds.json").read_text())["label_thresholds"]
 G5_DIR = _find("gliner_config.json", lambda p: p.parent.name == "gliner-v5-s42").parent
-G5_TH = json.loads(_find("gliner_v5_label_thresholds.json").read_text())["label_thresholds"]
+G5_TH = json.loads(_find("label_thresholds.json").read_text())["label_thresholds"]
 M5_DIR = _find("config.json", lambda p: p.parent.name == "mdeberta-v5-best").parent
 
 # Copy v5 val summaries to /kaggle/working for easy download alongside oog_dev results
-for sname in ("v5_gliner_val_summary.json", "v5_mdeberta_val_summary.json", "gliner_v5_label_thresholds.json"):
+for sname in ("v5_gliner_val_summary.json", "v5_mdeberta_val_summary.json", "label_thresholds.json"):
     hits = list(Path("/kaggle/input").rglob(sname))
     if hits:
         shutil.copy2(hits[0], WORK / sname)

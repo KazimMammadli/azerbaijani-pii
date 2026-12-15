@@ -102,7 +102,7 @@ for lab in ALL_LABELS:
             best_obj, best_th = obj, th
     best_map[lab] = best_th
 
-(OUT / "gliner_v5_label_thresholds.json").write_text(
+(OUT / "label_thresholds.json").write_text(
     json.dumps({"default": 0.4, "label_thresholds": best_map}, indent=2, sort_keys=True) + "\n",
     encoding="utf-8",
 )

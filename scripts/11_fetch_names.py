@@ -8,8 +8,8 @@ with curated Azerbaijani-spelled lists.
 
 Usage:
   source ~/miniforge3/etc/profile.d/conda.sh && conda activate aiml
-  python scripts/11_fetch_names_v5.py            # uses cache if present, fetches missing
-  python scripts/11_fetch_names_v5.py --offline  # strictly offline (cached raw + local + curated)
+  python scripts/11_fetch_names.py            # uses cache if present, fetches missing
+  python scripts/11_fetch_names.py --offline  # strictly offline (cached raw + local + curated)
 """
 from __future__ import annotations
 

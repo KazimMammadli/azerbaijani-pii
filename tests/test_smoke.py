@@ -24,7 +24,7 @@ from src.redact.postproc import StructuralPostProcessor  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 G5_DIR = ROOT / "models/final/az-pii-gliner-v5/models/gliner-v5-s42"
-G5_TH = ROOT / "models/final/az-pii-gliner-v5/gliner_v5_label_thresholds.json"
+G5_TH = ROOT / "models/final/az-pii-gliner-v5/label_thresholds.json"
 
 
 def _iban_az(bank: str, acct20: str) -> str:
@@ -132,7 +132,7 @@ KNOWN_MISSES = {
 
 
 class _Thresholded(Redactor):
-    """Per-label thresholds on cached raw spans (same rule as `G5_tuned` in scripts/13_eval_v5_final.py)."""
+    """Per-label thresholds on cached raw spans (same rule as `G5_tuned` in scripts/13_eval_final.py)."""
 
     def __init__(self, raw: dict[str, list[Span]], thresholds: dict[str, float]):
         self.raw = raw
@@ -177,7 +177,7 @@ def test_case_strings_exist():
     [pytest.param(c, id=c[0], marks=pytest.mark.xfail(reason=KNOWN_MISSES[c[0]], strict=False))
      if c[0] in KNOWN_MISSES else pytest.param(c, id=c[0]) for c in CASES],
 )
-def test_v5_smoke_case(case, predictions):
+def test_smoke_case(case, predictions):
     cid, text, must, keep = case
     ivs = union_intervals(predictions[text])
     leaked = [s for s in must if _cover(text, ivs, text.index(s), text.index(s) + len(s)) < 1.0]

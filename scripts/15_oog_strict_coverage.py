@@ -1,11 +1,11 @@
 """Re-score OOG person-name leakage of the v5 systems under three coverage rules.
 
-`eval_oog_records` (used by `scripts/13_eval_v5_final.py`) counts a name span as masked when >= 50% of its
-non-whitespace characters are covered. `oog_dev` selection (`scripts/12_eval_v5_templates_oogdev.py`) required
+`eval_oog_records` (used by `scripts/13_eval_final.py`) counts a name span as masked when >= 50% of its
+non-whitespace characters are covered. `oog_dev` selection (`scripts/12_eval_templates_oogdev.py`) required
 100% coverage. This audit script reports both, plus "any" (0% covered = leak), for the same five systems.
 
 No model or threshold is selected here; it re-runs the frozen v5 models on `data/oog/texts.jsonl` (SHA-256
-checked) and writes `outputs/v5_oog_strict_coverage.json`.
+checked) and writes `outputs/oog_strict_coverage.json`.
 
     python scripts/15_oog_strict_coverage.py
 """
@@ -25,7 +25,7 @@ from src.pii_train import eval_utils as EU
 from src.redact.compose import Union
 from src.redact.postproc import StructuralPostProcessor
 
-_spec = importlib.util.spec_from_file_location("eval_v5_final", ROOT / "scripts" / "13_eval_v5_final.py")
+_spec = importlib.util.spec_from_file_location("eval_v5_final", ROOT / "scripts" / "13_eval_final.py")
 _f13 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_f13)
 
@@ -41,7 +41,7 @@ def main() -> None:
     texts = [r["text"] for r in recs]
 
     g5_th = json.loads(
-        (ROOT / "models/final/az-pii-gliner-v5/gliner_v5_label_thresholds.json").read_text(encoding="utf-8")
+        (ROOT / "models/final/az-pii-gliner-v5/label_thresholds.json").read_text(encoding="utf-8")
     )["label_thresholds"]
     g = EU.load_redactor(ROOT / "models/final/az-pii-gliner-v5/models/gliner-v5-s42", kind="gliner",
                          threshold=0.20, device=dev)
@@ -90,7 +90,7 @@ def main() -> None:
         }
         print(name, out["systems"][name], flush=True)
 
-    out_path = ROOT / "outputs" / "v5_oog_strict_coverage.json"
+    out_path = ROOT / "outputs" / "oog_strict_coverage.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out_path}")

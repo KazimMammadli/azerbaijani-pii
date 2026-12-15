@@ -2,7 +2,18 @@
 
 Numbered in the order of the work. `00` to `04` are the early steps: tooling, the first synthetic corpus and a
 comparison of existing Azerbaijani PII detectors, which motivated training an own model. `05` onwards cover that
-model. Earlier model versions (v2 to v4) are superseded by v5 but kept as a record.
+model.
+
+The reports are a dated lab record and keep the short codes used during the work:
+
+| Code | Meaning |
+|---|---|
+| `v2` to `v5` | Training rounds. `v5` is the final round and the one described in the README; earlier rounds are kept as a record. |
+| `G5`, `G5_tuned` | The final fine-tuned GLiNER model; `_tuned` = with per-label thresholds. |
+| `M5` | The final mDeBERTa token classifier (comparison baseline). |
+| `PostProc` | The rule layer (`src/redact/postproc.py`). |
+| `OOG`, `oog_dev` | The 36 real Azerbaijani texts (216 person names) used as the real-text test set, and its development counterpart. |
+| `gen2/test` | 800 held-out synthetic documents. |
 
 The project began with a study of PII leakage through OCR of scanned pages. Its code and reports are not part of this
 repository; some rows of the `04` reports (conditions `C1` to `C4`) come from that study's OCR output.
@@ -15,10 +26,10 @@ repository; some rows of the `04` reports (conditions `C1` to `C4`) come from th
 | `05_licences.md` | Licence reading of candidate base models |
 | `05_model_choice_prereg.md`, `05b_full_label_prereg.md` | Pre-registrations: backbone choice; full-label tagger and gates |
 | `05_oog_set.md` | OOG real-text set description |
-| `05_own_model.md` | v2 models (historical, superseded by v5) |
+| `05_own_model.md` | Second-round models (historical) |
 | `06_oog_dev_guide.md`, `06_oog_dev_adjudication.md` | OOG-dev annotation guide and double annotation |
-| `11_v5_data.md` | v5 training data: counts, name resources, checks |
-| `12_v5_final_eval.md` | v5 final evaluation with disclosures |
+| `11_training_data.md` | Final training data: counts, name resources, checks |
+| `12_final_evaluation.md` | Final evaluation with disclosures |
 
 Script stages in `scripts/`: `00_*` name fetch and a smoke test of an existing PII model; `02` synthetic corpus;
 `05` detector comparisons, real-text set, name-origin probe; `06` real-text dev set and PII datasets; `07`-`08` v2

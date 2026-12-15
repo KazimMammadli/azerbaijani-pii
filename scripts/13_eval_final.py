@@ -6,11 +6,11 @@ Evaluates three frozen v5 operating profiles (single-model fast + high-recall en
   3. G5_tuned + M5_50 + PostProc    (final high-recall union + structural post-processing)
 
 Verifies SHA-256 manifests of `data/oog/texts.jsonl` and `data/gen2/test.jsonl` before scoring.
-Writes numeric results only (never dumps frozen test texts) to `outputs/v5_final_eval.json`.
+Writes numeric results only (never dumps frozen test texts) to `outputs/final_eval.json`.
 
 Usage:
   source ~/miniforge3/etc/profile.d/conda.sh && conda activate aiml
-  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/13_eval_v5_final.py
+  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/13_eval_final.py
 """
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ def main() -> None:
 
     # 2. Single GPU pass per model over all unique texts
     g5_dir = ROOT / "models/final/az-pii-gliner-v5/models/gliner-v5-s42"
-    g5_th = json.loads((ROOT / "models/final/az-pii-gliner-v5/gliner_v5_label_thresholds.json").read_text(encoding="utf-8"))["label_thresholds"]
+    g5_th = json.loads((ROOT / "models/final/az-pii-gliner-v5/label_thresholds.json").read_text(encoding="utf-8"))["label_thresholds"]
     m5_dir = ROOT / "models/final/az-pii-mdeberta-v5-out/models/mdeberta-v5-best"
 
     print(f"Running G5 on {len(all_unique_texts)} unique texts (device={dev})...", flush=True)
@@ -127,7 +127,7 @@ def main() -> None:
     results["v1_test"] = EU.eval_v1_split(v1_test_docs, systems, conditions=v1_conds, n_boot=1000)
     results["elapsed_sec"] = round(time.time() - t0, 1)
 
-    out_path = ROOT / "outputs" / "v5_final_eval.json"
+    out_path = ROOT / "outputs" / "final_eval.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

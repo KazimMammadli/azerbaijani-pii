@@ -5,7 +5,7 @@ Frozen `data/oog/` and `data/gen2/test.jsonl` are not touched.
 
 Usage:
   source ~/miniforge3/etc/profile.d/conda.sh && conda activate aiml
-  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/14_export_gliner_v5_onnx.py
+  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/14_export_onnx.py
 """
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def main() -> None:
 
     prompts = [C.GLINER_NAMES[k] for k in C.LABELS]
     inv_map = {v: k for k, v in C.GLINER_NAMES.items()}
-    g5_th = json.loads((ROOT / "models/final/az-pii-gliner-v5/gliner_v5_label_thresholds.json").read_text(encoding="utf-8"))["label_thresholds"]
+    g5_th = json.loads((ROOT / "models/final/az-pii-gliner-v5/label_thresholds.json").read_text(encoding="utf-8"))["label_thresholds"]
 
     # Benchmark G5 ONNX FP32 CPU
     g_fp32 = GLiNER.from_pretrained(str(onnx_dir), load_onnx_model=True, onnx_model_file="model.onnx", load_tokenizer=True)
@@ -185,7 +185,7 @@ def main() -> None:
             "nonpii_masked_pct": round(100 * np_mask / max(1, np_tot), 2),
         },
     }
-    out_p = ROOT / "outputs/v5_onnx_benchmark.json"
+    out_p = ROOT / "outputs/onnx_benchmark.json"
     out_p.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print("\nONNX SUMMARY:", json.dumps(summary, indent=2), flush=True)
 

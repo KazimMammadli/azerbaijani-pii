@@ -1,0 +1,24 @@
+{
+  "default": 0.4,
+  "label_thresholds": {
+    "BANKACCOUNT": 0.35,
+    "BUILDINGNUM": 0.35,
+    "CITY": 0.9,
+    "CREDITCARDNUMBER": 0.9,
+    "DATE": 0.35,
+    "EMAIL": 0.35,
+    "FIN": 0.35,
+    "GIVENNAME": 0.35,
+    "GIVENNAME_INITIAL": 0.35,
+    "IBAN": 0.35,
+    "IDCARDNUM": 0.35,
+    "PASSPORTNUM": 0.35,
+    "PATRONYMIC": 0.35,
+    "POSTCODE": 0.5,
+    "STREET": 0.9,
+    "SURNAME": 0.35,
+    "TAXNUM": 0.35,
+    "TELEPHONENUM": 0.35,
+    "VEHICLEPLATE": 0.35
+  }
+}

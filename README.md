@@ -5,7 +5,7 @@
 ![python 3.11](https://img.shields.io/badge/python-3.11-blue)
 
 Detection and masking of personal data (PII) in Azerbaijani text: names, ID and bank numbers, contact details and
-addresses. The repository holds the synthetic-data generator, training code, a rule-based post-processor and an
+addresses. The repository holds the synthetic-data generator, training code, a rule layer and an
 evaluation harness that measures how much personal data is still visible after masking.
 
 > **Model weights, datasets and evaluation texts are not released.** There is no download, demo or API. This is
@@ -13,17 +13,18 @@ evaluation harness that measures how much personal data is still visible after m
 
 ## Results at a glance
 
-On 36 real Azerbaijani texts (216 person-name spans), the primary system (`G5_tuned + PostProc`) leaves
-**1.39% of names visible** (3 of 216, 95% CI 0.0 to 3.8%) and masks 1.44% of PII-free neutral characters by mistake.
+On 36 real Azerbaijani texts (216 person-name spans), the full system (fine-tuned model plus rule layer)
+leaves **1.39% of names visible** (3 of 216, 95% CI 0.0 to 3.8%) and masks 1.44% of PII-free neutral characters by
+mistake.
 On 800 synthetic held-out documents it reaches micro F1 0.948 over 18 labels.
 
-Read these numbers with their caveats: the real-text set has been reused across versions, most of its names also
-appear in training data, and it contains no identifiers. Full tables and disclosures are in
-[`MODEL_CARD.md`](MODEL_CARD.md) and [`reports/12_v5_final_eval.md`](reports/12_v5_final_eval.md).
+Read these numbers with their caveats: the real-text set has been reused across development rounds, most of its
+names also appear in training data, and it contains no identifiers. Full tables and disclosures are in
+[`MODEL_CARD.md`](MODEL_CARD.md) and [`reports/12_final_evaluation.md`](reports/12_final_evaluation.md).
 
 ## Examples
 
-Outputs of `G5_tuned + PostProc` (persons and numbers invented, except the public figures in case 6).
+Outputs of the full system (persons and numbers invented, except the public figures in case 6).
 
 | # | Input | Output |
 |---|---|---|
@@ -35,7 +36,7 @@ Outputs of `G5_tuned + PostProc` (persons and numbers invented, except the publi
 | 6 (failure) | `Prezident İlham Əliyev Bakıda Fransa səfiri ilə görüşüb. Görüşdə xarici işlər naziri Ceyhun Bayramov da iştirak edib.` | `Prezident İlham Əliyev Bakıda Fransa səfiri ilə görüşüb. Görüşdə xarici işlər naziri [GIVENNAME] [SURNAME] da iştirak edib.` |
 
 Case 6 is a known miss: in a nominative news sentence the first public figure stays visible. It is kept as an
-`xfail` regression case in `tests/test_v5_smoke.py`.
+`xfail` regression case in `tests/test_smoke.py`.
 
 ## Why Azerbaijani is hard
 
@@ -52,7 +53,7 @@ Case 6 is a known miss: in a nominative news sentence the first public figure st
    ([`DATA_CARD.md`](DATA_CARD.md)).
 2. **Model** (`src/pii_train/`, `kaggle/kernels/`): `urchade/gliner_multi-v2.1` fine-tuned on 74,789 rows with an
    18-label prompt and per-label thresholds.
-3. **Post-processor** (`src/redact/postproc.py`): deterministic rules for identifiers, contact data, initials,
+3. **Rule layer** (`src/redact/postproc.py`): deterministic rules for identifiers, contact data, initials,
    patronymics and within-document propagation, with no hard-coded person-name lists.
 4. **Leakage metric** (`src/leak/`): per-span share of personal data left visible, with document bootstrap CIs,
    plus the share of neutral text masked by mistake.
@@ -83,14 +84,13 @@ More in [`MODEL_CARD.md`](MODEL_CARD.md#limitations).
 
 | Path | Content |
 |---|---|
-| `src/gen2/` | Synthetic document generator (v2 and later) |
+| `src/gen2/` | Synthetic document generator |
 | `src/pii_train/` | Training and inference wrappers, span metrics, `mask` CLI |
-| `src/redact/` | Post-processor, rule redactors, look-alike letter folding |
+| `src/redact/` | Rule layer, rule redactors, look-alike letter folding |
 | `src/leak/` | Leakage metric and report tables |
 | `src/generator/` | First-generation document generator (morphology helpers reused by `src/gen2/`) |
-| `scripts/` | Numbered pipeline stages: `11` v5 data, `13` final evaluation, `14` ONNX export, `15` strict re-score |
-| `kaggle/` | Kaggle bundling code and the v5 training and evaluation kernels |
-| `rust_redactor/` | Latency benchmark only (Rust, `gline-rs` + `ort`), not a redactor |
+| `scripts/` | Numbered pipeline stages: `11` training data, `13` final evaluation, `14` ONNX export, `15` strict re-score |
+| `kaggle/` | Kaggle bundling code and the training and evaluation kernels |
 | `reports/` | Numbered study reports, see [`reports/README.md`](reports/README.md) |
 | `data/eval/`, `data/gen2*/` | Evaluation summaries, build statistics and checksums (no dataset files) |
 | `tests/` | Unit and regression tests |

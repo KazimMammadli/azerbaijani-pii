@@ -1,4 +1,6 @@
-# v5 PII Training Data Report (`az-rag`)
+# Training Data Report (final round)
+
+Codes used below (`v2` to `v5` = training rounds) are explained in [`README.md`](README.md).
 
 ## 1. Overview
 
@@ -48,7 +50,7 @@ The v5 PII training dataset (`data/gen2_v5/`) expands the Azerbaijani PII redact
 | `VEHICLEPLATE` | 0 | 4,156 |
 | `BANKACCOUNT` | 0 | 1,868 |
 
-### 2.3 Key Distribution Metrics (from `scripts/11_check_v5_dataset.py`)
+### 2.3 Key Distribution Metrics (from `scripts/11_check_dataset.py`)
 
 - Total name spans in new v5 rows: `89,730`
 - Unique base given names used: `4,104` (surface forms: `5,256`)
@@ -66,7 +68,7 @@ The v5 PII training dataset (`data/gen2_v5/`) expands the Azerbaijani PII redact
 
 ## 3. Name Resources (`data/names_v5/`)
 
-Fetched and merged by `scripts/11_fetch_names_v5.py` (with raw Wikidata SPARQL JSON responses cached under `data/names_v5/raw/` for offline reproducibility). Full provenance and licence notes are recorded in `data/names_v5/SOURCES.md`.
+Fetched and merged by `scripts/11_fetch_names.py` (with raw Wikidata SPARQL JSON responses cached under `data/names_v5/raw/` for offline reproducibility). Full provenance and licence notes are recorded in `data/names_v5/SOURCES.md`.
 
 | File | Rows | Sources |
 |---|---:|---|

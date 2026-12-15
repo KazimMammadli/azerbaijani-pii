@@ -13,16 +13,16 @@ source_datasets:
   - LocalDoc/pii_ner_azerbaijani_extended
 ---
 
-# Data card: Azerbaijani PII data (synthetic generator and v5 training set)
+# Data card: Azerbaijani PII data (synthetic generator and the current training set)
 
-This card describes how the training and evaluation data of the v5 PII redactor are produced. **The JSONL training
+This card describes how the training and evaluation data of the current PII redactor are produced. **The JSONL training
 datasets are not distributed, and neither are the name lists, the first-generation synthetic corpus or the source
 lists of the real-text evaluation sets.** What is in this repository: the generator code, build statistics and
 checksums. Model weights are not released either. See [`MODEL_CARD.md`](MODEL_CARD.md).
 
 ## 1. Why the datasets are not distributed
 
-The v5 training file contains 20,000 rows derived from
+The current training file contains 20,000 rows derived from
 [`LocalDoc/pii_ner_azerbaijani_extended`](https://huggingface.co/datasets/LocalDoc/pii_ner_azerbaijani_extended)
 (CC BY 4.0, licensor LocalDoc; about 49K of its rows are GPT-4-generated according to its dataset card). Those rows
 were filtered and modified (below). The datasets are rebuilt locally from code and the upstream source instead of
@@ -38,24 +38,26 @@ Two generators live in `src/`:
   chat, OCR-like. All six Azerbaijani cases are produced (`nom`, `dat`, `gen`, `acc`, `loc`, `abl`), plus upper-case,
   lower-case and transliterated variants. Identifiers carry valid checksums (IBAN mod-97, card Luhn). Seeded text noise
   (light, medium, OCR-style, homoglyph) is applied to a share of documents. Record format: `docs/gen2_format.md`.
-- `src/generator/`: first-generation documents rendered as pages, used for `v1_test`; its morphology helpers are reused by `src/gen2/`.
+- `src/generator/`: first-generation documents rendered as pages, used for the first-generation test set `v1_test`; its morphology helpers are reused by `src/gen2/`.
   Its corpus (200 documents, five document types, 40 each, 299 pages; 140 of them are the `v1_test` documents) is not distributed.
 
 Annotation policy (`src/gen2/config.py`): `DATE` covers birth dates only; identifiers and contact values are
 redacted regardless of owner; names, birth dates and address parts are redacted only for natural persons; spans
 include case suffixes (`Əliyevə`, `Bakıda`); single-letter initials are not annotated in `gen2` data (label
-`GIVENNAME_INITIAL` exists only as post-processor output). Synthetic identifier formats are plausible but not
+`GIVENNAME_INITIAL` exists only as rule-layer output). Synthetic identifier formats are plausible but not
 checked against real documents.
 
-## 3. v5 training set
+## 3. Current training set
 
-Source: [`reports/11_v5_data.md`](reports/11_v5_data.md).
+Source: [`reports/11_training_data.md`](reports/11_training_data.md).
 
-74,789 rows = 42,289 rows preserved unchanged from the v3 training file + 32,500 new v5 rows, shuffled with seed
+74,789 rows = 42,289 rows preserved unchanged from the earlier training set + 32,500 new rows, shuffled with seed
 `20261214`. SHA-256 of `train_v5.jsonl`: `d52777b2bab40d651c6d92bc838121c5bd0eecce8bce68720b593e7521a6637f`
 (`train_gliner_v5.jsonl` is identical).
 
-### 3.1 New v5 rows by family
+### 3.1 New rows by family
+
+Family names carry a `v5_` prefix that marks rows added in the current training set.
 
 | Family | Rows | Content |
 |---|---:|---|
@@ -69,11 +71,11 @@ Source: [`reports/11_v5_data.md`](reports/11_v5_data.md).
 | `v5_commonword` | 1,500 | Lower-case common words that are also given names, used as ordinary words, no spans |
 | `v5_pii_free` | 3,000 | Prose without person mentions (weather, economy, geography, science, sport tables) |
 | **New total** | **32,500** | |
-| Preserved v3 rows | 42,289 | See 3.3 |
+| Rows preserved from the earlier training set | 42,289 | See 3.3 |
 
 ### 3.2 Label counts (spans)
 
-| Label | New v5 rows | Full v5 set |
+| Label | New rows | Full current set |
 |---|---:|---:|
 | `SURNAME` | 49,497 | 91,526 |
 | `GIVENNAME` | 39,086 | 74,263 |
@@ -94,38 +96,38 @@ Source: [`reports/11_v5_data.md`](reports/11_v5_data.md).
 | `VEHICLEPLATE` | 0 | 4,156 |
 | `BANKACCOUNT` | 0 | 1,868 |
 
-Rare labels (`BANKACCOUNT`, `VEHICLEPLATE`) have the fewest examples. They are the two labels where the single-model
-system fails its per-label gate (see the model card); the data may be a cause, which has not been tested.
+Rare labels (`BANKACCOUNT`, `VEHICLEPLATE`) have the fewest examples. They are the two labels where the full system
+(model + rule layer) fails its per-label gate (see the model card); the data may be a cause, which has not been tested.
 
-Name statistics of the new rows (`scripts/11_check_v5_dataset.py`): 89,730 name spans; 4,104 distinct base given names
+Name statistics of the new rows (`scripts/11_check_dataset.py`): 89,730 name spans; 4,104 distinct base given names
 (5,256 surface forms); 5,432 distinct base surnames (19,955 surface forms); 41.5% inflected; 34.3% foreign;
 23.7% public figures; 0.2% unmatched; most frequent single name string 0.16%. Case distribution: original 86.0%,
 upper 7.9%, lower 6.2%.
 
-### 3.3 Preserved v3 rows (42,289)
+### 3.3 Rows preserved from the earlier training set (42,289)
 
 | Part | Rows | Notes |
 |---|---:|---|
-| v2 training rows | 38,339 | `gen2` documents (12 PII-bearing families plus PII-free) with case augmentation, real PII-free text, and the filtered LocalDoc rows |
+| Base training rows | 38,339 | `gen2` documents (12 PII-bearing families plus PII-free) with case augmentation, real PII-free text, and the filtered LocalDoc rows |
 | OOG-style prose families | 3,500 | `customer_chat`, `email_thread`, `news_mention`, `medical_note`, `freeform_complaint`, 700 each |
 | Capitalised PII-free hard negatives | 450 | |
 
-The OOG-style families were added in v3 after the v2 system missed the OOG gate. This is one reason OOG is treated as
+These rows come from two earlier rounds: the base rows (first table row) and a later addition (the next two rows). The OOG-style families were added in the later round, after the model trained on the base rows missed the OOG gate. OOG is the set of 36 real Azerbaijani texts (216 person-name spans) used as the real-text test set; see section 5. This is one reason OOG is treated as
 a reused benchmark and not a held-out test (see section 5).
 
 ### 3.4 External rows: `LocalDoc/pii_ner_azerbaijani_extended`
 
 Filtering code: `src/pii_train/ext_localdoc.py`. From the 530,913-row upstream file: dropped 195,655 rows whose text
 contains held-out name tokens, 46,142 rows with a non-birth `DATE`, and 7,951 rows with `DRIVERLICENSENUM`; 281,165 rows
-were left before sampling (numbers from `reports/05_own_model.md`). The first release (`train_mixed`, v1) drew 15,000 rows
-balanced over the 14 upstream source strata (1,011 to 1,093 rows each). From v2 on (`scripts/09_build_pii_v2_dataset.py`,
-carried into v3 and v5), 20,000 rows are drawn with priority for weak or rare labels (`TAXNUM`, `CREDITCARDNUMBER`,
+were left before sampling (numbers from `reports/05_own_model.md`). The first model (trained on `train_mixed`) drew 15,000 rows
+balanced over the 14 upstream source strata (1,011 to 1,093 rows each). In later rounds (`scripts/09_build_pii_v2_dataset.py`,
+carried into the current set), 20,000 rows are drawn with priority for weak or rare labels (`TAXNUM`, `CREDITCARDNUMBER`,
 `PASSPORTNUM`, `DATE`); `train_v5.jsonl` holds 20,000 rows of `ext_*` families. Changes made: `ZIPCODE` mapped to `POSTCODE`; `TIME` and `AGE` spans dropped; stem spans expanded to full inflected
 words. This notice does not imply endorsement by the licensor.
 
 ## 4. Name resources (not distributed)
 
-Built by `scripts/11_fetch_names_v5.py` from Wikidata (CC0) and hand-written lists. The resulting files are not in this
+Built by `scripts/11_fetch_names.py` from Wikidata (CC0) and hand-written lists. The resulting files are not in this
 repository; their sizes were:
 
 | File | Rows | Sources |
@@ -138,34 +140,34 @@ repository; their sizes were:
 | `eponyms.csv` | 793 | Hand-written Azerbaijani and international eponyms (toponyms, organisations, works, awards) |
 
 Refetching from Wikidata can change the lists.
-Because v5 includes all project name pools, `gen2/test` is no longer an unseen-name test, and 83% of OOG person-name
-spans (180 of 216) appear as labelled names in v5 training data.
+Because the current training set includes all project name pools, `gen2/test` (the held-out synthetic test documents, see section 5) is no longer an unseen-name test, and 83% of OOG person-name
+spans (180 of 216) appear as labelled names in the current training data.
 
 ## 5. Evaluation sets
 
 | Set | Size | Distribution |
 |---|---|---|
-| `gen2/test` | 800 documents (160 PII-free) | Not distributed. Rebuilt by the `gen2` scripts; checksum in `data/gen2/FROZEN_GEN2_TEST.sha256` |
-| `v1_test` | 140 documents (`gt__C0`) | Not distributed. The 140 test documents of the 200-document first-generation corpus; ground-truth text only, no OCR |
+| `gen2/test` | 800 documents (160 PII-free) | Held-out synthetic test documents. Not distributed. Rebuilt by the `gen2` scripts; checksum in `data/gen2/FROZEN_GEN2_TEST.sha256` |
+| `v1_test` | 140 documents | Not distributed. The 140 test documents of the 200-document first-generation corpus; ground-truth text only, no OCR |
 | OOG | 36 real texts, 216 person-name spans | **Not distributed**, nor its source list. Description in `reports/05_oog_set.md` |
-| OOG-dev | 143 documents | **Not distributed**, nor its source list. Annotation process in `reports/06_oog_dev_adjudication.md` (double annotation, adjudicated) |
+| OOG-dev | 143 documents | Development counterpart of OOG. **Not distributed**, nor its source list. Annotation process in `reports/06_oog_dev_adjudication.md` (double annotation, adjudicated) |
 
-OOG caveats: single-model annotation (second annotation pending); evaluated 5+ times across v2 to v5, so it is a
+OOG caveats: single-model annotation (second annotation pending); evaluated 5+ times across successive model rounds, so it is a
 reused semi-development benchmark; contains no structured identifiers. OOG-dev was used for post-processor selection.
-Training data has zero text, URL and 8-gram overlap with OOG (checked by `scripts/11_check_v5_dataset.py`).
+Training data has zero text, URL and 8-gram overlap with OOG (checked by `scripts/11_check_dataset.py`).
 
 ## 6. Rebuilding the training data
 
-The build is deterministic given its inputs and seeds (`20261214` for the v5 stage). Several inputs are not in this
+The build is deterministic given its inputs and seeds (`20261214` for the current stage). Several inputs are not in this
 repository (name lists, first-generation corpus and name pools, the LocalDoc parquet), so the chain is documented for
 transparency rather than as a one-command rebuild. In order:
 
-1. `python scripts/11_fetch_names_v5.py` (names; needs network because the raw cache is not shipped).
+1. `python scripts/11_fetch_names.py` (names; needs network because the raw cache is not shipped).
 2. `python scripts/06_build_pii_datasets.py` (`gen2` splits and the filtered LocalDoc rows; needs the upstream
    parquet from Hugging Face).
 3. `python scripts/09_build_pii_v2_dataset.py`, then `python scripts/10_build_pii_v3_oog_dataset.py`.
-4. `python scripts/11_build_pii_v5_dataset.py` (writes `data/gen2_v5/train_v5.jsonl` and `train_gliner_v5.jsonl`).
-5. `python scripts/11_check_v5_dataset.py` (acceptance checks: counts, name coverage, contamination against the frozen
+4. `python scripts/11_build_pii_dataset.py` (writes `data/gen2_v5/train_v5.jsonl` and `train_gliner_v5.jsonl`).
+5. `python scripts/11_check_dataset.py` (acceptance checks: counts, name coverage, contamination against the frozen
    sets; `--quick` skips the contamination scan).
 
 Compare the result with the SHA-256 in section 3. The chain was not re-run for this card, and a different upstream
@@ -177,8 +179,8 @@ snapshot or refetched Wikidata lists may give a different digest.
 - Identifier formats (`FIN`, `IDCARDNUM`, `PASSPORTNUM`, `BANKACCOUNT`, `VEHICLEPLATE`) are plausible, not verified
   against real documents; IBAN and card numbers pass checksums and could coincide with real numbers by chance.
 - About 49K rows of the upstream LocalDoc set are model-generated; the 20,000 used rows inherit that.
-- Label counts for several labels come only from the carried-over rows (0 new v5 rows).
-- `GIVENNAME_INITIAL` is not annotated in `gen2` data, so post-processor output for it cannot be scored there.
+- Label counts for several labels come only from the carried-over rows (0 new rows).
+- `GIVENNAME_INITIAL` is not annotated in `gen2` data, so rule-layer output for it cannot be scored there.
 
 ## 8. Licences
 

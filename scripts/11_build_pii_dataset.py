@@ -14,7 +14,7 @@ Outputs:
 
 Usage:
   source ~/miniforge3/etc/profile.d/conda.sh && conda activate aiml
-  systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=0 python scripts/11_build_pii_v5_dataset.py
+  systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=0 python scripts/11_build_pii_dataset.py
 """
 from __future__ import annotations
 

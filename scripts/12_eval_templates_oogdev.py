@@ -349,7 +349,7 @@ def main() -> None:
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     g5_dir = ROOT / "models/final/az-pii-gliner-v5/models/gliner-v5-s42"
-    g5_th_path = ROOT / "models/final/az-pii-gliner-v5/gliner_v5_label_thresholds.json"
+    g5_th_path = ROOT / "models/final/az-pii-gliner-v5/label_thresholds.json"
     m5_dir = ROOT / "models/final/az-pii-mdeberta-v5-out/models/mdeberta-v5-best"
 
     g5_th = json.loads(g5_th_path.read_text(encoding="utf-8"))["label_thresholds"]

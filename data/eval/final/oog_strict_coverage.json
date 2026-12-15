@@ -1,0 +1,59 @@
+{
+  "device": "cuda",
+  "names_labels": [
+    "GIVENNAME",
+    "SURNAME"
+  ],
+  "systems": {
+    "G5_tuned": {
+      "names_total": 216,
+      "leaked_cov_lt_50pct": 9,
+      "leaked_cov_lt_100pct": 10,
+      "leaked_cov_0pct": 9,
+      "leak_rate_cov_100pct": 0.0463,
+      "partial_cover_fracs": [
+        0.71
+      ]
+    },
+    "M5_50": {
+      "names_total": 216,
+      "leaked_cov_lt_50pct": 8,
+      "leaked_cov_lt_100pct": 9,
+      "leaked_cov_0pct": 8,
+      "leak_rate_cov_100pct": 0.0417,
+      "partial_cover_fracs": [
+        0.71
+      ]
+    },
+    "G5_tuned+PostProc": {
+      "names_total": 216,
+      "leaked_cov_lt_50pct": 3,
+      "leaked_cov_lt_100pct": 4,
+      "leaked_cov_0pct": 3,
+      "leak_rate_cov_100pct": 0.0185,
+      "partial_cover_fracs": [
+        0.71
+      ]
+    },
+    "M5_50+PostProc": {
+      "names_total": 216,
+      "leaked_cov_lt_50pct": 4,
+      "leaked_cov_lt_100pct": 5,
+      "leaked_cov_0pct": 4,
+      "leak_rate_cov_100pct": 0.0231,
+      "partial_cover_fracs": [
+        0.71
+      ]
+    },
+    "G5_tuned+M5_50+PostProc": {
+      "names_total": 216,
+      "leaked_cov_lt_50pct": 0,
+      "leaked_cov_lt_100pct": 1,
+      "leaked_cov_0pct": 0,
+      "leak_rate_cov_100pct": 0.0046,
+      "partial_cover_fracs": [
+        0.71
+      ]
+    }
+  }
+}

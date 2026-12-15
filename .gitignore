@@ -29,7 +29,6 @@ data/external/
 data/gen2/*.jsonl
 data/gen2_v5/
 data/names_v5/raw/
-rust_redactor/target/
 data/gen2_v2/*.jsonl
 data/gen2_v3/*.jsonl
 kaggle/dataset_az_rag_pii_v2_src/
