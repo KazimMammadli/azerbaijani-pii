@@ -1,0 +1,14 @@
+{% extends "base.html.j2" %}
+{% block decor %}<div style="position:absolute;left:7mm;right:7mm;top:7mm;bottom:7mm;border:.5mm solid {{ p.accent }}"></div>{% endblock %}
+{% block theme_css %}
+.blk.title{text-align:center;background:{{ p.accent }};color:#fff;padding:2mm}
+.blk.subtitle,.blk.letterhead,.blk.letterhead_sub{text-align:center}
+.blk.letterhead{color:{{ p.accent }}}
+.blk.dateline{text-align:right}
+.blk.heading{background:#ececec;padding:1mm 2mm;border-left:1.4mm solid {{ p.accent }}}
+.blk.kv{border-bottom:.2mm solid #bbb;padding:0 0 .4mm {{ p.kv_w }}mm;text-indent:-{{ p.kv_w }}mm}
+.blk.kv .k{display:inline-block;width:{{ p.kv_w }}mm;text-indent:0;color:{{ p.accent }};font-weight:700}
+.blk.row{border-bottom:.2mm solid #ccc}
+.blk.footer{text-align:center;font-size:.85em}
+.blk.running_head{text-align:center;color:#555}
+{% endblock %}

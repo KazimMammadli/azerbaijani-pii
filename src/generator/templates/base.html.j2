@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8"><title>{{ doc_id }}</title>
+<style>
+{% for f in fonts %}@font-face{font-family:"{{ f.family }}";src:url("{{ f.url }}");font-weight:{{ f.weight }};font-style:normal}
+{% endfor %}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"{{ p.family }}",serif;font-size:{{ p.font_pt }}pt;line-height:{{ p.lh }};color:#161616;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0;hyphens:none}
+.page{position:relative;width:210mm;height:296mm;padding:{{ p.mt }}mm {{ p.mr }}mm {{ p.mb }}mm {{ p.ml }}mm;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.blk{text-align:{{ p.align }}}
+{% for kind, s in p.kinds.items() %}.blk.{{ kind }}{font-size:{{ s.scale }}em;margin:{{ s.mt }}mm 0 {{ s.mb }}mm 0;{% if s.bold %}font-weight:700;{% endif %}}
+{% endfor %}
+.blk.footer{position:absolute;left:{{ p.ml }}mm;right:{{ p.mr }}mm;bottom:{{ p.fb }}mm;margin:0;color:#555}
+.e{white-space:nowrap}
+.e-address,.e-org,.e-patronymic{white-space:normal}
+{% block theme_css %}{% endblock %}
+{% include "type_" ~ doc_type ~ ".css.j2" %}
+</style></head><body>
+{% for page in pages %}<section class="page">{% block decor %}{% endblock %}{% for b in page %}<div class="blk {{ b.kind }}">{{ b.html }}</div>{% endfor %}</section>{% endfor %}
+</body></html>

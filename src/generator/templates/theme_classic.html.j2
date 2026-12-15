@@ -1,0 +1,15 @@
+{% extends "base.html.j2" %}
+{% block theme_css %}
+.blk.title{text-align:center;letter-spacing:.05em;border-top:.4mm solid #222;border-bottom:.4mm solid #222;padding:2mm 0}
+.blk.subtitle,.blk.letterhead,.blk.letterhead_sub{text-align:center}
+.blk.letterhead{border-bottom:.3mm solid {{ p.accent }};padding-bottom:1mm;color:{{ p.accent }}}
+.blk.letterhead_sub{color:#444}
+.blk.dateline{text-align:right}
+.blk.heading{border-bottom:.2mm solid #999;color:{{ p.accent }}}
+.blk.clause{padding-left:9mm;text-indent:-9mm}
+.blk.kv{padding-left:{{ p.kv_w }}mm;text-indent:-{{ p.kv_w }}mm}
+.blk.kv .k{display:inline-block;width:{{ p.kv_w }}mm;text-indent:0;font-weight:700}
+.blk.sign{text-align:left}
+.blk.footer{text-align:center;font-size:.85em}
+.blk.running_head{border-bottom:.2mm solid #999;color:#555}
+{% endblock %}
