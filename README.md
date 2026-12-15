@@ -13,11 +13,12 @@ evaluation harness that measures how much personal data is still visible after m
 
 ## Demo
 
-[![Demo: real model outputs on six Azerbaijani examples (2:39, English narration and subtitles)](docs/demo/azerbaijani-pii-demo-preview.gif)](docs/demo/azerbaijani-pii-demo.mp4)
+https://github.com/user-attachments/assets/a4a121a8-99d8-4916-bbc1-56497a3ef8fd
 
-A 2:39 walkthrough with English narration and subtitles ([video](docs/demo/azerbaijani-pii-demo.mp4),
-[subtitles](docs/demo/azerbaijani-pii-demo.en.srt)). Every masked output in it is a real run of the full system on a
-laptop GPU; the input sentences and the people in them are invented.
+A 2:39 walkthrough with English narration and burned-in subtitles (also as a
+[file](docs/demo/azerbaijani-pii-demo.mp4) and [SRT subtitles](docs/demo/azerbaijani-pii-demo.en.srt)). Every masked
+output in it is a real run of the full system on a laptop GPU; the input sentences and the people in them are
+invented.
 
 ## Results at a glance
 
