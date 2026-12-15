@@ -1,4 +1,9 @@
-"""Production masking API and CLI: `load_redactor`, `mask_spans`, `mask`."""
+"""Masking API and CLI: `load_redactor`, `load_primary`, `mask_spans`, `mask`.
+
+The full system is `load_primary(model_dir, thresholds)`: GLiNER with per-label thresholds, wrapped by the
+structural post-processor. `rules_only()` runs the post-processor's identifier and contact rules without any model.
+This API runs the PyTorch checkpoint; the ONNX Runtime export and its benchmark are in
+`scripts/14_export_onnx.py`."""
 from __future__ import annotations
 
 import argparse
@@ -6,7 +11,8 @@ import json
 import sys
 from pathlib import Path
 
-from ..redact.base import Redactor, Span, validate_spans
+from ..redact.base import R0, Redactor, Span, validate_spans
+from ..redact.postproc import R1NoDateRedactor, StructuralPostProcessor
 from .bio import resolve_overlapping_spans
 from .redactor import PiiGlinerRedactor, PiiTokenRedactor
 
@@ -24,6 +30,54 @@ def load_redactor(model_dir: str | Path, *, kind: str = "auto", **kwargs) -> Red
     if kind == "token":
         return PiiTokenRedactor(p, **kwargs)
     raise ValueError(f"unknown redactor kind {kind!r}")
+
+
+class ThresholdedRedactor(Redactor):
+    """Keep the spans of `inner` whose score reaches the threshold of their label (`default` for other labels)."""
+
+    def __init__(self, inner: Redactor, label_thresholds: dict[str, float], default: float = 0.4):
+        self.inner = inner
+        self.th = dict(label_thresholds)
+        self.default = default
+        self.name = f"{getattr(inner, 'name', 'model')}_tuned"
+
+    def _keep(self, spans: list[Span]) -> list[Span]:
+        return [s for s in spans if s.score >= self.th.get(s.label, self.default)]
+
+    def redact(self, text: str) -> list[Span]:
+        return self._keep(self.inner.redact(text))
+
+    def redact_many(self, texts: list[str]) -> list[list[Span]]:
+        return [self._keep(sp) for sp in self.inner.redact_many(texts)]
+
+
+def read_thresholds(path: str | Path) -> tuple[dict[str, float], float]:
+    """Read a per-label threshold file (`{"default": x, "label_thresholds": {LABEL: x}}`)."""
+    d = json.loads(Path(path).read_text(encoding="utf-8"))
+    return {k: float(v) for k, v in d["label_thresholds"].items()}, float(d.get("default", 0.4))
+
+
+def load_primary(model_dir: str | Path, thresholds: str | Path | None = None, *, postproc: bool = True,
+                 base_threshold: float = 0.20, **kwargs) -> Redactor:
+    """The primary system: GLiNER (`model_dir`) with per-label thresholds and the structural post-processor.
+
+    The model runs at `base_threshold` (0.20, as in the v5 evaluation), then each label is filtered at its own
+    threshold."""
+    red: Redactor
+    if thresholds is not None:
+        th, default = read_thresholds(thresholds)
+        base = min([base_threshold, default, *th.values()])
+        red = ThresholdedRedactor(load_redactor(model_dir, kind="gliner", threshold=base, **kwargs), th, default)
+    else:
+        red = load_redactor(model_dir, kind="gliner", **kwargs)
+    return StructuralPostProcessor(red, "primary") if postproc else red
+
+
+def rules_only() -> Redactor:
+    """Identifier and contact rules of the post-processor (e-mail, IBAN, card, phone, ID, tax number, FIN), no model.
+
+    Person names, addresses and dates need the model; this is a weight-free demonstration of the rule layer."""
+    return StructuralPostProcessor(R0(), "rules_only")
 
 
 def mask_spans(
@@ -76,8 +130,11 @@ def mask(
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Mask Azerbaijani PII in text using a trained az-rag model.")
-    ap.add_argument("--model", required=True, help="Path to trained model directory")
+    ap = argparse.ArgumentParser(description="Mask Azerbaijani PII in text.")
+    ap.add_argument("--model", default=None, help="Path to a trained model directory (omit with --rules-only)")
+    ap.add_argument("--thresholds", default=None, help="Per-label threshold JSON (GLiNER); enables the primary system")
+    ap.add_argument("--postproc", action="store_true", help="Wrap the model with the structural post-processor")
+    ap.add_argument("--rules-only", action="store_true", help="No model: identifier and contact rules only")
     ap.add_argument("--kind", default="auto", choices=("auto", "token", "gliner"))
     ap.add_argument("--text", default=None, help="Input text (reads stdin if omitted)")
     ap.add_argument("--style", default="tag", choices=("tag", "redact"))
@@ -92,12 +149,24 @@ def main(argv: list[str] | None = None) -> int:
         "include_initials": args.include_initials,
         "homoglyph_fold": not args.no_homoglyph_fold,
     }
-    if args.kind == "gliner" or (args.kind == "auto" and (Path(args.model) / "gliner_config.json").exists()):
+    if args.thresholds is not None or args.kind == "gliner" or (
+        args.kind == "auto" and args.model is not None and (Path(args.model) / "gliner_config.json").exists()
+    ):
         kw["threshold"] = args.min_prob
     else:
         kw["min_prob"] = args.min_prob
 
-    red = load_redactor(args.model, kind=args.kind, **kw)
+    if args.rules_only:
+        red = rules_only()
+    elif args.model is None:
+        ap.error("--model is required unless --rules-only is given")
+    elif args.thresholds is not None:
+        kw.pop("threshold", None)
+        red = load_primary(args.model, args.thresholds, postproc=args.postproc, **kw)
+    else:
+        red = load_redactor(args.model, kind=args.kind, **kw)
+        if args.postproc:
+            red = StructuralPostProcessor(red, "postproc")
     masked, spans = mask(text, redactor=red, style=args.style, return_spans=True)
     if args.json:
         payload = {

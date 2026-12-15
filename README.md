@@ -14,8 +14,9 @@ evaluation harness that measures how much personal data is still visible after m
 ## Results at a glance
 
 On 36 real Azerbaijani texts (216 person-name spans), the full system (fine-tuned model plus rule layer)
-leaves **1.39% of names visible** (3 of 216, 95% CI 0.0 to 3.8%) and masks 1.44% of PII-free neutral characters by
-mistake.
+leaves **1.39% of names visible** when a name counts as hidden once at least half of it is masked (3 of 216, 95% CI
+0.0 to 3.8%), and **1.85%** when the whole name must be masked (4 of 216). It masks 1.44% of PII-free neutral
+characters by mistake.
 On 800 synthetic held-out documents it reaches micro F1 0.948 over 18 labels.
 
 Read these numbers with their caveats: the real-text set has been reused across development rounds, most of its
@@ -101,6 +102,17 @@ More in [`MODEL_CARD.md`](MODEL_CARD.md#limitations).
 pip install -r requirements.txt
 pytest -m "not slow"
 ```
+
+Without weights, the rule layer alone still runs. It masks identifiers and contact data (FIN, IBAN, card,
+phone, e-mail, ID numbers, patronymic markers), but not names:
+
+```bash
+python -m src.pii_train.api --rules-only --text "FİN: 5ZK8L2P, tel. +994 50 123 45 67, e-poçt test@example.com"
+# FİN: [FIN], tel. [TELEPHONENUM], e-poçt [EMAIL]
+```
+
+With a trained GLiNER model directory of your own, the full system is
+`--model <dir> --thresholds data/eval/final/label_thresholds.json --postproc`.
 
 Tests that need the unreleased datasets (`needs_data`) or weights (`slow`, including the smoke cases) skip.
 Rebuilding the training data and models needs those inputs plus private Kaggle datasets; the chain is documented in

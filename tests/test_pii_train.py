@@ -11,7 +11,7 @@ from src.gen2 import config as C
 from src.gen2 import render
 from src.gen2.namebank import NameBank, normalize
 from src.pii_train import api, bio, ext_localdoc, redactor, train_gliner, train_token_cls
-from src.redact.base import Span
+from src.redact.base import Redactor, Span
 
 
 @pytest.fixture(scope="module")
@@ -484,3 +484,27 @@ def test_build_pii_datasets_noisy_regression(tmp_path: Path):
     assert stats["splits"]["val"]["docs"] == 100
     assert stats["splits"]["val"]["noisy_docs"] == round(100 * 0.25)
     assert stats["splits"]["val_clean"]["noisy_docs"] == 0
+
+
+def test_thresholded_redactor_filters_per_label():
+    class _Fixed(Redactor):
+        def redact(self, text):
+            return [Span(0, 4, "GIVENNAME", 0.30), Span(5, 9, "CITY", 0.50), Span(10, 14, "FIN", 0.36)]
+
+    red = api.ThresholdedRedactor(_Fixed(), {"GIVENNAME": 0.35, "CITY": 0.9}, default=0.35)
+    assert [s.label for s in red.redact("aaaa bbbb cccc")] == ["FIN"]
+
+
+def test_read_thresholds_and_rules_only_mode(tmp_path):
+    f = tmp_path / "th.json"
+    f.write_text('{"default": 0.4, "label_thresholds": {"CITY": 0.9}}', encoding="utf-8")
+    assert api.read_thresholds(f) == ({"CITY": 0.9}, 0.4)
+    text = "FİN: 5ZK8L2P, tel. +994 50 123 45 67, e-poçt test@example.com"
+    assert api.mask(text, redactor=api.rules_only()) == "FİN: [FIN], tel. [TELEPHONENUM], e-poçt [EMAIL]"
+
+
+def test_cli_rules_only_needs_no_model(capsys):
+    assert api.main(["--rules-only", "--text", "FİN: 5ZK8L2P"]) == 0
+    assert capsys.readouterr().out.strip() == "FİN: [FIN]"
+    with pytest.raises(SystemExit):
+        api.main(["--text", "x"])
