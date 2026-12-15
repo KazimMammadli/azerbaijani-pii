@@ -1,4 +1,4 @@
-"""Kaggle dataset bundler and single-GPU-per-process round-robin kernel generator for az-rag PII training."""
+"""Kaggle dataset bundler and single-GPU-per-process round-robin kernel generator for azerbaijani-pii PII training."""
 from __future__ import annotations
 
 import argparse
@@ -404,7 +404,7 @@ def write_kernels(
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Bundle az-rag PII dataset and generate Kaggle kernels.")
+    ap = argparse.ArgumentParser(description="Bundle azerbaijani-pii PII dataset and generate Kaggle kernels.")
     ap.add_argument("--bundle-dir", type=Path, default=DEFAULT_BUNDLE_DIR)
     ap.add_argument("--data-dir", type=Path, default=ROOT / "data" / "gen2")
     ap.add_argument("--kernels-dir", type=Path, default=DEFAULT_KERNELS_DIR)

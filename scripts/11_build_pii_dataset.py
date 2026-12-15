@@ -13,8 +13,7 @@ Outputs:
   - `data/gen2_v5/v5_build_stats.json`
 
 Usage:
-  source ~/miniforge3/etc/profile.d/conda.sh && conda activate aiml
-  systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=0 python scripts/11_build_pii_dataset.py
+  python scripts/11_build_pii_dataset.py
 """
 from __future__ import annotations
 

@@ -109,7 +109,7 @@ def test_manifest_shape(manifest):
     assert len(manifest["texts_jsonl_sha256"]) == 64
 
 
-def test_no_assistant_name_in_tracked_outputs():
+def test_no_product_names_in_tracked_outputs():
     word = "cla" + "ude"
     for p in (MANIFEST, REPORT, SCRIPT, Path(__file__)):
         if p.exists():

@@ -1,7 +1,7 @@
 """Masking API and CLI: `load_redactor`, `load_primary`, `mask_spans`, `mask`.
 
-The full system is `load_primary(model_dir, thresholds)`: GLiNER with per-label thresholds, wrapped by the
-structural post-processor. `rules_only()` runs the post-processor's identifier and contact rules without any model.
+The full system (model + rule layer) is `load_primary(model_dir, thresholds)`: GLiNER with per-label thresholds,
+wrapped by the rule layer. `rules_only()` runs the rule layer's identifier and contact rules without any model.
 This API runs the PyTorch checkpoint; the ONNX Runtime export and its benchmark are in
 `scripts/14_export_onnx.py`."""
 from __future__ import annotations
@@ -59,7 +59,7 @@ def read_thresholds(path: str | Path) -> tuple[dict[str, float], float]:
 
 def load_primary(model_dir: str | Path, thresholds: str | Path | None = None, *, postproc: bool = True,
                  base_threshold: float = 0.20, **kwargs) -> Redactor:
-    """The primary system: GLiNER (`model_dir`) with per-label thresholds and the structural post-processor.
+    """The full system (model + rule layer): GLiNER (`model_dir`) with per-label thresholds and the rule layer.
 
     The model runs at `base_threshold` (0.20, as in the v5 evaluation), then each label is filtered at its own
     threshold."""
@@ -74,7 +74,7 @@ def load_primary(model_dir: str | Path, thresholds: str | Path | None = None, *,
 
 
 def rules_only() -> Redactor:
-    """Identifier and contact rules of the post-processor (e-mail, IBAN, card, phone, ID, tax number, FIN), no model.
+    """Identifier and contact rules of the rule layer (e-mail, IBAN, card, phone, ID, tax number, FIN), no model.
 
     Person names, addresses and dates need the model; this is a weight-free demonstration of the rule layer."""
     return StructuralPostProcessor(R0(), "rules_only")
@@ -132,15 +132,20 @@ def mask(
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Mask Azerbaijani PII in text.")
     ap.add_argument("--model", default=None, help="Path to a trained model directory (omit with --rules-only)")
-    ap.add_argument("--thresholds", default=None, help="Per-label threshold JSON (GLiNER); enables the primary system")
-    ap.add_argument("--postproc", action="store_true", help="Wrap the model with the structural post-processor")
+    ap.add_argument("--thresholds", default=None, help="Per-label threshold JSON (GLiNER); enables the full system (model + rule layer)")
+    ap.add_argument("--postproc", action="store_true", help="Wrap the model with the rule layer")
     ap.add_argument("--rules-only", action="store_true", help="No model: identifier and contact rules only")
-    ap.add_argument("--kind", default="auto", choices=("auto", "token", "gliner"))
+    ap.add_argument("--kind", default="auto", choices=("auto", "token", "gliner"),
+                    help="Model type: token (token-classification checkpoint), gliner, or auto (gliner if the directory has gliner_config.json, else token)")
     ap.add_argument("--text", default=None, help="Input text (reads stdin if omitted)")
-    ap.add_argument("--style", default="tag", choices=("tag", "redact"))
-    ap.add_argument("--min-prob", type=float, default=0.5)
-    ap.add_argument("--include-initials", action="store_true")
-    ap.add_argument("--no-homoglyph-fold", action="store_true")
+    ap.add_argument("--style", default="tag", choices=("tag", "redact"),
+                    help="Masking style: tag replaces a span with [LABEL], redact replaces it with asterisks")
+    ap.add_argument("--min-prob", type=float, default=0.5,
+                    help="Minimum model score for a span to be kept (GLiNER threshold or token-model probability; default 0.5)")
+    ap.add_argument("--include-initials", action="store_true",
+                    help="Also mask initials (single-letter name abbreviations), which are skipped by default")
+    ap.add_argument("--no-homoglyph-fold", action="store_true",
+                    help="Do not fold look-alike characters (e.g. Cyrillic letters inside Latin words) before running the model")
     ap.add_argument("--json", action="store_true", help="Print JSON with spans")
     args = ap.parse_args(argv)
 

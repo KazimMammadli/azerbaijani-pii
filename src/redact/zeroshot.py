@@ -1,6 +1,6 @@
 """Z1: `urchade/gliner_multi-v2.1` as a zero-shot PII redactor (no training, no tuning).
 
-The label strings below were written and frozen BEFORE the model was run on any az-rag page (3 prompt variants, 16 labels each,
+The label strings below were written and frozen before the model was run on any evaluation page (3 prompt variants, 16 labels each,
 the same 16 concepts in the same order; `PROMPT_SHA256` is printed by the dev script and stored in its run info). Nothing about
 them was chosen by dev results. The predicted label of a span is mapped back to the canonical project label by position
 (`CANON`), so the per-label confusion is comparable across the variants.

@@ -1,5 +1,5 @@
 """Z1 (GLiNER zero-shot). The fast tests use a fake model (no `gliner` package, no weights); the slow tests need the `gliner` package
-(`~/.venvs/gliner`) and the cached `urchade/gliner_multi-v2.1`."""
+and the cached `urchade/gliner_multi-v2.1`."""
 import os
 import random
 import re
@@ -9,7 +9,7 @@ import pytest
 from src.redact import zeroshot as Z
 from src.redact.base import validate_spans
 
-# frozen before the first run on az-rag pages; a change must be deliberate and must be reported
+# frozen before the first run on evaluation pages; a change must be deliberate and must be reported
 FROZEN_PROMPT_SHA256 = "3e168608d4a2e0f75756628890d20d4c7aa05cf3cfa9f6aae64e8bbf07060cfa"
 
 

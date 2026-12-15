@@ -1,7 +1,7 @@
 """R3: LocalDoc/pii-ner-azerbaijani-v4 with its own post-processing (`PiiNer.predict`, postprocess=True).
 
 The model is loaded from the local HF cache with the `pii_ner.py` shipped in the snapshot, exactly like
-`scripts/00_pii_smoke.py` (no download). Every entity the model returns (any of its 16 labels, including TIME and AGE)
+the model repository's own loader (no download). Every entity the model returns (any of its 16 labels, including TIME and AGE)
 is a redaction span: a deployed redactor replaces everything the model finds, so over-redaction on non-PII labels is
 part of what is measured.
 
@@ -41,7 +41,7 @@ def load_ner(device: str | None = None):
         path = snapshot_path()
         if path not in sys.path:
             sys.path.append(path)
-        from pii_ner import PiiNer  # noqa: WPS433 (module lives in the model snapshot)
+        from pii_ner import PiiNer  # module lives in the model snapshot
         _NER_CACHE[key] = PiiNer.from_pretrained(Path(path), device=device, postprocess=True)
     return _NER_CACHE[key]
 

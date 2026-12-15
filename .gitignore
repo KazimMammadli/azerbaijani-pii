@@ -4,8 +4,6 @@ __pycache__/
 
 # generated data and artifacts
 data/images/
-data/ocr/
-data/c5_photos/
 checkpoints/
 mlruns/
 mlartifacts/

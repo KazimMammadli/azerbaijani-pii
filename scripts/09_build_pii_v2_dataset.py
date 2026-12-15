@@ -22,7 +22,6 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts import __init__ as _pkg_init  # noqa: F401
 from src.gen2.core import rng_for
 from src.gen2.namebank import NameBank, az_lower, az_upper, normalize
 from src.gen2.noise import apply_noise
@@ -326,10 +325,15 @@ def build_v2_datasets(
     out_dir: Path = ROOT / "data" / "gen2_v2",
     gen2_dir: Path = ROOT / "data" / "gen2",
     ext_parquet: Path = ROOT / "data" / "external" / "localdoc_extended" / "data" / "train-00000-of-00001.parquet",
-    neg_pool_path: Path = Path(os.path.expanduser("~/Projects/az-llm-extractor/data/az_negatives_pool.jsonl")),
-    wikiann_path: Path = Path(os.path.expanduser("~/Projects/az-llm-extractor/data/wikiann_az_train.jsonl")),
+    neg_pool_path: Path | None = None,
+    wikiann_path: Path | None = None,
     seed: int = 20271210,
 ) -> dict:
+    neg_pool_path = neg_pool_path or (Path(os.environ["AZ_NEGATIVES_POOL"]) if os.environ.get("AZ_NEGATIVES_POOL") else None)
+    wikiann_path = wikiann_path or (Path(os.environ["AZ_WIKIANN_TRAIN"]) if os.environ.get("AZ_WIKIANN_TRAIN") else None)
+    if neg_pool_path is None or wikiann_path is None:
+        raise SystemExit("set AZ_NEGATIVES_POOL and AZ_WIKIANN_TRAIN (or pass --neg-pool / --wikiann) to the local "
+                         "negatives pool and WikiANN-az train JSONL files (not distributed)")
     bank = NameBank()
     rng = random.Random(seed)
 
@@ -428,8 +432,12 @@ def build_v2_datasets(
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default=str(ROOT / "data" / "gen2_v2"))
+    ap.add_argument("--neg-pool", default=None, help="negatives pool JSONL (default: $AZ_NEGATIVES_POOL)")
+    ap.add_argument("--wikiann", default=None, help="WikiANN-az train JSONL (default: $AZ_WIKIANN_TRAIN)")
     args = ap.parse_args()
-    stats = build_v2_datasets(out_dir=Path(args.out_dir))
+    stats = build_v2_datasets(out_dir=Path(args.out_dir),
+                              neg_pool_path=Path(args.neg_pool) if args.neg_pool else None,
+                              wikiann_path=Path(args.wikiann) if args.wikiann else None)
     print("train_v2:", stats["train_v2"]["docs"], "docs,", stats["train_v2"]["total_spans"], "spans, pii_free:", stats["train_v2"]["pii_free_docs"])
     print("train_v2 labels:", json.dumps(stats["train_v2"]["labels"]))
     print("train_gliner_v2:", stats["train_gliner_v2"]["docs"], "docs,", stats["train_gliner_v2"]["total_spans"], "spans, pii_free:", stats["train_gliner_v2"]["pii_free_docs"])

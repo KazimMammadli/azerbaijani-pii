@@ -1,9 +1,9 @@
 """Compiled Azerbaijani name pools, normalization and the three-way name split.
 
-HONESTY NOTE. The given names and surname stems below were compiled by the
-assistant from general knowledge. They were NOT verified against an official
+HONESTY NOTE. The given names and surname stems below were compiled with a
+large language model (LLM) from general knowledge. They were NOT verified against an official
 register (and no open list of useful size exists, see reports/00_tooling_check.md).
-Every entry carries source="compiled". The user is asked to spot-check them.
+Every entry carries source="compiled". A spot-check by a native speaker is pending.
 Surnames are generated from stems with grammatical suffixes (-ov/-ova, -ev/-eva,
 -yev/-yeva, -zade, -li, -oglu); the suffix set allowed for each stem is written
 by hand next to the stem, it is not guessed.
@@ -11,7 +11,7 @@ by hand next to the stem, it is not guessed.
 Orthography. Every name carries `orthography`: "native" (Azerbaijani spelling), "russified"
 (Russian-style Latin spelling of a native name, e.g. Lala, Madina) or "foreign" (European or Russian
 names, e.g. Diana, Svetlana). Only "native" names enter the pools (both pools); the excluded ones
-are listed in name_pools.json. The labels are the assistant's judgment, not an authority.
+are listed in name_pools.json. The labels are an LLM judgment, not an authority.
 
 The split of the surviving atoms into pools A/B is stratified by (gender, has_diacritic) for given
 names and by has_diacritic for stems: inside each stratum atoms are sorted by
@@ -423,8 +423,8 @@ def export_pools(p: NamePools) -> dict:
                  "name_orthography": x.orthography, "source": "compiled"} for x in lst]
 
     return {
-        "note": ("assistant-compiled from general knowledge, not verified against an official register; "
-                 "user to spot-check. name_orthography is the assistant's judgment. Pool split = per-stratum "
+        "note": ("compiled with a large language model (LLM) from general knowledge, not verified against an official "
+                 "register; native-speaker spot-check pending. name_orthography labels are LLM judgments. Pool split = per-stratum "
                  "alternation over sha256(salt + normalize(atom)) order, seed independent."),
         "normalization": "lowercase, i-dotted fold (İ->i), then ə->e ı->i ğ->g ş->s ç->c ö->o ü->u",
         "split_salt": SPLIT_SALT,

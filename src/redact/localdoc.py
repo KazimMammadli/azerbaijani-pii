@@ -232,7 +232,7 @@ class V3ppRedactor(V4Redactor):
         v4 = v4_snapshot_path()
         if v4 not in sys.path:
             sys.path.append(v4)
-        from pii_ner import PiiNer  # noqa: WPS433 (module lives in the v4 snapshot)
+        from pii_ner import PiiNer  # module lives in the v4 snapshot
         self.device = device
         self.ner = PiiNer(Path(hub_snapshot(V3_REPO)), assets=Path(v4), device=device, postprocess=True)
         self._memo = {}

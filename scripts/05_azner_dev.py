@@ -1,7 +1,7 @@
 """Dev-split leakage of the az-ner name detector (R2) next to LocalDoc v4 (R3): run + report.
 
 Usage:
-  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/05_azner_dev.py
+  python scripts/05_azner_dev.py
   python scripts/05_azner_dev.py --report-only        # rebuild the generated tables of reports/04_azner_dev.md from data/leak/azner
 
 It reuses the scorer of src/leak (alignment, status, over-redaction accounting, document-level bootstrap with the same seed
@@ -75,7 +75,7 @@ def parse(argv=None):
     ap.add_argument("--conditions", default=DEFAULT_CONDS)
     ap.add_argument("--T", type=float, default=S.DEFAULT_T)
     ap.add_argument("--device", default=None, help="cuda | cpu (default: cuda if available)")
-    ap.add_argument("--azner-model", default=None, help="az-ner model directory (default: $AZ_NER_MODEL_DIR or the az-ner repo path)")
+    ap.add_argument("--azner-model", default=None, help="az-ner model directory (default: $AZ_NER_MODEL_DIR)")
     ap.add_argument("--ocr-dir", default=str(P.OCR_DIR))
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--no-timing", action="store_true")
@@ -166,7 +166,10 @@ def run(a):
     ocr_dir = Path(a.ocr_dir)
     docs = P.load_docs("dev")
     n_pages = sum(len(d["pages"]) for d in docs)
-    info = model_info(a.azner_model or os.environ.get("AZ_NER_MODEL_DIR") or os.path.expanduser("~/Projects/az-ner/models/final/az-ner-xlmr"))
+    azner_dir = a.azner_model or os.environ.get("AZ_NER_MODEL_DIR")
+    if not azner_dir:
+        raise SystemExit("set AZ_NER_MODEL_DIR (or pass --azner-model) to a local az-ner checkpoint (not distributed)")
+    info = model_info(azner_dir)
     print(f"split=dev docs={len(docs)} pages={n_pages} T={a.T}; az-ner weights sha256 {info['weights_sha256'][:16]}")
     t0 = time.time()
     reds = build_systems(a)

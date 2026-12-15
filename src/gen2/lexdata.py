@@ -50,7 +50,7 @@ EMAIL_DOMAINS = [("gmail.com", 55), ("mail.ru", 14), ("yahoo.com", 6), ("outlook
 ORG_TLDS = [("az", 6), ("com", 3), ("org", 0.5), ("com.az", 1.5), ("net", 0.3)]
 ORG_MAIL_USERS = ["info", "office", "hr", "contact", "sekretar", "sales", "support", "muhasib", "kadrlar", "admin",
                   "satis", "xidmet", "mail", "ofis"]
-# 4-letter IBAN bank codes. VERIFIED in the repo notes: NABZ (reports/00_tooling_check.md, scripts/00_pii_smoke.py,
+# 4-letter IBAN bank codes. VERIFIED in the repo notes: NABZ (reports/00_tooling_check.md,
 # mod-97 valid example), PAHA / AIIB / IBAZ (named in reports/05b_full_label_prereg.md A1 as seen in BIC
 # directories; the rule "IBAN bank code = BIC prefix" is an inference). The others are written from memory of BIC
 # directories and are UNVERIFIED.

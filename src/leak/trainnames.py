@@ -10,7 +10,7 @@ import os
 import re
 from pathlib import Path
 
-DEFAULT_TRAIN = os.path.expanduser("~/Projects/az-ner/data/resplit/train_gold.conll")
+ENV_TRAIN = "AZ_NER_TRAIN_CONLL"
 _WORD = re.compile(r"\w+", re.UNICODE)
 
 
@@ -19,8 +19,13 @@ def az_lower(s: str) -> str:
 
 
 def seen_per_tokens(path: str | os.PathLike | None = None) -> set[str] | None:
-    """Case-folded tokens tagged B-PER/I-PER in the az-ner training file; None if the file is not there."""
-    p = Path(path or os.environ.get("AZ_NER_TRAIN_CONLL") or DEFAULT_TRAIN)
+    """Case-folded tokens tagged B-PER/I-PER in the az-ner training file (`path` or $AZ_NER_TRAIN_CONLL).
+
+    None if no path is set or the file is not there: the file is not distributed."""
+    path = path or os.environ.get(ENV_TRAIN)
+    if not path:
+        return None
+    p = Path(path)
     if not p.exists():
         return None
     out = set()

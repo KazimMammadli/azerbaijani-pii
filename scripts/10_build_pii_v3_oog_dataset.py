@@ -330,7 +330,10 @@ def main() -> None:
             })
 
     # Pull extra clean sentences from az_negatives_pool if available
-    neg_pool = Path(os.path.expanduser("~/Projects/az-ner/data/negatives/az_negatives_pool.jsonl"))
+    neg_pool_env = os.environ.get("AZ_NEGATIVES_POOL")
+    if not neg_pool_env:
+        raise SystemExit("set AZ_NEGATIVES_POOL to the local az_negatives_pool.jsonl (not distributed)")
+    neg_pool = Path(neg_pool_env)
     if neg_pool.is_file():
         pool_cands = []
         for idx, row in enumerate(_read_jsonl(neg_pool)):

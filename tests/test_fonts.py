@@ -52,9 +52,10 @@ def test_outline_check_catches_composite_copy_of_o():
 
     from fontTools.pens.recordingPen import DecomposingRecordingPen
     from fontTools.ttLib import TTFont
-    path = Path(os.path.expanduser("~/miniforge3/fonts/Inconsolata-Regular.ttf"))
-    if not path.exists():
-        pytest.skip("Inconsolata not installed")
+    env_path = os.environ.get("INCONSOLATA_TTF")
+    if not env_path or not Path(env_path).is_file():
+        pytest.skip("set INCONSOLATA_TTF to a local Inconsolata-Regular.ttf to run this check")
+    path = Path(env_path)
     tt = TTFont(path)
     gs, cm = tt.getGlyphSet(), tt.getBestCmap()
 

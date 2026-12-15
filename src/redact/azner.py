@@ -12,7 +12,7 @@ PROVENANCE. The text hygiene and decoding logic below is a copy of the minimal p
 tokenizer with raw offsets; `src/infer.py`: sentence/line splitting with abbreviation handling and span boundary trimming;
 `src/crf.py`: hard IOB2-constrained Viterbi over word-level logits; `src/audit.extract_spans`). az-ner is NOT imported: the
 only runtime dependency on it is the model directory (`model_dir` argument, else the environment variable `AZ_NER_MODEL_DIR`,
-else `DEFAULT_MODEL_DIR`). The checkpoint is the plain softmax head (no CRF, no `ner_meta.json`), decoded like az-ner's
+else `DEFAULT_MODEL_DIR`, which is read from the same variable). The checkpoint is the plain softmax head (no CRF, no `ner_meta.json`), decoded like az-ner's
 `NERPipeline` does it (constrained Viterbi on the raw logits of the first sub-word of every word).
 
 Long pages. A page is cut into segments exactly as az-ner does it (`segmentation="sentence"`: every line, then every
@@ -37,8 +37,8 @@ import numpy as np
 
 from .base import Redactor, Span, validate_spans
 
-DEFAULT_MODEL_DIR = os.path.expanduser("~/Projects/az-ner/models/final/az-ner-xlmr")
 ENV_MODEL_DIR = "AZ_NER_MODEL_DIR"
+DEFAULT_MODEL_DIR = os.environ.get(ENV_MODEL_DIR)  # None when unset: the checkpoint is not distributed
 FORBIDDEN = -1e4
 
 # ---------------------------------------------------------------- text hygiene (copy of az-ner src/text.py)
@@ -288,7 +288,10 @@ class AzNerRedactor(Redactor):
         if segmentation not in ("sentence", "page"):
             raise ValueError("segmentation must be 'sentence' or 'page'")
         if backend is None:
-            path = str(model_dir or os.environ.get(ENV_MODEL_DIR) or DEFAULT_MODEL_DIR)
+            path = model_dir or os.environ.get(ENV_MODEL_DIR) or DEFAULT_MODEL_DIR
+            if not path:
+                raise ValueError("set AZ_NER_MODEL_DIR to a local az-ner checkpoint (not distributed), or pass model_dir")
+            path = str(path)
             if not Path(path, "config.json").exists():
                 raise FileNotFoundError(f"az-ner model directory not found: {path} (set AZ_NER_MODEL_DIR or pass model_dir)")
             backend = HFBackend(path, device, fp16, batch_size)

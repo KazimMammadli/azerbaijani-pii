@@ -9,8 +9,7 @@ Verifies SHA-256 manifests of `data/oog/texts.jsonl` and `data/gen2/test.jsonl` 
 Writes numeric results only (never dumps frozen test texts) to `outputs/final_eval.json`.
 
 Usage:
-  source ~/miniforge3/etc/profile.d/conda.sh && conda activate aiml
-  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/13_eval_final.py
+  python scripts/13_eval_final.py
 """
 from __future__ import annotations
 

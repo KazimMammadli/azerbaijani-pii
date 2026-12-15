@@ -1,9 +1,9 @@
-"""All-labels comparison of every candidate PII detector on the az-rag DEV split: run + report (reports/04_models_dev.md).
+"""All-labels comparison of every candidate PII detector on the azerbaijani-pii DEV split: run + report (reports/04_models_dev.md).
 
-Usage (needs the `gliner` package, i.e. the separate venv):
-  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 ~/.venvs/gliner/bin/python scripts/05_models_dev.py
-  ~/.venvs/gliner/bin/python scripts/05_models_dev.py --report-only          # rebuild the generated tables from data/leak/models
-  ~/.venvs/gliner/bin/python scripts/05_models_dev.py --time-one R_v2        # (internal) one model alone, for speed and peak VRAM
+Usage (needs the `gliner` package):
+  python scripts/05_models_dev.py
+  python scripts/05_models_dev.py --report-only          # rebuild the generated tables from data/leak/models
+  python scripts/05_models_dev.py --time-one R_v2        # (internal) one model alone, for speed and peak VRAM
 
 Same pipeline, scorer, alignment, T = 0.7 and document-level bootstrap (1000 resamples, seed 20261204, one shared index matrix)
 as scripts/05_azner_dev.py, so R3 / R2 / R4np / R2R1np / R2R4np reproduce those numbers. Only the dev split is loaded
@@ -230,7 +230,10 @@ def provenance_info(a):
                 tgt = f.resolve()
                 files[f.name] = {"bytes": tgt.stat().st_size, "sha256": sha256_file(tgt) if tgt.stat().st_size > 2 ** 20 else None}
         info["models"][repo] = {"snapshot": snap.name, "files": files}
-    az = Path(a.azner_model or os.environ.get("AZ_NER_MODEL_DIR") or os.path.expanduser("~/Projects/az-ner/models/final/az-ner-xlmr"))
+    azner_dir = a.azner_model or os.environ.get("AZ_NER_MODEL_DIR")
+    if not azner_dir:
+        raise SystemExit("set AZ_NER_MODEL_DIR (or pass --azner-model) to a local az-ner checkpoint (not distributed)")
+    az = Path(azner_dir)
     info["azner"] = {"dir": str(az), "weights_sha256": sha256_file(az / "model.safetensors"), "bytes": (az / "model.safetensors").stat().st_size}
     return info
 

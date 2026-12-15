@@ -4,12 +4,12 @@
 # Core: models, post-processor, leakage metric, data builders
 torch==2.5.1
 transformers==5.16.1
-tokenizers==0.23.1
+tokenizers==0.23.1  # transitive pin for transformers (not imported directly)
 safetensors==0.8.0
 huggingface_hub==1.29.0
 gliner==0.2.30
 onnxruntime==1.30.0
-onnx==1.17.0
+onnx==1.17.0  # needed by the ONNX export in scripts/14_export_onnx.py (not imported directly)
 numpy==2.3.5
 pyarrow==25.0.1
 rapidfuzz==3.14.7
@@ -22,6 +22,3 @@ pymupdf==1.28.2
 
 # Real-text set builders (scripts/05_*, scripts/06_*)
 trafilatura==2.4.0
-
-# Tests
-pytest==9.2.0

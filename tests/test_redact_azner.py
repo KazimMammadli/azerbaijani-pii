@@ -182,7 +182,7 @@ def test_memo_forwards_diagnostics():
 def real():
     import os
     path = os.environ.get(A.ENV_MODEL_DIR) or A.DEFAULT_MODEL_DIR
-    if not os.path.exists(os.path.join(path, "config.json")):
+    if not path or not os.path.exists(os.path.join(path, "config.json")):
         pytest.skip("az-ner checkpoint not found")
     pytest.importorskip("torch")
     return A.AzNerRedactor(model_dir=path)
@@ -219,7 +219,7 @@ def test_real_model_registry_builds_all_four_names():
     except FileNotFoundError:
         pytest.skip("v4 is not in the HF cache")
     import os
-    if not os.path.exists(os.path.join(os.environ.get(A.ENV_MODEL_DIR) or A.DEFAULT_MODEL_DIR, "config.json")):
+    if not os.path.exists(os.path.join(os.environ.get(A.ENV_MODEL_DIR) or A.DEFAULT_MODEL_DIR or "", "config.json")):
         pytest.skip("az-ner checkpoint not found")
     reds = redact.build(["R2", "R2h", "R2R1np", "R2R4np", "R3", "R4np"])
     text = "Rəşad Əliyev, FİN: 5ARPXK1, tel: +994 50 123 45 67."

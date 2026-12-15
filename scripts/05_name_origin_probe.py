@@ -20,7 +20,7 @@ Recall of a mention = the redaction spans cover >= 50% of the non-blank characte
 the word includes its case suffix), any label counts as redaction. CIs: percentile bootstrap, 1000 resamples, seed 20261204, over
 given-name clusters (each given name appears in two instances) for given-name / both / any; over surname slots (30) for the surname.
 
-Usage: systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/05_name_origin_probe.py
+Usage: python scripts/05_name_origin_probe.py
 """
 import argparse
 import csv

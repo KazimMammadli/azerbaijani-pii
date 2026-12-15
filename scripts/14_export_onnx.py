@@ -4,8 +4,7 @@ Also benchmarks `mdeberta-v5-onnx-int8` directly with `onnxruntime` so all CPU n
 Frozen `data/oog/` and `data/gen2/test.jsonl` are not touched.
 
 Usage:
-  source ~/miniforge3/etc/profile.d/conda.sh && conda activate aiml
-  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python scripts/14_export_onnx.py
+  python scripts/14_export_onnx.py
 """
 from __future__ import annotations
 
