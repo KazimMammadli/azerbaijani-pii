@@ -7,7 +7,7 @@ authors:
     given-names: Kazim
 repository-code: "https://github.com/KazimMammadli/azerbaijani-pii"
 license: PolyForm-Noncommercial-1.0.0
-version: "5.0"
+version: "1.0.0"
 date-released: "2026-12-15"
 keywords:
   - personal data
