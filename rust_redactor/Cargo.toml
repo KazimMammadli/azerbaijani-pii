@@ -1,0 +1,8 @@
+[package]
+name = "rust_redactor"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+gline-rs = "1.1"
+orp = "1.0"
