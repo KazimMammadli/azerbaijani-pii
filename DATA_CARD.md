@@ -155,9 +155,10 @@ in the current training data.
 | `gen2/test` | 800 documents (160 PII-free) | Held-out synthetic test documents. Not distributed. Rebuilt by the `gen2` scripts; checksum in `data/gen2/FROZEN_GEN2_TEST.sha256` |
 | `v1_test` | 140 documents | Not distributed. The 140 test documents of the 200-document first-generation corpus; ground-truth text only, no OCR |
 | OOG | 36 real texts, 216 person-name spans | **Not distributed**, nor its source list. Description in `reports/05_oog_set.md` |
+| OOG-test2 | 126 real texts, 664 person-name spans | The real-text **test set**, used once. Double annotation, adjudicated. **Not distributed**; manifest without text in `reports/16_oog_test2_manifest.json`, description in `reports/16_oog_test2.md` |
 | OOG-dev | 143 documents | Development counterpart of OOG. **Not distributed**, nor its source list. Annotation process in `reports/06_oog_dev_adjudication.md` (double annotation, adjudicated) |
 
-OOG caveats: single-model annotation (second annotation pending); evaluated 5+ times across successive model rounds, so it is a
+OOG is no longer used as a test set: single-model annotation; evaluated 5+ times across successive model rounds, so it is a
 reused semi-development benchmark; contains no structured identifiers. OOG-dev was used for rule-layer selection.
 Training data has zero text, URL and 8-gram overlap with OOG (checked by `scripts/11_check_dataset.py`).
 
