@@ -27,15 +27,16 @@ texts with 664 person names, annotated independently twice and adjudicated, with
 development data. 134 of the names are not in the training name lists. A name counts as hidden when at least half of
 it is masked. CIs are 95% Wilson intervals.
 
-| Best configuration | Names visible | Unseen names visible | Non-PII chars masked |
-|---|---:|---:|---:|
-| GLiNER + mDeBERTa + rule layer | **1.66% (11/664)**, CI 0.9–2.9% | **0.00% (0/134)** | 0.79% |
+| System | Names visible | Unseen names visible | Non-PII chars masked | F1, synthetic |
+|---|---:|---:|---:|---:|
+| **Main system: GLiNER + rule layer** | **4.67% (31/664)**, CI 3.3–6.6% | 0.75% (1/134) | 0.51% | 0.948 |
+| Best result: GLiNER + mDeBERTa + rule layer | **1.66% (11/664)**, CI 0.9–2.9% | 0.00% (0/134) | 0.79% | 0.946 |
 
-This configuration runs both models and takes the union of their masks (`src/redact/compose.py`).
+The second configuration runs both models and takes the union of their masks (`src/redact/compose.py`). F1 is
+span-level micro F1 over 18 labels on 800 held-out synthetic documents.
 
-Span-level micro F1 over 18 labels on 800 held-out synthetic documents is 0.946. The full
-configuration takes 25 ms for a 10-word sentence and 44 ms for an 89-word paragraph on a laptop GPU (RTX 3060,
-PyTorch), and 197 ms / 489 ms on CPU (Ryzen 9 5980HX, PyTorch), median.
+Median time for a 10-word sentence, end to end: the main system 25 ms on a laptop GPU (RTX 3060) and 167 ms on CPU
+(Ryzen 9 5980HX); the two-model configuration 44 ms and 241 ms (PyTorch, measured 2026-12-16).
 
 The test set has no structured identifiers (FIN, IBAN, phone); identifier recall is measured on the synthetic set.
 Details: [`reports/16_oog_test2.md`](reports/16_oog_test2.md) and [`MODEL_CARD.md`](MODEL_CARD.md).
@@ -83,15 +84,17 @@ flowchart LR
 4. **Leakage metric** (`src/leak/`): per-span share of personal data left visible, with document bootstrap CIs,
    plus the share of neutral text masked by mistake.
 
-The best measured configuration adds an `mDeBERTa` token classifier: it takes the union of both models' masks, then
-applies the rule layer, and passes every pre-registered per-label recall gate on synthetic data. The command line
-below runs GLiNER + rule layer.
+The main system is GLiNER + rule layer; the command line below runs it. Adding an `mDeBERTa` token classifier
+(union of both models' masks, then the rule layer) gives the best result and is the only configuration that passes
+every pre-registered per-label recall gate on synthetic data.
 
 ## Limitations
 
 - Real-document quality is measured only for person names; identifiers are measured on synthetic documents.
-- With the best configuration, 1.66% of names on the fresh real-text test set stay visible, and a false span is
-  flagged in 34% of PII-free synthetic documents.
+- On the fresh real-text test set 4.67% of names stay visible with the main system and 1.66% with the two-model
+  configuration.
+- The main system misses the pre-registered recall gate for `BANKACCOUNT` (79%) and `VEHICLEPLATE` (92%) on synthetic
+  data; both configurations flag a false span in about a third of PII-free synthetic documents.
 - Tested only on clean typed text, not on text extracted from scanned documents (OCR), where letter errors are
   common. Azerbaijani only.
 - Masking is not anonymisation: context and quasi-identifiers can still identify a person.
