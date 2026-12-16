@@ -38,7 +38,22 @@ neutral characters by mistake. A 10-word sentence takes 42 ms on a laptop GPU
 (RTX 3060, PyTorch) and 57 ms on CPU (ONNX Runtime, FP32), median.
 
 Read these numbers with their caveats: the real-text set has been reused across development rounds, most of its
-names also appear in training data, and it contains no identifiers. Full tables and disclosures are in
+names also appear in training data, and it contains no identifiers.
+
+### Fresh test set (OOG-test2)
+
+Because of those caveats, a new real-text test set was built and used once: 126 news and Wikipedia texts with 664
+person names, annotated independently twice and adjudicated, none overlapping earlier sets; 134 of the names are not
+in the training name lists. On this set the leak rates are higher:
+
+| System | Names visible | Strict | Unseen names visible | Non-PII chars masked |
+|---|---:|---:|---:|---:|
+| Fine-tuned model alone | 5.27% (35/664) | 35 | 0.75% (1/134) | 0.37% |
+| **Full system: model + rule layer** | **4.67% (31/664)**, CI 3.3–6.6% | 31 | 0.75% (1/134) | 0.51% |
+| Ensemble with mDeBERTa + rule layer | 1.66% (11/664), CI 0.9–2.9% | 11 | 0.00% (0/134) | 0.79% |
+
+CIs are 95% Wilson intervals. Leaks come mostly from names the model has seen, so context, not name novelty, is the
+main failure. No system reaches zero leaks. Details: [`reports/16_oog_test2.md`](reports/16_oog_test2.md). Full tables and disclosures are in
 [`MODEL_CARD.md`](MODEL_CARD.md) and [`reports/12_final_evaluation.md`](reports/12_final_evaluation.md).
 
 ## Examples

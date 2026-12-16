@@ -1,0 +1,1714 @@
+{
+ "description": "OOG-test2 real-text PII TEST set: manifest only, no text. Texts in data/oog_test2/texts.jsonl (git-ignored).",
+ "n_texts": 126,
+ "texts_jsonl_sha256": "e7827af179bb3f832fc8d4cef547900ffccc5be34de2a71abd88fcae13d76d07",
+ "pii_labels": [
+  "GIVENNAME",
+  "SURNAME",
+  "PATRONYMIC",
+  "FIN",
+  "IDCARDNUM",
+  "PASSPORTNUM",
+  "TAXNUM",
+  "IBAN",
+  "CREDITCARDNUMBER",
+  "TELEPHONENUM",
+  "EMAIL",
+  "GIVENNAME_INITIAL"
+ ],
+ "texts": [
+  {
+   "id": "oogt2_001",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/political/azerbaycan-doral-beyannamesini-tesdiqleyen-olkeler-sirasinda-bakinin-qlobal-iqtisadi-ve-enerji-gundeliyinde-cekisi-artir-tehlil-1023203",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 200,
+   "sha256": "999a3f8758576fb3afb4fa449e1c5d884f67cc8b8456250b320464e665e72276",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_002",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/energy-and-industry/bmt-nin-rezident-elaqelendiricisi-azerbaycanin-temiz-enerji-sahesinde-seylerini-teqdir-edib-1023206",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 156,
+   "sha256": "d398069510dc89ca664091286ce6e0ed6f2b059a78dec89aa70c87f5a019ede6",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_003",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/finance/pasa-heyat-sehiyye-menecmenti-forumunun-sponsoru-olub-1023277",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 180,
+   "sha256": "2e0132ce095c61df7f59d03c9dadd81524366ed01282048dd1ee46ddefa4ef14",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_004",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/science-and-education/nazir-muavini-genc-neslin-vetenperver-yetisdirilmesi-tehsil-sisteminin-qarsisinda-duran-esas-vezifedir-1023204",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 167,
+   "sha256": "c94f0a9f329bb0bb82a3f144f7b2134cf44c1832e9f057c9cd0aa9613e45e9aa",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_005",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/agrarian-industry/masallida-kend-teserrufatinin-inkisafi-ile-bagli-regional-musavire-kecirilib-yenilenib-1023189",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 187,
+   "sha256": "b22aea2aeebf14d77a56c698ddcc115fd2daa334b9c0df073d24052e72df5dfe",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_006",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/football/affa-klublarin-gelirlerini-aciqlayib-siyahi-1023272",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 170,
+   "sha256": "515f509b6399d79a93bf285d9aba11d38ec07112b2ccfb26eb40a78cc90c6879",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_007",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/finance/birbankin-reqemsal-bankciliq-tecrubesi-filip-kotlerin-kitabinda-1023270",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 171,
+   "sha256": "168c232462198023ba5c9b11ff2fd76499ab764754576dbf6c99e03ef6e0c3be",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_008",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/entrepreneurship/azerbaycanda-16-teserrufat-subyekti-baresinde-reqabet-qanunvericiliyinin-pozulmasi-uzre-is-qaldirilib-1023213",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 103,
+   "sha256": "c3578e71eb78c3082f7f4048368285c235e7a8ed830ffdbfa02f566af9b7c395",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_009",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/religion/din-xadimlerinin-iii-forumu-cercivesinde-panel-sessiya-kecirilib-foto-1023240",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 177,
+   "sha256": "e979f9a6f7bbb60582e1ae13745e14907a333a06c75f93f1c545cd3b8905a8c3",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_010",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/energy-and-industry/cececo-nun-icraci-direktoru-regional-temiz-enerji-qanunvericiliyi-kompendiumunun-hazirlanmasi-tesebbusu-ireli-surulub-1023195",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 192,
+   "sha256": "a9185bee70035ced757603aca45fa7118c69d32cebb51d7c85364ca6e9b251e8",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_011",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/social/gelen-il-qurban-bayrami-ile-elaqedar-4-gun-ardicil-qeyri-is-gunu-olacaq-1023294",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 115,
+   "sha256": "ff7d0a651e59286413e9f72597aaaf29b4880f507b5cba4e741436b31f8397a2",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_012",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/agrarian-industry/adsea-kend-teserrufatinin-inkisafi-dovlet-siyasetinin-strateji-istiqametlerinden-biridir-1023237",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 212,
+   "sha256": "ef201b28d23f0a0bec6d1349ea0633b283e05008c1e241431f820362c2eb82a9",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_013",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/social/bu-ilin-on-ayinda-2382-ekiz-84-ucem-dogulub-1023282",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 78,
+   "sha256": "87df461f56d64649a6b1c55fd20bde4a64316bff95ae0883abf0eb5153237838",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_014",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/cis-countries/peskov-belarusda-seferde-olan-uitkoff-ve-kusnerin-moskvaya-gelmeyeceklerini-deyib-1023259",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 104,
+   "sha256": "45c9daeac1b7c99a941e952ed81db34f7cb2b0a00328f9b326edcbad5b62d899",
+   "span_counts": {
+    "SURNAME": 7,
+    "GIVENNAME": 4
+   }
+  },
+  {
+   "id": "oogt2_015",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/foreign-policy/tahir-mirkisili-g20-sammitinde-azerbaycanin-qlobal-enerji-tehlukesizliyindeki-rolu-bir-daha-ortaya-qoyuldu-1023261",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 234,
+   "sha256": "b0db72d9dca42caca816644da2937e7d112ae0218ffcee9c58c5d6bdd485e03d",
+   "span_counts": {
+    "GIVENNAME": 6,
+    "SURNAME": 6
+   }
+  },
+  {
+   "id": "oogt2_016",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/climate-news/nazir-hidrometeoroloji-musahide-ile-bagli-erken-xeberdarliq-sisteminin-qurulmasi-uzre-isler-aparilir-1023216",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 232,
+   "sha256": "e798c6c05df164021285c5ddfa9e4b59d4ec582e56c42401c769a276b4b768a4",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_017",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/cis-countries/kreml-zelenskinin-istefa-vermeye-hazir-olmasi-ile-bagli-aciqlamasina-munasibet-bildirib-1023268",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 83,
+   "sha256": "cb937a4cd24ccc05fffa7d1cf40900a192ee2bdbb8bb9fb79f7eaecf08c1e487",
+   "span_counts": {
+    "SURNAME": 7,
+    "GIVENNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_018",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/infrastructure/mida-satisa-cixarilan-1049-menzilin-hamisi-vetendaslar-terefinden-ugurla-secilib-yenilenib-foto-1023176",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 184,
+   "sha256": "d99b7d87eada443fb36165c876b42cbaef632e5ce7e4af811ed6c7ca2871fe96",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_019",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/infrastructure/mida-satisa-cixarilan-1049-menzilden-1000-den-coxu-artiq-vetendaslar-terefinden-ugurla-secilib-1023192",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 160,
+   "sha256": "3acdd38c6b06ba3f8dfc5e8dd8e341be5e5ed90d56e1fb2b484a529d8b23edf1",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_020",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/agrarian-industry/nazir-muavini-aqrar-istehsalin-dayaniqliligi-torpaq-su-ve-diger-tebii-ehtiyatlarin-qorunmasindan-asilidir-1023231",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 186,
+   "sha256": "14e947b18e5656f7e160ab5c78694a1a363af2aff096c1af412389db2e62ed66",
+   "span_counts": {
+    "DISTRACTOR_ORG": 1,
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_021",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/cis-countries/putinin-komekcisi-1000-den-cox-rus-esgerinin-ukrayna-esirliyinden-geri-qayitdigini-bildirib-1023254",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 79,
+   "sha256": "702c4bac9c51ce9fe8f83156901efa46f18c75bc56934b1b2bc40d16a8d57a11",
+   "span_counts": {
+    "SURNAME": 5,
+    "GIVENNAME": 3
+   }
+  },
+  {
+   "id": "oogt2_022",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/infrastructure/mida-yeni-qayda-o-demek-deyil-ki-bundan-sonra-bakida-guzestli-menzillerin-satisi-yalniz-oz-vesaiti-hesabina-olacaq-1023193",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 226,
+   "sha256": "66be86a672c7c83923e1633dea25119d2ba3ae0be3352b10ca8cd72d73b977c4",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_023",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://apa.az/infrastructure/azerbaycanda-sudan-istifadeedenler-birliklerinin-sayi-18-den-cox-azaldilib-1023247",
+   "site_domain": "apa.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 219,
+   "sha256": "fe594b8d4e9bf3403e6c9ce1ed413a687a6c95614132e9b2933112cd69a6a778",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_024",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/azerbaijan/society/4258475.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 173,
+   "sha256": "cc447131c4c96af7f1ab57e2a22eefad5b000cc799eca2f2e0432879ae7a74b7",
+   "span_counts": {
+    "GIVENNAME": 5,
+    "SURNAME": 5
+   }
+  },
+  {
+   "id": "oogt2_025",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/azerbaijan/society/4258505.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 103,
+   "sha256": "cde64a3affe27cfbabff794ca2264d80a47721f55a5808dcc7bec6f74e650eba",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_026",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/azerbaijan/culture/4258380.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 217,
+   "sha256": "65cccd997eff90eebe99116cfa7d00dd4c8f1f1128ffa58a73ca136bc4977d79",
+   "span_counts": {
+    "GIVENNAME": 5,
+    "SURNAME": 5,
+    "DISTRACTOR_WORK": 1
+   }
+  },
+  {
+   "id": "oogt2_027",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/other/world/4258494.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 68,
+   "sha256": "df74be80f20852fe13f036305a79025e5419db67e7f44bd48908648bbba00d97",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 4
+   }
+  },
+  {
+   "id": "oogt2_028",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/business/4258516.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 201,
+   "sha256": "33316472ad2d4df4751ef1fa0f5172b8ea184c08974f9e7f0c068e8068a1db8a",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_029",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/azerbaijan/gundem/4258461.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 195,
+   "sha256": "4700c1d1e63ac08482987edee41dd193df0c29b6d83c3c9664feccabc1b2c63d",
+   "span_counts": {
+    "DISTRACTOR_TOPONYM": 26
+   }
+  },
+  {
+   "id": "oogt2_030",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/azerbaijan/politics/4257420.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 188,
+   "sha256": "2909f3b6c33d8a8dbca97e35eaa9e1fe679094df6171f59e6e66c1a2ed18ee49",
+   "span_counts": {
+    "GIVENNAME": 15,
+    "SURNAME": 18,
+    "GIVENNAME_INITIAL": 3
+   }
+  },
+  {
+   "id": "oogt2_031",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/other/world/4258470.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 128,
+   "sha256": "db3af1204a5c7ae959aa6aa46a29150af234f9a74b5bf2f5062972c5ac310786",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_032",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/azerbaijan/society/4258482.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 130,
+   "sha256": "f448e98cc942b94467ef62ccdd4a9e37237b0c85d7ab953819131da081e43fee",
+   "span_counts": {
+    "DISTRACTOR_TOPONYM": 2
+   }
+  },
+  {
+   "id": "oogt2_033",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/business/4258498.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 184,
+   "sha256": "d9e9cd7b03a99306f7713e9c825d2f941938bcd61d0827faf4913b7ecc953132",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_034",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/azerbaijan/society/4258510.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 73,
+   "sha256": "57e8537cdd5f83d7d9cde78ef316e45659ec496dd5118139c17f4ff5f7c4bbed",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_035",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/other/world/4258454.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 154,
+   "sha256": "6ae34fd648be309c38fbfdbb488053bac1f3932aa4674ae349c68b92bd2dbd0e",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_036",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/azerbaijan/gundem/4258457.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 124,
+   "sha256": "3cfa7cdf49946ec1ba514557713e5af0f8caee8345cbf81466b8c18cd597bb74",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_037",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/business/4258520.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 112,
+   "sha256": "d5df4b87ca49cd80a220b053fb0b71cb2f106efd1c54c6a086296b4b7e984806",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_038",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/business/energy/4258506.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 158,
+   "sha256": "785d0b7d200dfa17a8a592f5d6ea4021506c6611cd5616561d1b38ecfec47781",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_039",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/azerbaijan/sports/4258492.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 86,
+   "sha256": "aedc40635b7fb175cff89143f33de41a3e620fdf8464ab698b383399073ab328",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 3
+   }
+  },
+  {
+   "id": "oogt2_040",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/azerbaijan/society/4258501.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 91,
+   "sha256": "3400d7695414a8be1f2a998d42d708cdac7d8bf45b57b6c9bcda5ec34d9a1295",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_041",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/other/world/4258462.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 132,
+   "sha256": "794b1c97b31d1a351373e7c6dedeb50edb9beab2b028810e4f5720e773cb505d",
+   "span_counts": {
+    "SURNAME": 5,
+    "GIVENNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_042",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://az.trend.az/other/world/4258450.html",
+   "site_domain": "az.trend.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 89,
+   "sha256": "30824686c872faa5610f8c0583c295647d80cde18770021c0883fdf6a566154f",
+   "span_counts": {
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_043",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/olke/860226/bakidaki-ermeni-mehbuslar-neftcinin-oyununu-izleyib-foto/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 93,
+   "sha256": "906d01a5142526bd2837ce027b5f3824de18bfbb8b5ccfb599d4e4a4fb1010c8",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_044",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/aktual/860224/gurcustan-94-ecnebini-deportasiya-etdi-azerbaycanlilar-da-var/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 89,
+   "sha256": "777a407370a0e3bd69b290e16a60fc9c60302d5abbefa3ca76fb54786fd25155",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_045",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/dunya/860235/g20-de-meloninin-telefonuna-gelen-mesaj-muzakire-yaratdi/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 121,
+   "sha256": "d8b416f8f43f5751ffa72446951ce3b1362cbbffdf01e4981675ba3fa97d8238",
+   "span_counts": {
+    "SURNAME": 5,
+    "GIVENNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_046",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/aktual/860244/xocavende-yeni-koc-yola-salindi/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 69,
+   "sha256": "a928d6defa613ab8c0784593615221dac9fc7436366d07945236be8dd9ab569e",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_047",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/olke/860241/sevgim-de-qururum-da-vetene-xidmet-edir-herbci-xanimi-yazir/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 188,
+   "sha256": "2eea38f4f0f6f9a59de367fd12393391a45ed69ba7de608d47dd9b1c2ff76d1c",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_048",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/olke/860259/azerbaycanda-en-cox-usaq-aprelde-en-az-mayda-dogulub/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 90,
+   "sha256": "7c9abc8b7e86da8328c7f8bf6f89b6a9c017655e6aabc8fea6dc2d26c0271f60",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_049",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/dunya/860249/kremlden-zelenskinin-istefasi-ile-bagli-aciqlamasina-reaksiya/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 153,
+   "sha256": "0fbc3276291057c00675f5ddfb7460969d7b72b3af7cc6258f623a5baab366b7",
+   "span_counts": {
+    "SURNAME": 9,
+    "GIVENNAME": 3
+   }
+  },
+  {
+   "id": "oogt2_050",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/parlament/860239/doral-beyannamesi-yeni-geostrateji-baxisi-tecessum-etdirir/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 207,
+   "sha256": "2ab1232c185241e90666828ba55c94d2f13fa7a0a370b6156ad9c562377b08e8",
+   "span_counts": {
+    "DISTRACTOR_TOPONYM": 2,
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_051",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/reportaj/860253/keci-ili-gelir-azerbaycanda-nece-keci-var/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 182,
+   "sha256": "20bfa597cfed90379e1579c31489ca1633c4d4197ebfb59c0b55d4f4392c72b9",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_052",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/medeniyyet/860242/bakinin-ruhu-suse-binalarin-arasinda-itir-emekdar-memar-sert-danisdi/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 193,
+   "sha256": "ad5fa04bf9dbee63677706ad252e24a8a204582d815d406f840be5628e7dd951",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_053",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/aktual/860243/samuxda-fhn-iscilerinin-pese-bayrami-gunu-qeyd-olunub/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 203,
+   "sha256": "9b36dcd737a6fc96dc1dc74fcf13f467de9be03677d166f8218266d5755a4879",
+   "span_counts": {
+    "GIVENNAME": 5,
+    "SURNAME": 5,
+    "DISTRACTOR_TOPONYM": 1
+   }
+  },
+  {
+   "id": "oogt2_054",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/media/860254/azerbaycan-metbuati-tarixi-muzeyi-yeni-mekaninda-acilisa-hazirlasir/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 174,
+   "sha256": "cd901bf8d38d41a3b5ea6435daac59efcecb37c47c735aad50e8841502bf994c",
+   "span_counts": {
+    "GIVENNAME": 5,
+    "SURNAME": 6,
+    "GIVENNAME_INITIAL": 1
+   }
+  },
+  {
+   "id": "oogt2_055",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/olke/860256/azerbaycan-ehalisi-10-milyon-285-mini-otub/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 62,
+   "sha256": "aea7b7fdd7dd084bc85d7249e77f719147d0623a370cea5f418686a641c182fd",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_056",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/analitika/860245/yeni-dunya-lideri-g20-sammitinde-ilham-eliyev-mohuru/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 174,
+   "sha256": "f95f8549c9bcd7cabb6c7f07cb5fe9193f203cc507ce1e1661714de6f3ff5538",
+   "span_counts": {
+    "GIVENNAME": 4,
+    "SURNAME": 4
+   }
+  },
+  {
+   "id": "oogt2_057",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/aktual/860252/taninmis-alim-sumqayitin-turan-adlandirilmasina-etiraz-etdi/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 205,
+   "sha256": "4a1d4bad2e5be945c1d35af55937ccd1cfb14063e7a9a572dfa7d2e1484d1284",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 3
+   }
+  },
+  {
+   "id": "oogt2_058",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/aktual/860240/azerbaycan-qlobal-qerarlarin-muzakiresinde-yer-alir-deputat/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 196,
+   "sha256": "c08ddea99565667626db1b9a4c6a3ba2d53252fda2e441e062d37c96e8e0363d",
+   "span_counts": {
+    "GIVENNAME": 4,
+    "SURNAME": 4
+   }
+  },
+  {
+   "id": "oogt2_059",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/aktual/860247/abs-deki-razilasma-tarix-dersliklerine-dusecek-deputat/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 175,
+   "sha256": "12b9b66f7d1d31783efcd8ac3e5fff40a2b39e823e79b750ca25f8f23b158ea3",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_060",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://modern.az/az/qarabag/860255/42-min-kecmis-mecburi-kockun-dogma-yurduna-qayidib/",
+   "site_domain": "modern.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 67,
+   "sha256": "064b410c86999336d863571ef035ee31f8fc32de46c058d944e8eb86280b21c7",
+   "span_counts": {
+    "DISTRACTOR_COMMONWORD": 1,
+    "DISTRACTOR_TOPONYM": 2
+   }
+  },
+  {
+   "id": "oogt2_061",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/teatr/sekspirin-maqbeti-baki-belediyye-teatrinin-teqdimatinda-71405",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 126,
+   "sha256": "7def80fd7beeda047fc6c2623b60980b7a6be42e7847ecbe9446f4dce97c4835",
+   "span_counts": {
+    "SURNAME": 23,
+    "DISTRACTOR_WORK": 3,
+    "GIVENNAME": 22
+   }
+  },
+  {
+   "id": "oogt2_062",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/teatr/menim-teatrim-x-orta-asiya-ve-turkdilli-xalqlarin-beynelxalq-teatr-festivalinda-71365",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 97,
+   "sha256": "c0913e0e06cb6cde2466409c5ffb8ea65eeffc83422fa87934327a1023c3dd09",
+   "span_counts": {
+    "GIVENNAME": 7,
+    "SURNAME": 7
+   }
+  },
+  {
+   "id": "oogt2_063",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/mik-caqqer-ve-brus-sprinqstin-eyni-sehnede-71373",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 125,
+   "sha256": "96029f008e2ee89e44b5cc46987fff1cd05e0c81215d6bf60229ebfe29280255",
+   "span_counts": {
+    "GIVENNAME": 11,
+    "SURNAME": 15,
+    "DISTRACTOR_ORG": 1
+   }
+  },
+  {
+   "id": "oogt2_064",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/reymond-karver-yazicilar-boyuk-yalancilardir-ancaq-men-yegane-istisnayam-musahibe-71221",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 177,
+   "sha256": "d3085c5a82572bf494d8ba130a14aa5a8e2c564914fdcc8100edd12bbbbc40b1",
+   "span_counts": {
+    "GIVENNAME": 4,
+    "SURNAME": 4
+   }
+  },
+  {
+   "id": "oogt2_065",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/pisiklerin-minillik-tarixini-numayis-etdiren-muzey-acildi-71368",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 132,
+   "sha256": "3f7a621d26312f2751e453060b85804c95d4a4db578cd7695adf12735719aa7f",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_066",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/meshur-suse-ressami-boyunbagi-kolleksiyasini-teqdim-etdi-71382",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 137,
+   "sha256": "dbad8f413fda3de11ec485ecbcff8117802e06b3e64123333d1da9dc74f68cb5",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 3,
+    "DISTRACTOR_TOPONYM": 1,
+    "DISTRACTOR_ORG": 2
+   }
+  },
+  {
+   "id": "oogt2_067",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/nesr/qarisqa-duasi-eyyub-qiyasin-hekayesi-71371",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 173,
+   "sha256": "e077541d8b32b976a8b77b5802ad8f69b00c3cb0d822909c854d203373bd8130",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_068",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/sonuncu-sam-yemeyi-eserinin-ziyaret-qaydalarinda-yenilikler-edildi-71384",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 188,
+   "sha256": "f634df89e8a09524ce579c62fe5efc1c09a26688051226a0cb87df2bb6b22909",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1,
+    "DISTRACTOR_ORG": 1
+   }
+  },
+  {
+   "id": "oogt2_069",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/meshur-mugenni-sehneden-getdiyini-aciqladi-71388",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 135,
+   "sha256": "e18e6dead6eafd8f049cbb882f696f1812fb48f82d7d8d8df77e41758aeb2136",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 4,
+    "DISTRACTOR_ORG": 1,
+    "DISTRACTOR_WORK": 1
+   }
+  },
+  {
+   "id": "oogt2_070",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/kino/ispaniya-filmi-oskarin-5-nominasiyasi-uzre-ilkin-secimi-kecdi-71398",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 120,
+   "sha256": "91c7326391fa49576f9889ad2fa0ecde121a3e5d9c24e1815ccfba1452a6cb2c",
+   "span_counts": {
+    "DISTRACTOR_WORK": 4,
+    "GIVENNAME": 3,
+    "SURNAME": 4
+   }
+  },
+  {
+   "id": "oogt2_071",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/eldar-isgenderov-ilin-en-diqqetceken-aktyoru-xususi-mukafatina-layiq-goruldu-71393",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 168,
+   "sha256": "3c4d7cfe2879ffb6fd36431c15d88059ed84baf725b89b293b85689ed8193192",
+   "span_counts": {
+    "GIVENNAME": 7,
+    "SURNAME": 7,
+    "DISTRACTOR_WORK": 1
+   }
+  },
+  {
+   "id": "oogt2_072",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/xalq-yazicisi-anarin-seirler-kitabi-tebrizde-cap-edildi-71386",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 89,
+   "sha256": "6e6ea43fbd83eda069061ef0ddcce49efa9b4084fbb4a2c075d86e0161ee0525",
+   "span_counts": {
+    "GIVENNAME": 6,
+    "SURNAME": 2,
+    "DISTRACTOR_TOPONYM": 1
+   }
+  },
+  {
+   "id": "oogt2_073",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/hbo-max-uc-ekran-eserinin-yayim-huquqlarini-elde-etdi-turkiyede-71381",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 175,
+   "sha256": "81333118c1502b0ad5d1e7bbc0fc47288af4cd8714e2bcc8590972c028337f48",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 5
+   }
+  },
+  {
+   "id": "oogt2_074",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/eyfel-qullesine-yeni-direktor-qalmaqalli-hadiseden-sonra-71387",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 117,
+   "sha256": "8bb5bf37d33cc242e17a8b7eb024111be24636c0e516f409e9067f4432a3b5de",
+   "span_counts": {
+    "DISTRACTOR_TOPONYM": 2,
+    "GIVENNAME": 2,
+    "SURNAME": 5
+   }
+  },
+  {
+   "id": "oogt2_075",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/nesr/kainatda-ya-tekik-ya-da-tek-deyilik-her-ikisi-eyni-derecede-dehsetlidir-artur-klark-71399",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 223,
+   "sha256": "a36f0a2de0ad426a1f411ec48b3ef2167f159f39fe00de1a4e7fadf00e4c0803",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_076",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/ramiz-rovsen-80-yasa-catmaq-iddiam-da-yox-idi-71390",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 118,
+   "sha256": "3d8adf33d9f9087814077002025fb15a4a589a2f9b8baa4253cce6da878ae052",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 3
+   }
+  },
+  {
+   "id": "oogt2_077",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/edebi-tenqid/biz-belke-de-yox-heqiqeten-xosbextik-afaq-mesud-71301",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 191,
+   "sha256": "933931f88482978f1b84c96195faed819c9e1956dc214c4fe5e2f138b43f2454",
+   "span_counts": {
+    "GIVENNAME": 10,
+    "SURNAME": 5,
+    "DISTRACTOR_COMMONWORD": 1
+   }
+  },
+  {
+   "id": "oogt2_078",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/kino/universalin-geliri-abs-kinoteatrlarinda-2-milyard-dollari-kecdi-71364",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 174,
+   "sha256": "1e861c781fa7f8e6139017e84b4a247a820eb2f97950582d0a7236a4d987358b",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_079",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/ozzi-ozbornun-son-konserti-ekranlarda-black-sabbathin-vida-gecesi-yayimlandi-71377",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 141,
+   "sha256": "a0b054e1140a0dad611dfc21e68cc6a2c4707b2dba1d9cf6682cc0d95c30886c",
+   "span_counts": {
+    "GIVENNAME": 5,
+    "SURNAME": 7
+   }
+  },
+  {
+   "id": "oogt2_080",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/vikinqlerin-avarcekme-hereketinden-ilin-sozune-ro-ne-demekdir-71389",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 139,
+   "sha256": "bbf7e0153ac83ce517772167a58c8f9cbe81a701a972df03f209c81d6f7a9eb4",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 3
+   }
+  },
+  {
+   "id": "oogt2_081",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://kulis.az/xeber/media/italiyada-mesel-festivalinda-xususi-izdiham-20-minden-cox-istirakci-71402",
+   "site_domain": "kulis.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 81,
+   "sha256": "660f4ef9d945cb074e3036fef6474c19e9559f3c44fe15447d9e4ee56e0c5830",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_082",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/neft-qaz-sirketleri-qondarma-yasil-feallar-terefinden-seytanlasdirilirdi-prezident-532112",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 80,
+   "sha256": "3257f87ef19cecdbb630c6f1d6841e1f97466ecc09ffcf139d6bbd03f35cb9d0",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_083",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/esas-hedef-olkemizi-regional-logistika-ve-ticaret-merkezine-cevirmekdir-532176",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 211,
+   "sha256": "f501afd27c8f7957ba1e8073396043d4ff9f9898fd98ff8b364990b8dc4c9246",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 3,
+    "DISTRACTOR_TOPONYM": 1
+   }
+  },
+  {
+   "id": "oogt2_084",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/fransa-siyasetcisi-zelenskinin-parise-seferlerini-laga-qoydu-532123",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 114,
+   "sha256": "7dc3e9b2136e8592f5194f50b1eedd42e6d0ca4c233d24b2ce0ca6a967e0dcdb",
+   "span_counts": {
+    "SURNAME": 10,
+    "GIVENNAME": 3
+   }
+  },
+  {
+   "id": "oogt2_085",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/ilham-eliyev-azerbaycanin-neft-emali-potensialini-aciqladi-532109",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 75,
+   "sha256": "cb8be04b2f306c22c1c50c25933812fcbd4bda55ccd923806343a17570240fc8",
+   "span_counts": {
+    "GIVENNAME": 2,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_086",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/98-yasinda-dunya-rekordu-qirdi-video-532142",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 180,
+   "sha256": "0fe102316536f0003896e0178aeed3d5e701026138854e52060468e02c6667c5",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 5
+   }
+  },
+  {
+   "id": "oogt2_087",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/atv-de-kutlevi-ixtisarlar-gedir-aciqlama-532185",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 113,
+   "sha256": "131c1f7a52ddf39eced37b771ae6bd6f97593d23fe10c7d24254fb4e2c6472cd",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_088",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/balaxani-neftcileri-senayenin-mukemmelik-layihesi-mukafatina-layiq-gorulub-foto-532159",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 214,
+   "sha256": "b391f01661a0e9125492f4bde34a784ddd40d0f9f0d78de98b79945ee93e265b",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 3
+   }
+  },
+  {
+   "id": "oogt2_089",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/liderlerin-tarixi-gunden-birge-fotosu-532102",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 60,
+   "sha256": "cf9dc57e23655952f2de6413e787175326243055e90aad31076ae7094c077b9b",
+   "span_counts": {
+    "DISTRACTOR_TOPONYM": 1,
+    "GIVENNAME": 5,
+    "SURNAME": 5
+   }
+  },
+  {
+   "id": "oogt2_090",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/g20-sammiti-basa-catdi-sedrlik-boyuk-britaniyaya-kecdi-532125",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 159,
+   "sha256": "d55535284f99fd019c74925d83e3d4f6842ca7854bc963f6cd46ae62ddf2a73f",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 3,
+    "DISTRACTOR_COMMONWORD": 1,
+    "DISTRACTOR_TOPONYM": 1
+   }
+  },
+  {
+   "id": "oogt2_091",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/openaidan-beseriyyete-kritik-xeberdarliq-532143",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 210,
+   "sha256": "5440055af299a705db9fbc776aaaae16f680adf3336f9d905c23f4d8c0a33612",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_092",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/2030-cu-ilde-g20-ye-ev-sahibliyi-edecekler-532130",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 80,
+   "sha256": "b748908d5937710746a7f765ee392ba342627451a14552ec31fb67907260c4a7",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_093",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/mertsi-tehlukeli-adlandirdi-532127",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 84,
+   "sha256": "267b8cce17cfba042ff7150ef353f415cb0949f71542e149c4bdd8f351b4e982",
+   "span_counts": {
+    "SURNAME": 5,
+    "GIVENNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_094",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/14-marsrutun-istiqameti-deyisdirilir-532181",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 195,
+   "sha256": "e8c711065957b635b433f4801b78470d5be11c87c385d08417a48d81fbf43fc8",
+   "span_counts": {
+    "DISTRACTOR_TOPONYM": 27
+   }
+  },
+  {
+   "id": "oogt2_095",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/azerbaycan-boyuk-masada-ilham-eliyev-avrasiyanin-yeni-geosiyasi-xeritesini-formalasdirir-532118",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 223,
+   "sha256": "44fdb71b0b73670878817d2fccafbf35b448463e615ff30b8b325b546e319673",
+   "span_counts": {
+    "GIVENNAME": 9,
+    "SURNAME": 8,
+    "DISTRACTOR_COMMONWORD": 1,
+    "DISTRACTOR_TOPONYM": 1
+   }
+  },
+  {
+   "id": "oogt2_096",
+   "family": "news",
+   "candidate_family": "news",
+   "source_url": "https://www.qafqazinfo.az/news/detail/ilham-eliyev-g20-sammitinin-plenar-ve-baglanis-sessiyalarinda-istirak-edib-video-fotolar-yenilenib-532099",
+   "site_domain": "qafqazinfo.az",
+   "retrieval_date": "2026-12-16",
+   "word_count": 237,
+   "sha256": "63e31c08222d227dca8ac4824fbc9baba779d242b03352c0d6653031c2983307",
+   "span_counts": {
+    "GIVENNAME": 4,
+    "SURNAME": 4
+   }
+  },
+  {
+   "id": "oogt2_097",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Avropa_Qran-prisi",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 217,
+   "sha256": "2430d674795341fae104d5704cff51bce92a009bcab883386cf68700364eb6db",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_098",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Hidravlik_maye",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 175,
+   "sha256": "64ce75005bffd96a981d68ca65e9e8ef581b6d5f54b2c5e7ae658dc908401871",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_099",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Amsterdam%C4%B1n_m%C3%BCdafi%C9%99_x%C9%99tti",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 187,
+   "sha256": "9f6813fbbe093e7d623cae82cf77ac8875714dfdc9a356fdff7568494e6611f8",
+   "span_counts": {
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_100",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/R%C9%99himabad_%28Z%C9%99ngibasar%29",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 150,
+   "sha256": "f221c777029d87e32a003e9e175f1027a8e1315bea7a45feefaa861419af46db",
+   "span_counts": {
+    "DISTRACTOR_TOPONYM": 1
+   }
+  },
+  {
+   "id": "oogt2_101",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Raul_Vallenberq",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 81,
+   "sha256": "2c4dea075676cdca70949fcd7edea742912a3fa0a72498fc2eaa8947ff2f3b90",
+   "span_counts": {
+    "GIVENNAME": 6,
+    "SURNAME": 4
+   }
+  },
+  {
+   "id": "oogt2_102",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Maliyy%C9%99_plan%C4%B1",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 178,
+   "sha256": "0afe53abff7193b0534044456aaece7174f7dea4c9b82891ecd1498f930a798c",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_103",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Fanfan-zanbaq_%28film%2C_1952%29",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 77,
+   "sha256": "1a3a50f3adf66407e657ce777ba09a70bd2e6fcf35e76f13fefad62197dea618",
+   "span_counts": {
+    "DISTRACTOR_WORK": 1
+   }
+  },
+  {
+   "id": "oogt2_104",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Z%C9%99man%C9%99t",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 228,
+   "sha256": "ecfce76057cd294e88203fbce63c66ff7df049f3e137bd8b21346da12673ca4e",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_105",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Ernst_Happel",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 178,
+   "sha256": "c37a888810413be446eb7bbd20bbc9fd4736bc65287ee1ad88f5c2c4224a38c2",
+   "span_counts": {
+    "GIVENNAME": 13,
+    "SURNAME": 12
+   }
+  },
+  {
+   "id": "oogt2_106",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/%C4%B0xtiyar_H%C3%BCseynli",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 178,
+   "sha256": "dcb27324b042cc66592f5ecfd1571a0a2d0fab24e54c3132ef1173da4c36c744",
+   "span_counts": {
+    "GIVENNAME": 4,
+    "PATRONYMIC": 1,
+    "SURNAME": 4,
+    "DISTRACTOR_ORG": 1
+   }
+  },
+  {
+   "id": "oogt2_107",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Lozanna",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 91,
+   "sha256": "6d3eea17a295ee6c9412e7d84137a498a43d9472aaa1a972429d813a28a6028b",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_108",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/%C5%9Eatovy%C3%B6_%28Yuxar%C4%B1_Alplar%29",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 127,
+   "sha256": "77fc110f1dff5b9c1f38f96caef7b8c0cb8ab8f7bcf5b2a22fabe6abf48abb26",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_109",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/%C4%B0lanba%C5%9F",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 94,
+   "sha256": "aa87e065d9376913e5524813281503e34488794b1d4179619645600fb93c193d",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_110",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/%C4%B0nsan_insan%C4%B1n_canavar%C4%B1d%C4%B1r",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 191,
+   "sha256": "dbace04fd2b090d8b1e15515013ad8ee069cd2e82fd0098a68b048eb6bb18a2b",
+   "span_counts": {
+    "SURNAME": 6,
+    "GIVENNAME": 6
+   }
+  },
+  {
+   "id": "oogt2_111",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/%C6%8Fsra_%C5%9Eaf%C9%99yi",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 104,
+   "sha256": "130fe2a81846f4cbf917c9531035957463a08d3138e1c16f7b41653caba6fc65",
+   "span_counts": {
+    "GIVENNAME": 4,
+    "SURNAME": 6
+   }
+  },
+  {
+   "id": "oogt2_112",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Amasya_Arxeologiya_v%C9%99_Mumiya_Muzeyi",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 202,
+   "sha256": "41c592ce51deb749f26aad80339843e318d30823245a69452659568fe96d5456",
+   "span_counts": {
+    "DISTRACTOR_TOPONYM": 2
+   }
+  },
+  {
+   "id": "oogt2_113",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Kaiika_maxwelli",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 73,
+   "sha256": "465c7ca5ebce8be9cb62926e07a0de4dedadd3537c57dc4adc9f7dd02b18ba94",
+   "span_counts": {
+    "GIVENNAME": 6,
+    "SURNAME": 6,
+    "GIVENNAME_INITIAL": 1
+   }
+  },
+  {
+   "id": "oogt2_114",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Milli_Birlik_Partiyas%C4%B1_%28%C5%9Eimali_Kipr%29",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 100,
+   "sha256": "808ecb941d359eaa986874fbe8571703f0ea41e4d4ccacf9ead5f2f882db886b",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 3
+   }
+  },
+  {
+   "id": "oogt2_115",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/C%C9%99f%C9%99r_ibn_Y%C9%99hya",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 185,
+   "sha256": "be0e53f50cebb7614978177970e3f56eff396d154f7f4961ae667cf854cf6ff4",
+   "span_counts": {
+    "GIVENNAME": 14,
+    "PATRONYMIC": 9,
+    "SURNAME": 5
+   }
+  },
+  {
+   "id": "oogt2_116",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Kanart",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 204,
+   "sha256": "4fc80d74b51a5d764c8fa99b778a77147c00f1f28d84086720a04650892009ac",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_117",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/M%C9%99din%C9%99_%C6%8Fliyeva",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 137,
+   "sha256": "1eff5c4fc2c711ca792776ab43bf8981b7388f42bbab97c79907097029bd616e",
+   "span_counts": {
+    "GIVENNAME": 5,
+    "PATRONYMIC": 2,
+    "SURNAME": 6
+   }
+  },
+  {
+   "id": "oogt2_118",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Aqil_Qurbanov",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 168,
+   "sha256": "4c60373db9f59707124fd8ba8b9ee3b7e670e54c9baa3a02ad10a0c520319d19",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "PATRONYMIC": 2,
+    "SURNAME": 3
+   }
+  },
+  {
+   "id": "oogt2_119",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Liv_Boeri",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 69,
+   "sha256": "438818a059d8e4ca5246f08beb3bb22fd4f673456a92e4c07a5d5b1064078d0b",
+   "span_counts": {
+    "GIVENNAME": 4,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_120",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/%C4%B0ran_universitetl%C9%99rinin_siyah%C4%B1s%C4%B1",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 95,
+   "sha256": "f4304771dd47821b457b6050b26d7effe7a22f899e45e6569aa73be0fe8e2590",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_121",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Katolisizm",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 173,
+   "sha256": "6bda3a4722317188df9034ccb7027180d21a2e43dfd1c2d926d6908b29bbcfb8",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_122",
+   "family": "pii_free",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/Ukrayna_folkloru",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 200,
+   "sha256": "d8aaf2ebbe7f2d43106b1626e37e84feebf7cdf6afac80640d3e56406f75097e",
+   "span_counts": {}
+  },
+  {
+   "id": "oogt2_123",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/%C6%8Fsas_kompetensiya",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 176,
+   "sha256": "f7dc852eabf866923911bec494217e8b0f0b31522296b62b93fac39be194385a",
+   "span_counts": {
+    "GIVENNAME": 3,
+    "SURNAME": 2
+   }
+  },
+  {
+   "id": "oogt2_124",
+   "family": "wiki_mixed",
+   "candidate_family": "pii_free",
+   "source_url": "https://az.wikipedia.org/wiki/NGC_3141",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 60,
+   "sha256": "d8f06886dfbe299ac70d46b8dc1f0f8f44857de2545527881c82c0a6799bf45f",
+   "span_counts": {
+    "GIVENNAME": 1,
+    "SURNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_125",
+   "family": "wiki_mixed",
+   "candidate_family": "hard_negative",
+   "source_url": "https://az.wikipedia.org/wiki/A%C5%9F%C4%B1q_%C6%8Fl%C9%99sg%C9%99r_k%C3%BC%C3%A7%C9%99si_%28Bak%C4%B1%29",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 72,
+   "sha256": "7db12b605c1069a100d8651dcf4128f101cfdf111e6cd5b1805299cf539e55f0",
+   "span_counts": {
+    "DISTRACTOR_TOPONYM": 5,
+    "GIVENNAME": 1
+   }
+  },
+  {
+   "id": "oogt2_126",
+   "family": "wiki_mixed",
+   "candidate_family": "hard_negative",
+   "source_url": "https://az.wikipedia.org/wiki/%C4%B0stiqlaliyy%C9%99t_k%C3%BC%C3%A7%C9%99si",
+   "site_domain": "az.wikipedia.org",
+   "retrieval_date": "2026-12-16",
+   "word_count": 188,
+   "sha256": "4a94842b4e4b232a284ba7e7a3e982e497b4f09c0ced9c91c1fdb36f7cd45967",
+   "span_counts": {
+    "DISTRACTOR_TOPONYM": 2,
+    "SURNAME": 2,
+    "GIVENNAME": 2
+   }
+  }
+ ],
+ "role": "FROZEN TEST. Built 2026-12-16 after the v5 models were selected. Evaluate once per model version; never use for thresholds, unions, post-processing rules or any other choice.",
+ "texts_sha256": "e7827af179bb3f832fc8d4cef547900ffccc5be34de2a71abd88fcae13d76d07"
+}
