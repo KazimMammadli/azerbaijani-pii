@@ -337,9 +337,12 @@ def test_pii_token_redactor_mask_api_and_cli(tmp_path: Path, capsys):
     assert len(masked_red) == len(text)
     assert ret_spans == spans
 
-    # Overlapping spans in mask_spans keep highest-score non-overlapping coverage; invalid spans raise ValueError
+    # Overlapping spans are masked as their union, labelled by the highest score; invalid spans raise ValueError
     s_ov = [Span(0, 5, "GIVENNAME", 0.6), Span(0, 12, "PATRONYMIC", 0.9)]
     assert api.mask_spans("Rəşad oğluna gəldi", s_ov, style="tag") == "[PATRONYMIC] gəldi"
+    # a lower-scoring span that reaches further must not leave its tail visible
+    assert api.mask_spans("AA 1234567 nömrəli", [Span(0, 2, "PASSPORTNUM", 0.9), Span(0, 10, "IDCARDNUM", 0.4)],
+                          style="redact") == "*" * 10 + " nömrəli"
     with pytest.raises(ValueError):
         api.mask_spans("abc", [Span(0, 10, "FIN", 0.9)])
 

@@ -13,7 +13,6 @@ from pathlib import Path
 
 from ..redact.base import R0, Redactor, Span, validate_spans
 from ..redact.postproc import R1NoDateRedactor, StructuralPostProcessor
-from .bio import resolve_overlapping_spans
 from .redactor import PiiGlinerRedactor, PiiTokenRedactor
 
 
@@ -87,18 +86,26 @@ def mask_spans(
     style: str = "tag",
     mask_char: str = "*",
 ) -> str:
-    """Replace detected spans in `text` using `style='tag'` (`[LABEL]`) or `style='redact'` (`***`)."""
+    """Replace detected spans in `text` using `style='tag'` (`[LABEL]`) or `style='redact'` (`***`).
+
+    Overlapping spans are masked as their union, so nothing a lower-scoring span covers stays visible; the merged
+    region takes the label of its highest-scoring span.
+    """
     if style not in ("tag", "redact"):
         raise ValueError(f"unknown mask style {style!r}")
     if not spans:
         return text
     validate_spans(text, spans)
-    clean = resolve_overlapping_spans(list(spans))
+    clean: list[Span] = []
+    for sp in sorted(spans, key=lambda s: (s.start, -s.end)):
+        if clean and sp.start < clean[-1].end:
+            top = max(clean[-1], sp, key=lambda s: s.score)
+            clean[-1] = Span(clean[-1].start, max(clean[-1].end, sp.end), top.label, top.score)
+        else:
+            clean.append(sp)
     parts: list[str] = []
     cur = 0
     for sp in clean:
-        if sp.start < cur:
-            continue
         parts.append(text[cur : sp.start])
         if style == "tag":
             parts.append(f"[{sp.label}]")
