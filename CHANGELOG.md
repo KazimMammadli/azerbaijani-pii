@@ -17,6 +17,7 @@
 
 **Changed**
 
+- Code licence: Apache 2.0 (version 1.0.0 was under PolyForm Noncommercial 1.0.0).
 - Names and places are masked up to the end of the word, including the case suffix (`mask_spans(whole_words=True)`).
 
 ## 1.0.0 (2026-12-15)

@@ -209,6 +209,6 @@ snapshot or refetched Wikidata lists may give a different digest.
 ## 8. Licences
 
 - Reports and the text of this card: CC BY 4.0. No dataset is released under it.
-- Code: PolyForm Noncommercial 1.0.0 ([`LICENSE.md`](LICENSE.md)).
+- Code: Apache 2.0 ([`LICENSE`](LICENSE)).
 - Any dataset rebuilt from the LocalDoc rows is a CC BY 4.0 derivative and needs attribution to LocalDoc.
 - Wikipedia text is CC BY-SA, FineWeb-2 is ODC-BY, GeoNames is CC BY 4.0. Wikidata content: CC0. Other third-party notices: [`NOTICE`](NOTICE).

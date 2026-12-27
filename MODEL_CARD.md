@@ -14,9 +14,8 @@ tags:
 # Model card: Azerbaijani PII redactor (mDeBERTa + rule layer, v8)
 
 **The model weights are not released.** There is no model download and no hosted service. This card documents the
-system and its measured behaviour so the reported numbers can be judged. Code is under PolyForm Noncommercial 1.0.0
-(see [`LICENSE.md`](LICENSE.md)); commercial use needs a separate licence from the author. Third-party attributions
-are in [`NOTICE`](NOTICE).
+system and its measured behaviour so the reported numbers can be judged. Code is under Apache 2.0
+(see [`LICENSE`](LICENSE)). Third-party attributions are in [`NOTICE`](NOTICE).
 
 ## Model details
 
@@ -149,5 +148,4 @@ Only the ground-truth text of these pages was used; text extracted from the page
 
 ## Weights and licence
 
-The weights are not released. Code: PolyForm Noncommercial 1.0.0. Reports and
-documentation: CC BY 4.0. Commercial use needs a separate licence from the author.
+The weights are not released. Code: Apache 2.0. Reports and documentation: CC BY 4.0.

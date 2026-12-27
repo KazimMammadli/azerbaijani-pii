@@ -1,6 +1,6 @@
 # 05 Full-Label Azerbaijani PII Model Report (`az-pii-gliner` & `az-pii-xlmr`)
 
-> **Historical report (second training round).** Its licence and release plans are superseded: the code is under PolyForm Noncommercial 1.0.0 (see [`LICENSE.md`](../LICENSE.md) and [`NOTICE`](../NOTICE)) and no model weights are released.
+> **Historical report (second training round).** Its licence and release plans are superseded: the code is under Apache 2.0 (see [`LICENSE`](../LICENSE) and [`NOTICE`](../NOTICE)) and no model weights are released.
 
 Date: `2026-12-09`  
 Status: Final one-shot evaluation complete (`v2-test`, `v1-test gt__C0`, `OOG`).  

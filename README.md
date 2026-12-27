@@ -1,7 +1,7 @@
 # azerbaijani-pii
 
 [![tests](https://github.com/KazimMammadli/azerbaijani-pii/actions/workflows/tests.yml/badge.svg)](https://github.com/KazimMammadli/azerbaijani-pii/actions/workflows/tests.yml)
-[![licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE.md)
+[![licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue)](LICENSE)
 ![python 3.11](https://img.shields.io/badge/python-3.11-blue)
 
 Detection and masking of personal data (PII) in Azerbaijani text: names, ID and bank numbers, contact details and
@@ -161,6 +161,6 @@ Contact: open a GitHub issue.
 
 ## Licence
 
-- Code: [PolyForm Noncommercial 1.0.0](LICENSE.md). Commercial use needs a separate licence from the author.
+- Code: [Apache 2.0](LICENSE).
 - Reports and documentation: CC BY 4.0.
 - Third-party works keep their own licences, see [`NOTICE`](NOTICE).

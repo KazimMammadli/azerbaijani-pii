@@ -1,11 +1,11 @@
-Required Notice: Copyright 2026 Kazim Mammadli (https://github.com/KazimMammadli)
+azerbaijani-pii
+Copyright 2026 Kazim Mammadli (https://github.com/KazimMammadli)
 
-azerbaijani-pii — Azerbaijani PII detection and redaction (code, synthetic-data generator, evaluation)
+Azerbaijani PII detection and redaction (code, synthetic-data generator, evaluation)
 
 Licensing of this repository:
-- Source code (src/, scripts/, kaggle/, tests/): PolyForm Noncommercial License 1.0.0
-  (LICENSE.md, https://polyformproject.org/licenses/noncommercial/1.0.0). Commercial use needs a
-  separate licence from the copyright holder.
+- Source code (src/, scripts/, kaggle/, tests/, configs/): Apache License, Version 2.0
+  (LICENSE, https://www.apache.org/licenses/LICENSE-2.0).
 - Reports and documentation:
   Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
 - Trained model weights, datasets, name lists and evaluation texts are not released and are not part
