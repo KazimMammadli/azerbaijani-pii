@@ -1,0 +1,36 @@
+{
+ "role": "FROZEN TEST set. Never read texts, never tune; numbers only.",
+ "gold_sha256": "052a05acd7bba04729120286caf724e130ee88793b9e1c72dedc0066c3897dfd",
+ "texts": 1044,
+ "groups": {
+  "chat": 416,
+  "document": 284,
+  "real": 250,
+  "long": 94
+ },
+ "without_pii": 392,
+ "labels": {
+  "AGE": 158,
+  "GIVENNAME": 986,
+  "SURNAME": 908,
+  "FIN": 129,
+  "PATRONYMIC": 232,
+  "IBAN": 96,
+  "CITY": 472,
+  "STREET": 246,
+  "BUILDINGNUM": 410,
+  "TIME": 348,
+  "TELEPHONENUM": 352,
+  "VEHICLEPLATE": 109,
+  "DATE": 475,
+  "OPT": 519,
+  "GIVENNAME_INITIAL": 359,
+  "PASSPORTNUM": 60,
+  "POSTCODE": 119,
+  "CREDITCARDNUMBER": 68,
+  "EMAIL": 230,
+  "BANKACCOUNT": 50,
+  "IDCARDNUM": 99,
+  "TAXNUM": 103
+ }
+}
