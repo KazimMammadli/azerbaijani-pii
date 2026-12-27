@@ -113,6 +113,7 @@ class PiiTokenRedactor(Redactor):
         window_words: int = 256,
         stride_words: int = 128,
         score_agg: str = "mean",
+        pii_thresholds: dict[str, float] | None = None,
         backend=None,
     ):
         self.model_dir = str(model_dir)
@@ -121,6 +122,10 @@ class PiiTokenRedactor(Redactor):
         )
         self.labels = list(getattr(self.backend, "labels", BIO_TAGS))
         self.min_prob = float(min_prob)
+        # Decide "PII or not" first, on 1 - P(O), and the label second. Without it (models up to v7.3) a token split
+        # between two labels, passport 0.4 and ID card 0.4, is left visible.
+        # {"default": 0.5, "SURNAME": 0.02, ...}: how sure "this is PII" must be, by the most likely label.
+        self.pii_thresholds = pii_thresholds
         self.homoglyph_fold = bool(homoglyph_fold)
         self.include_initials = bool(include_initials)
         self.window_words = int(window_words)
@@ -156,9 +161,16 @@ class PiiTokenRedactor(Redactor):
             cnt[s:e] += 1.0
         probs = acc / np.maximum(cnt[:, None], 1.0)
 
+        min_score, pii = self.min_prob, None
+        if self.pii_thresholds is not None:
+            o, th = self.labels.index("O"), self.pii_thresholds
+            pii, probs[:, o] = 1.0 - probs[:, o], 0.0
+            need = np.array([th.get(tag[2:], th["default"]) for tag in self.labels])[np.argmax(probs, axis=-1)]
+            probs[pii < need, o] = 2.0
+            min_score = 0.0
         idx_max = np.argmax(probs, axis=-1)
         raw_tags = [self.labels[int(k)] for k in idx_max]
-        raw_scores = [float(probs[i, int(k)]) for i, k in enumerate(idx_max)]
+        raw_scores = [float(probs[i, int(k)]) for i, k in enumerate(idx_max)] if pii is None else pii.tolist()
 
         repaired = repair_bio(raw_tags)
         spans = decode_bio_to_spans(
@@ -167,7 +179,7 @@ class PiiTokenRedactor(Redactor):
             raw_scores,
             text=win_text,
             repair=True,
-            min_score=self.min_prob,
+            min_score=min_score,
             score_agg=self.score_agg,
         )
         if not self.include_initials:
@@ -230,13 +242,21 @@ class PiiGlinerRedactor(Redactor):
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
             if "homoglyph_fold" in meta and homoglyph_fold is True:
                 self.homoglyph_fold = bool(meta["homoglyph_fold"])
-        labels_keys = list(C.LABELS) + ([C.INITIAL_LABEL] if self.include_initials else [])
-        self.prompts = [C.GLINER_NAMES[k] for k in labels_keys]
+        names = dict(C.GLINER_NAMES)
+        labels_keys = list(C.LABELS)
+        if meta_path.exists():
+            # The model's own label set (v5 or v6), so a v6 model loads correctly whatever AZPII_LABELSET is.
+            names = dict(meta.get("gliner_names", names))
+            labels_keys = [k for k in meta.get("labels", labels_keys) if k != C.INITIAL_LABEL]
+        if self.include_initials:
+            labels_keys.append(C.INITIAL_LABEL)
+        self.prompts = [names[k] for k in labels_keys]
+        self.to_canon = {v: k for k, v in names.items()}
 
     def _convert_entities(self, preds: list[dict], win_len: int) -> list[Span]:
         out: list[Span] = []
         for ent in preds:
-            canon = GLINER_TO_CANON.get(ent["label"], ent["label"])
+            canon = getattr(self, "to_canon", GLINER_TO_CANON).get(ent["label"], ent["label"])
             if not self.include_initials and canon == C.INITIAL_LABEL:
                 continue
             s, e = int(ent["start"]), int(ent["end"])

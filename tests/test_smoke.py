@@ -1,15 +1,14 @@
-"""Hand-written real-life smoke cases for the deployed v5 redactor (`G5_tuned + PostProc`). Marked slow.
+"""Hand-written real-life smoke cases for the current system (v8: one token classifier + rule layer). Marked slow.
 
 The texts are written by hand for this file (chat, e-mail, CV, medical note, bank SMS, HR order, news, Cyrillic,
 ASCII-only, ALL CAPS, typos). None is copied from a dataset. All persons are invented, except well-known public
 figures in the news cases. Each case lists strings that must be fully masked and strings that must stay untouched.
 
-Known misses of v5 are marked `xfail` with the reason, so a later model that fixes them shows up as XPASS.
-Needs the local v5 weights (`models/`, git-ignored); skipped when they are absent.
+Known errors of v8 are marked `xfail` with the reason, so a later model that fixes them shows up as XPASS.
+Needs the local v8 weights (`models/`, git-ignored); skipped when they are absent.
 """
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import pytest
@@ -18,13 +17,11 @@ pytestmark = pytest.mark.slow
 
 torch = pytest.importorskip("torch")
 
-from src.pii_train import eval_utils as EU  # noqa: E402
-from src.redact.base import Redactor, Span, union_intervals  # noqa: E402
-from src.redact.postproc import StructuralPostProcessor  # noqa: E402
+from src.pii_train.api import load_v8  # noqa: E402
+from src.redact.base import Span, extend_to_word_end, union_intervals  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-G5_DIR = ROOT / "models/final/az-pii-gliner-v5/models/gliner-v5-s42"
-G5_TH = ROOT / "models/final/az-pii-gliner-v5/label_thresholds.json"
+MODEL_DIR = ROOT / "models/final/az-pii-mdeberta-v8/models/mdeberta-v8-lr1e-5"
 
 
 def _iban_az(bank: str, acct20: str) -> str:
@@ -126,38 +123,16 @@ CASES: list[tuple[str, str, list[str], list[str]]] = [
 ]
 
 KNOWN_MISSES = {
-    "word_names_people": "v5 misses the common-word name 'Ümidin' inside a multi-sentence text (caught alone)",
-    "news_public": "v5 gives ~0 score to 'İlham Əliyev' in the nominative news pattern 'Prezident X Y Bakıda ... görüşüb'",
+    "toponym_org": "v8 masks 'Nərimanov' in the name of the metro station as a city",
 }
-
-
-class _Thresholded(Redactor):
-    """Per-label thresholds on cached raw spans (same rule as `G5_tuned` in scripts/13_eval_final.py)."""
-
-    def __init__(self, raw: dict[str, list[Span]], thresholds: dict[str, float]):
-        self.raw = raw
-        self.th = thresholds
-        self.name = "G5_tuned"
-
-    def redact(self, text: str) -> list[Span]:
-        return [s for s in self.raw[text] if s.score >= self.th.get(s.label, 0.4)]
-
-    def redact_many(self, texts: list[str]) -> list[list[Span]]:
-        return [self.redact(t) for t in texts]
 
 
 @pytest.fixture(scope="module")
 def predictions() -> dict[str, list[Span]]:
-    if not G5_DIR.is_dir() or not G5_TH.is_file():
-        pytest.skip("v5 GLiNER weights not available locally (models/ is git-ignored)")
-    th = json.loads(G5_TH.read_text(encoding="utf-8"))["label_thresholds"]
-    dev = "cuda" if torch.cuda.is_available() else "cpu"
-    texts = [c[1] for c in CASES]
-    g = EU.load_redactor(G5_DIR, kind="gliner", threshold=0.20, device=dev)
-    raw = dict(zip(texts, g.redact_many(texts)))
-    del g
-    red = StructuralPostProcessor(_Thresholded(raw, th), "G5_tuned+PostProc")
-    return {t: red.redact(t) for t in texts}
+    if not MODEL_DIR.is_dir():
+        pytest.skip("v8 weights not available locally (models/ is git-ignored)")
+    red = load_v8(MODEL_DIR, device="cuda" if torch.cuda.is_available() else "cpu")
+    return {c[1]: extend_to_word_end(c[1], red.redact(c[1])) for c in CASES}
 
 
 def _cover(text: str, ivs: list[tuple[int, int]], a: int, b: int) -> float:

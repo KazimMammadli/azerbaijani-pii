@@ -1,7 +1,8 @@
-"""Masking API and CLI: `load_redactor`, `load_primary`, `mask_spans`, `mask`.
+"""Masking API and CLI: `load_v8`, `load_redactor`, `load_primary`, `mask_spans`, `mask`.
 
-The full system (model + rule layer) is `load_primary(model_dir, thresholds)`: GLiNER with per-label thresholds,
-wrapped by the rule layer. `rules_only()` runs the rule layer's identifier and contact rules without any model.
+The current system is `load_v8(model_dir)`: one mDeBERTa token classifier with the thresholds of
+`configs/pii_system_v8.json`, wrapped by the rule layer. `load_primary(model_dir, thresholds)` is the earlier GLiNER
+system. `rules_only()` runs the rule layer's identifier and contact rules without any model.
 This API runs the PyTorch checkpoint; the ONNX Runtime export and its benchmark are in
 `scripts/14_export_onnx.py`."""
 from __future__ import annotations
@@ -11,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from ..redact.base import R0, Redactor, Span, validate_spans
+from ..redact.base import R0, Redactor, Span, extend_to_word_end, validate_spans
 from ..redact.postproc import R1NoDateRedactor, StructuralPostProcessor
 from .redactor import PiiGlinerRedactor, PiiTokenRedactor
 
@@ -72,6 +73,16 @@ def load_primary(model_dir: str | Path, thresholds: str | Path | None = None, *,
     return StructuralPostProcessor(red, "primary") if postproc else red
 
 
+V8_CONFIG = Path(__file__).resolve().parents[2] / "configs/pii_system_v8.json"
+
+
+def load_v8(model_dir: str | Path, config: str | Path = V8_CONFIG, **kwargs) -> Redactor:
+    """The current system: one token classifier (`model_dir`) and the rule layer, set up by `config`."""
+    cfg = json.loads(Path(config).read_text(encoding="utf-8"))
+    model = load_redactor(model_dir, kind="token", pii_thresholds=cfg["pii_thresholds"], **kwargs)
+    return StructuralPostProcessor(model, "v8", gate_ids=True, use_streets=True, use_cities=True)
+
+
 def rules_only() -> Redactor:
     """Identifier and contact rules of the rule layer (e-mail, IBAN, card, phone, ID, tax number, FIN), no model.
 
@@ -85,9 +96,11 @@ def mask_spans(
     *,
     style: str = "tag",
     mask_char: str = "*",
+    whole_words: bool = True,
 ) -> str:
     """Replace detected spans in `text` using `style='tag'` (`[LABEL]`) or `style='redact'` (`***`).
 
+    With `whole_words=True` name and place spans are stretched over a trailing case suffix before masking.
     Overlapping spans are masked as their union, so nothing a lower-scoring span covers stays visible; the merged
     region takes the label of its highest-scoring span.
     """
@@ -96,6 +109,8 @@ def mask_spans(
     if not spans:
         return text
     validate_spans(text, spans)
+    if whole_words:
+        spans = extend_to_word_end(text, spans)
     clean: list[Span] = []
     for sp in sorted(spans, key=lambda s: (s.start, -s.end)):
         if clean and sp.start < clean[-1].end:
@@ -139,6 +154,7 @@ def mask(
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Mask Azerbaijani PII in text.")
     ap.add_argument("--model", default=None, help="Path to a trained model directory (omit with --rules-only)")
+    ap.add_argument("--v8", action="store_true", help="The current system: token classifier + rule layer with configs/pii_system_v8.json")
     ap.add_argument("--thresholds", default=None, help="Per-label threshold JSON (GLiNER); enables the full system (model + rule layer)")
     ap.add_argument("--postproc", action="store_true", help="Wrap the model with the rule layer")
     ap.add_argument("--rules-only", action="store_true", help="No model: identifier and contact rules only")
@@ -172,6 +188,8 @@ def main(argv: list[str] | None = None) -> int:
         red = rules_only()
     elif args.model is None:
         ap.error("--model is required unless --rules-only is given")
+    elif args.v8:
+        red = load_v8(args.model, homoglyph_fold=not args.no_homoglyph_fold)
     elif args.thresholds is not None:
         kw.pop("threshold", None)
         red = load_primary(args.model, args.thresholds, postproc=args.postproc, **kw)

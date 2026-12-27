@@ -23,6 +23,29 @@ def validate_spans(text: str, spans) -> None:
             raise ValueError(f"span {tuple(s)} outside text of length {len(text)}")
 
 
+WORD_LABELS = frozenset({"GIVENNAME", "SURNAME", "PATRONYMIC", "CITY", "STREET"})
+_WORD_TAIL = "'’ʼ-"
+
+
+def extend_to_word_end(text: str, spans, labels=WORD_LABELS) -> list:
+    """Stretch name / place spans over a trailing case suffix ("[Bakı]da" -> "[Bakıda]") so masking hides it.
+
+    Models trained on the stem-span convention (v7+) stop before Azerbaijani case suffixes; this keeps the masked
+    output identical to a whole-word mask. Spans of other labels are returned unchanged.
+    """
+    out = []
+    n = len(text)
+    for s in spans:
+        if s.label in labels:
+            e = s.end
+            while e < n and (text[e].isalpha() or (text[e] in _WORD_TAIL and e + 1 < n and text[e + 1].isalpha())):
+                e += 1
+            if e != s.end:
+                s = s._replace(end=e)
+        out.append(s)
+    return out
+
+
 def union_intervals(spans) -> list[tuple[int, int]]:
     """Sorted, merged (start, end) intervals covered by `spans` (touching intervals are merged)."""
     iv = sorted((s.start, s.end) for s in spans)

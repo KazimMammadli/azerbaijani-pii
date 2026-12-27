@@ -41,6 +41,8 @@ The code downloads or builds on the following third-party works. They keep their
    `ZIPCODE` mapped to `POSTCODE`); stem spans expanded to full inflected words;
    subsampled (15,000 rows in the first release; 20,000 rows with priority for rare labels from v2 on)
    and merged with `gen2` synthetic documents.
+   The current system (v8) uses more rows, sampled across the upstream sources. There `TIME` and `AGE` are kept, `DATE`
+   covers any date, `DRIVERLICENSENUM` is mapped to `PASSPORTNUM`, spans stay on the stem and labels were corrected.
    This notice does not imply endorsement by the licensor.
 
 5. LocalDoc Private NER Azerbaijani v2 (`LocalDoc/private_ner_azerbaijani_v2`)
@@ -51,3 +53,11 @@ The code downloads or builds on the following third-party works. They keep their
 6. Wikidata (https://www.wikidata.org), CC0 1.0. Name labels, genders, years and occupations
    used to build the (unreleased) name lists were retrieved from the Wikidata SPARQL endpoint.
 
+7. GeoNames (https://www.geonames.org), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The place list
+   `src/redact/resources/az_gazetteer.json` is derived from its Azerbaijan and cities1000 files: filtered, spelling
+   normalised, ambiguous names marked,
+   merged with this project's own city lists and city names from its training rows.
+
+8. Azerbaijani Wikipedia (`wikimedia/wikipedia`, CC BY-SA) and FineWeb-2 (`HuggingFaceFW/fineweb-2`, `azj_Latn`,
+   ODC-BY 1.0, https://opendatacommons.org/licenses/by/1-0/): real paragraphs used in training. Their text is not
+   distributed here.

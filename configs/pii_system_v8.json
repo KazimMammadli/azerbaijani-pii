@@ -1,0 +1,14 @@
+{
+ "system": "mDeBERTa v8 + rules (StructuralPostProcessor gate_ids=True, use_streets=True, use_cities=True)",
+ "pii_thresholds": {
+  "default": 0.5,
+  "GIVENNAME": 0.02,
+  "SURNAME": 0.02,
+  "PATRONYMIC": 0.02,
+  "CITY": 0.1,
+  "STREET": 0.1,
+  "BUILDINGNUM": 0.1,
+  "POSTCODE": 0.1
+ },
+ "thresholds_source": "development data only, fixed before the final test"
+}

@@ -2,12 +2,21 @@
 from __future__ import annotations
 
 # Flat character-span labels written to `spans`.
+import os
+
+# Label set version. v5 (default) = the 18 labels of the first models. v6 adds TIME and AGE and widens DATE from
+# birth dates to any calendar date. Set AZPII_LABELSET=v6 before importing src to train or score v8.
+LABELSET = os.environ.get("AZPII_LABELSET", "v5")
+assert LABELSET in ("v5", "v6"), LABELSET
+
 LABELS = (
     "GIVENNAME", "SURNAME", "PATRONYMIC",
     "FIN", "IDCARDNUM", "PASSPORTNUM", "TAXNUM", "IBAN", "BANKACCOUNT", "CREDITCARDNUMBER",
     "TELEPHONENUM", "EMAIL", "DATE",
     "STREET", "BUILDINGNUM", "CITY", "POSTCODE", "VEHICLEPLATE",
 )
+if LABELSET == "v6":
+    LABELS = LABELS + ("TIME", "AGE")
 INITIAL_LABEL = "GIVENNAME_INITIAL"      # optional label (off by default, see POLICY)
 CONTAINER_LABELS = ("ADDRESS",)          # optional container metadata, never part of `spans`
 
@@ -33,6 +42,8 @@ GLINER_NAMES = {
     "VEHICLEPLATE": "vehicle plate number",
     INITIAL_LABEL: "name initial",
 }
+if LABELSET == "v6":
+    GLINER_NAMES.update({"DATE": "date", "TIME": "time", "AGE": "age"})
 
 # Policy text (copied into the data report; code below follows it).
 POLICY = {

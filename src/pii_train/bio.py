@@ -83,7 +83,7 @@ def align_spans_to_subwords(
     include_initials: bool = False,
     initials: list[dict] | None = None,
 ) -> list[int]:
-    """Subword-level BIO alignment on `offset_mapping` (zero `-100` on non-special tokens)."""
+    """Subword-level BIO alignment on `offset_mapping` (`-100` only on special tokens and inside `OPT` spans, which training ignores)."""
     merged: list[tuple[int, int, str]] = [(sp["start"], sp["end"], sp["label"]) for sp in spans]
     if include_initials and initials:
         existing = {(s, e) for s, e, _ in merged}
@@ -108,7 +108,7 @@ def align_spans_to_subwords(
             if active_span_idx is not None:
                 sp_s, sp_e, lab = merged[active_span_idx]
                 if sp_s <= s and e <= sp_e:
-                    labels.append(label2id[f"I-{lab}"])
+                    labels.append(ignore_index if lab == "OPT" else label2id[f"I-{lab}"])
                     continue
             labels.append(label2id["O"])
             active_span_idx = None
@@ -136,11 +136,9 @@ def align_spans_to_subwords(
             active_span_idx = None
         else:
             lab = merged[best_idx][2]
-            if best_idx == active_span_idx:
-                labels.append(label2id[f"I-{lab}"])
-            else:
-                labels.append(label2id[f"B-{lab}"])
-                active_span_idx = best_idx
+            prefix = "I" if best_idx == active_span_idx else "B"
+            active_span_idx = best_idx
+            labels.append(ignore_index if lab == "OPT" else label2id[f"{prefix}-{lab}"])
 
     return labels
 
