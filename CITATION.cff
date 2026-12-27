@@ -7,12 +7,13 @@ authors:
     given-names: Kazim
 repository-code: "https://github.com/KazimMammadli/azerbaijani-pii"
 license: PolyForm-Noncommercial-1.0.0
-version: "1.0.0"
-date-released: "2026-12-15"
+version: "2.0.0"
+date-released: "2026-12-28"
 keywords:
   - personal data
   - PII
   - named entity recognition
   - Azerbaijani
+  - mDeBERTa
   - GLiNER
   - privacy

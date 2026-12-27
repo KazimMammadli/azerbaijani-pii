@@ -13,7 +13,7 @@ source_datasets:
   - LocalDoc/pii_ner_azerbaijani_extended
 ---
 
-# Data card: Azerbaijani PII data (synthetic generator and the current training set)
+# Data card: Azerbaijani PII data
 
 This card describes how the training and evaluation data of the current PII redactor are produced. **The JSONL training
 datasets are not distributed, and neither are the name lists, the first-generation synthetic corpus or the source
@@ -21,9 +21,24 @@ lists of the real-text evaluation sets.** What is in this repository: the genera
 checksums. Model weights are not released either. See [`MODEL_CARD.md`](MODEL_CARD.md). The CC BY 4.0 licence in the
 front matter applies to the text of this card only; no data is released under it.
 
+## Training data of the current system (v8)
+
+280,499 rows. Sections 1 to 7 describe the earlier 74,789-row set in detail; v8 was trained on a larger one:
+
+- documents from the generators in this repository, chat and form texts, and LLM-written texts;
+- rows from the openly licensed external dataset of section 3.4, a much larger share than in the earlier set;
+- 28,500 real paragraphs from the Azerbaijani Wikipedia and the Azerbaijani part of FineWeb-2;
+- hard negatives: order, tracking and product codes, ordinary words that are also names, organisations.
+
+Labels were cleaned under one written policy. For the real paragraphs they come from an LLM annotator or from the two
+previous models; places the policy leaves open are ignored in training. Real paragraphs that share an 8-word sequence
+with a test or development set existing at the time were dropped. `DATE` covers any calendar date, `TIME` and `AGE` are
+labels, and spans stop before the case suffix (masking extends them to the end of the word). Sources and licences:
+[`NOTICE`](NOTICE).
+
 ## 1. Why the datasets are not distributed
 
-The current training file contains 20,000 rows derived from
+The training files contain rows derived from
 [`LocalDoc/pii_ner_azerbaijani_extended`](https://huggingface.co/datasets/LocalDoc/pii_ner_azerbaijani_extended)
 (CC BY 4.0, licensor LocalDoc; about 49K of its rows are GPT-4-generated according to its dataset card). Those rows
 were filtered and modified (below). The datasets are rebuilt locally from code and the upstream source instead of
@@ -48,7 +63,7 @@ include case suffixes (`Əliyevə`, `Bakıda`); single-letter initials are not a
 `GIVENNAME_INITIAL` exists only as rule-layer output). Synthetic identifier formats are plausible but not
 checked against real documents.
 
-## 3. Current training set
+## 3. Earlier training set (GLiNER system)
 
 Source: [`reports/11_training_data.md`](reports/11_training_data.md).
 
@@ -155,7 +170,8 @@ in the current training data.
 | `gen2/test` | 800 documents (160 PII-free) | Held-out synthetic test documents. Not distributed. Rebuilt by the `gen2` scripts; checksum in `data/gen2/FROZEN_GEN2_TEST.sha256` |
 | `v1_test` | 140 documents | Not distributed. The 140 test documents of the 200-document first-generation corpus; ground-truth text only, no OCR |
 | OOG | 36 real texts, 216 person-name spans | **Not distributed**, nor its source list. Description in `reports/05_oog_set.md` |
-| OOG-test2 | 126 real texts, 664 person-name spans | The real-text **test set**, used once. Double annotation, adjudicated. **Not distributed**; manifest without text in `reports/16_oog_test2_manifest.json`, description in `reports/16_oog_test2.md` |
+| OOG-test5 | 1,044 texts, 6,009 PII items | The **test set** of the current system, scored once. **Not distributed**; `reports/17_oog_test5.md` |
+| OOG-test2 | 126 real texts, 664 person-name spans | The real-text test set of the earlier system. Double annotation, adjudicated. **Not distributed**; manifest without text in `reports/16_oog_test2_manifest.json`, description in `reports/16_oog_test2.md` |
 | OOG-dev | 143 documents | Development counterpart of OOG. **Not distributed**, nor its source list. Annotation process in `reports/06_oog_dev_adjudication.md` (double annotation, adjudicated) |
 
 OOG is no longer used as a test set: single-model annotation; evaluated 5+ times across successive model rounds, so it is a
@@ -163,6 +179,8 @@ reused semi-development benchmark; contains no structured identifiers. OOG-dev w
 Training data has zero text, URL and 8-gram overlap with OOG (checked by `scripts/11_check_dataset.py`).
 
 ## 6. Rebuilding the training data
+
+This covers the earlier training set. The v8 build scripts are not in this repository.
 
 The build is deterministic given its inputs and seeds (`20261214` for the current stage). Several inputs are not in this
 repository (name lists, first-generation corpus and name pools, the LocalDoc parquet), so the chain is documented for
@@ -193,4 +211,4 @@ snapshot or refetched Wikidata lists may give a different digest.
 - Reports and the text of this card: CC BY 4.0. No dataset is released under it.
 - Code: PolyForm Noncommercial 1.0.0 ([`LICENSE.md`](LICENSE.md)).
 - Any dataset rebuilt from the LocalDoc rows is a CC BY 4.0 derivative and needs attribution to LocalDoc.
-- Wikidata content: CC0. Other third-party notices: [`NOTICE`](NOTICE).
+- Wikipedia text is CC BY-SA, FineWeb-2 is ODC-BY, GeoNames is CC BY 4.0. Wikidata content: CC0. Other third-party notices: [`NOTICE`](NOTICE).

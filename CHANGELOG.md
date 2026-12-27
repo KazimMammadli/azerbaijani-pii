@@ -1,0 +1,24 @@
+# Changelog
+
+## 2.0.0 (2026-12-28)
+
+**Added**
+
+- The current system, v8: one mDeBERTa token classifier plus the rule layer (`load_v8`, `--v8`,
+  `configs/pii_system_v8.json`). It replaces GLiNER + rule layer as the main system.
+- Labels `TIME` and `AGE`; `DATE` now covers any calendar date, not only birth dates.
+- Rules for streets, building numbers and cities, and context checks that keep order and tracking codes visible.
+- `scripts/evaluate.py` scores a system on your own labelled texts.
+- Final test report (`reports/17_oog_test5.md`) and training record (`docs/TRAINING.md`).
+
+**Fixed**
+
+- Overlapping spans are masked as their union. Before, the end of a lower-scoring span could stay visible.
+
+**Changed**
+
+- Names and places are masked up to the end of the word, including the case suffix (`mask_spans(whole_words=True)`).
+
+## 1.0.0 (2026-12-15)
+
+- First release: synthetic-data generator, GLiNER training, rule layer and leakage evaluation.
