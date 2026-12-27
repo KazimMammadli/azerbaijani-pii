@@ -8,11 +8,7 @@ Detection and masking of personal data (PII) in Azerbaijani text: names, ID and 
 addresses. The repository holds the synthetic-data generator, training code, a rule layer and an
 evaluation harness that measures how much personal data is still visible after masking.
 
-https://github.com/user-attachments/assets/c7000eaf-efc9-4eca-a853-273901ff053d
-
-One-minute demo with English narration ([file](docs/demo/azerbaijani-pii-demo.mp4),
-[subtitles](docs/demo/azerbaijani-pii-demo.en.srt)). Every mask is real output of the current system; the people are
-invented.
+[![Personal data in a form, a chat message and inflected names being masked](docs/demo/azerbaijani-pii-preview.webp)](#demo)
 
 > **Model weights, datasets and evaluation texts are not released.** There is no model download and no hosted
 > service. This is code and documentation of the method and its measured results.
@@ -36,6 +32,16 @@ built, results per label and text type: [`reports/17_oog_test5.md`](reports/17_o
 
 Median time end to end (PyTorch, RTX 3060 laptop GPU / Ryzen 9 5980HX CPU, 2026-12-28): 29 ms / 92 ms for 12 words,
 66 ms / 213 ms for 89 words.
+
+## Demo
+
+One minute, with sound:
+
+https://github.com/user-attachments/assets/c7000eaf-efc9-4eca-a853-273901ff053d
+
+[Download the MP4](https://github.com/KazimMammadli/azerbaijani-pii/raw/main/docs/demo/azerbaijani-pii-demo.mp4) ·
+[subtitles](docs/demo/azerbaijani-pii-demo.en.srt). Every mask is real output of the current system; the people are
+invented.
 
 ## Quick start
 
