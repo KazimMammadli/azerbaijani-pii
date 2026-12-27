@@ -9,6 +9,7 @@
 - Labels `TIME` and `AGE`; `DATE` now covers any calendar date, not only birth dates.
 - Rules for streets, building numbers and cities, and context checks that keep order and tracking codes visible.
 - `scripts/evaluate.py` scores a system on your own labelled texts.
+- New demo video of v8 (`docs/demo/`).
 - Final test report (`reports/17_oog_test5.md`) and training record (`docs/TRAINING.md`).
 
 **Fixed**

@@ -1,159 +1,131 @@
 1
-00:00:01,100 --> 00:00:07,293
-This is azerbaijani-pii: a model that finds personal data in Azerbaijani text,
+00:00:00,500 --> 00:00:02,522
+Name, ID code, phone, home address.
 
 2
-00:00:07,293 --> 00:00:08,325
-and masks it.
+00:00:02,522 --> 00:00:03,696
+All on one form!
 
 3
-00:00:08,675 --> 00:00:12,788
-Every result in this video is a real run on a laptop GPU.
+00:00:04,150 --> 00:00:05,356
+And now, it's gone.
 
 4
-00:00:12,788 --> 00:00:15,025
-The model weights stay private.
+00:00:07,000 --> 00:00:08,303
+Same story in a chat.
 
 5
-00:00:16,690 --> 00:00:18,440
-Why is this hard?
+00:00:08,650 --> 00:00:09,864
+Name, number, email...
 
 6
-00:00:19,697 --> 00:00:23,197
-Names change their endings with grammatical case.
+00:00:09,864 --> 00:00:10,556
+covered!
 
 7
-00:00:23,547 --> 00:00:27,772
-Metro stations and buildings carry the names of famous people.
+00:00:11,500 --> 00:00:14,599
+Here's the tricky part: Azerbaijani names keep changing.
 
 8
-00:00:28,122 --> 00:00:33,022
-And real messages mix Azerbaijani letters, plain ASCII and Cyrillic.
+00:00:14,650 --> 00:00:16,064
+Six endings, same person.
 
 9
-00:00:34,685 --> 00:00:36,910
-So the system has two layers.
+00:00:16,064 --> 00:00:17,446
+It catches them all!
 
 10
-00:00:38,171 --> 00:00:42,844
-A fine-tuned GLiNER model tags eighteen kinds of personal data,
+00:00:17,650 --> 00:00:18,755
+No special letters?
 
 11
-00:00:42,844 --> 00:00:44,921
-each with its own threshold.
+00:00:18,755 --> 00:00:19,278
+Cyrillic?
 
 12
-00:00:45,271 --> 00:00:49,460
-Then a rule layer adds checksum-checked IBANs and card numbers,
+00:00:19,278 --> 00:00:20,226
+Still works.
 
 13
-00:00:49,460 --> 00:00:52,121
-phone numbers, patronymics and initials.
+00:00:21,000 --> 00:00:22,542
+Okay, what about this code?
 
 14
-00:00:53,786 --> 00:00:59,111
-Let's run it. First, a chat message typed without Azerbaijani letters.
+00:00:22,650 --> 00:00:24,436
+If it's an order number, leave it.
 
 15
-00:01:00,371 --> 00:01:04,046
-The name, the phone number and the email address are masked.
+00:00:24,386 --> 00:00:26,278
+If it's a personal ID, hide it!
 
 16
-00:01:05,307 --> 00:01:11,080
-Next, an HR order. Surname, first name, patronymic and the personal ID code
+00:00:27,500 --> 00:00:28,709
+So how does it decide?
 
 17
-00:01:11,080 --> 00:01:12,157
-are all found.
+00:00:28,709 --> 00:00:29,508
+Take arzu.
 
 18
-00:01:12,507 --> 00:01:17,417
-The appointment date stays visible, because only birth dates count as personal
+00:00:29,650 --> 00:00:30,386
+It means wish.
 
 19
-00:01:17,417 --> 00:01:17,732
-here.
+00:00:30,386 --> 00:00:33,635
+But it's also a name! The model's only nine percent sure.
 
 20
-00:01:19,391 --> 00:01:21,316
-A bank text message.
+00:00:33,650 --> 00:00:34,865
+For names, that's enough.
 
 21
-00:01:22,576 --> 00:01:26,547
-The customer's name, the IBAN and the card number are hidden.
+00:00:34,865 --> 00:00:36,232
+Better safe than sorry!
 
 22
-00:01:26,547 --> 00:01:29,151
-The amount is not personal, so it stays.
+00:00:37,000 --> 00:00:39,153
+Under the hood: one fine-tuned model,
 
 23
-00:01:30,411 --> 00:01:34,514
-A contract with one name in Cyrillic and one in Latin script.
+00:00:39,650 --> 00:00:41,922
+plus a few rules for the predictable stuff.
 
 24
-00:01:34,514 --> 00:01:36,061
-Both people are masked.
+00:00:42,500 --> 00:00:43,729
+HR orders?
 
 25
-00:01:36,411 --> 00:01:39,415
-The Russian patronymic gets the surname label,
+00:00:44,650 --> 00:00:45,787
+Bank messages?
 
 26
-00:01:39,415 --> 00:01:42,811
-so the label is wrong, but the name is still hidden.
+00:00:46,650 --> 00:00:47,328
+Contracts?
 
 27
-00:01:44,479 --> 00:01:47,379
-Names with case endings are the hard part.
+00:00:47,328 --> 00:00:48,324
+No problem!
 
 28
-00:01:48,637 --> 00:01:51,521
-Four names, each with a different case ending,
+00:00:49,500 --> 00:00:50,665
+But does it really work?
 
 29
-00:01:51,521 --> 00:01:52,462
-are all caught.
+00:00:50,665 --> 00:00:53,780
+We gave it six thousand personal details it had never seen.
 
 30
-00:01:53,724 --> 00:01:56,605
-And places named after people stay visible:
+00:00:54,150 --> 00:00:55,866
+It missed a hundred and seventeen.
 
 31
-00:01:56,605 --> 00:02:00,424
-the metro station and the cultural centre are not masked.
+00:00:55,866 --> 00:00:57,377
+That's under two percent!
 
 32
-00:02:02,091 --> 00:02:07,136
-On thirty-six real Azerbaijani texts, the share of names left visible fell
+00:00:59,000 --> 00:01:00,094
+The code's on GitHub.
 
 33
-00:02:07,136 --> 00:02:10,409
-from almost seven percent in an earlier version,
-
-34
-00:02:10,409 --> 00:02:12,591
-to one point four percent today.
-
-35
-00:02:13,846 --> 00:02:18,880
-It is not perfect. Bank account numbers are caught only seventy-nine percent
-
-36
-00:02:18,880 --> 00:02:22,854
-of the time, one clean document in three gets a false alarm,
-
-37
-00:02:22,854 --> 00:02:25,371
-and the real-text set has been reused.
-
-38
-00:02:25,721 --> 00:02:28,721
-All of it is written down in the repository.
-
-39
-00:02:30,383 --> 00:02:34,196
-The code, the method and the full evaluation are on GitHub.
-
-40
-00:02:34,196 --> 00:02:36,458
-The model weights are not released.
+00:01:00,094 --> 00:01:01,125
+Go take a look!
