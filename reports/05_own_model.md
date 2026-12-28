@@ -275,7 +275,7 @@ On `v1-test gt__C0`, `az-pii-xlmr` missed 11/50 `PASSPORTNUM` spans (`0.7800` [0
 3. **`v1-test` OCR & `C5s` not evaluated:** Final test evaluation in `pii_final_test_*.json` covered `v2-test` (which embeds 25% text-level noise), `v1-test gt__C0`, and `OOG`; `v1-test` OCR outputs (`C1`–`C4`) and `C5s` simulated camera photos were not evaluated here.
 4. **Initials disabled by default:** `include_initials=False` was used during training and evaluation; `GIVENNAME_INITIAL` requires `--include-initials` / `include_initials=True` and was not benchmarked as an active target.
 5. **OOG single-model annotation:** Per [`reports/05_oog_set.md`](05_oog_set.md), `OOG` spans were annotated by one model and still await an independent second human/model pass.
-6. **CPU inference latency not benchmarked:** Only Kaggle T4 training wall-clock time (`~37 min` for XLM-R `fp16` vs `~3.1 hr` for GLiNER `fp32`) and earlier RTX 3060 per-page timings for comparable architectures (`reports/04_models_dev.md`: XLM-R-sized `R_v2` 4.6 ms/page vs zero-shot GLiNER 78.2 ms/page) were measured.
+6. **CPU inference latency not benchmarked:** Only Kaggle T4 training wall-clock time (`~37 min` for XLM-R `fp16` vs `~3.1 hr` for GLiNER `fp32`) and earlier RTX 3060 per-page timings for comparable architectures (XLM-R-sized `R_v2` 4.6 ms/page vs zero-shot GLiNER 78.2 ms/page) were measured.
 
 ---
 
