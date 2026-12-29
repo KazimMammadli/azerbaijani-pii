@@ -18,7 +18,7 @@ source_datasets:
 This card describes how the training and evaluation data of the current PII redactor are produced. **The JSONL training
 datasets are not distributed, and neither are the name lists, the first-generation synthetic corpus or the source
 lists of the real-text evaluation sets.** What is in this repository: the generator code, build statistics and
-checksums. Model weights are not released either. See [`MODEL_CARD.md`](MODEL_CARD.md). The CC BY 4.0 licence in the
+checksums. The v8 model weights are on [Hugging Face](https://huggingface.co/kazimammad/azerbaijani-pii-v8). See [`MODEL_CARD.md`](MODEL_CARD.md). The CC BY 4.0 licence in the
 front matter applies to the text of this card only; no data is released under it.
 
 ## Training data of the current system (v8)
@@ -26,7 +26,8 @@ front matter applies to the text of this card only; no data is released under it
 280,499 rows. Sections 1 to 7 describe the earlier 74,789-row set in detail; v8 was trained on a larger one:
 
 - documents from the generators in this repository, chat and form texts, and LLM-written texts;
-- rows from the openly licensed external dataset of section 3.4, a much larger share than in the earlier set;
+- rows from the openly licensed external dataset of section 3.4 (LocalDoc): 172,808 rows, about 62%, a much larger share than
+  in the earlier set;
 - 28,500 real paragraphs from the Azerbaijani Wikipedia and the Azerbaijani part of FineWeb-2;
 - hard negatives: order, tracking and product codes, ordinary words that are also names, organisations.
 

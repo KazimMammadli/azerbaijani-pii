@@ -1,8 +1,7 @@
 ---
 language:
   - az
-license: other
-license_name: not-released
+license: cc-by-4.0
 base_model: microsoft/mdeberta-v3-base
 pipeline_tag: token-classification
 tags:
@@ -13,7 +12,7 @@ tags:
 
 # Model card: Azerbaijani PII redactor (mDeBERTa + rule layer, v8)
 
-**The model weights are not released.** The system can be tried in a [live demo](https://huggingface.co/spaces/kazimammad/azerbaijani-pii).
+The weights are on [Hugging Face](https://huggingface.co/kazimammad/azerbaijani-pii-v8) (CC BY 4.0), and the system can be tried in a [live demo](https://huggingface.co/spaces/kazimammad/azerbaijani-pii).
 This card documents the system and its measured behaviour so the reported numbers can be judged. Code is under Apache 2.0
 (see [`LICENSE`](LICENSE)). Third-party attributions are in [`NOTICE`](NOTICE).
 
@@ -49,8 +48,8 @@ Out of scope:
 
 ## Training
 
-Documents from this repository's generator, LLM-written texts, openly licensed external data and real web and
-Wikipedia paragraphs. See [`DATA_CARD.md`](DATA_CARD.md); sources and licences are in [`NOTICE`](NOTICE).
+About 62% of the last-stage rows come from LocalDoc's openly licensed PII dataset, with labels corrected. The rest are
+documents from this repository's generator, LLM-written texts and real web and Wikipedia paragraphs. See [`DATA_CARD.md`](DATA_CARD.md); sources and licences are in [`NOTICE`](NOTICE).
 
 Three stages, 11 h 43 min in total on one Tesla T4 (Kaggle). Stages, settings and checks:
 [`docs/TRAINING.md`](docs/TRAINING.md). Carbon emissions were not measured.
@@ -82,7 +81,6 @@ Latency, end to end, PyTorch, 60 runs after warm-up (2026-12-28; RTX 3060 Laptop
 
 ## Limitations
 
-- Weights are not released.
 - Building numbers (36 of 410), postcodes (18 of 119), cities (22 of 472), initials (15 of 359) and clock times
   (12 of 348) leak most. Short chat messages leak more (4.9%) than documents (0.9%).
 - Codes that look like PII are the main source of false masks: an order or product number can be taken for a FIN or a
@@ -148,4 +146,4 @@ Only the ground-truth text of these pages was used; text extracted from the page
 
 ## Weights and licence
 
-The weights are not released. Code: Apache 2.0. Reports and documentation: CC BY 4.0.
+Weights of v8: CC BY 4.0, on [Hugging Face](https://huggingface.co/kazimammad/azerbaijani-pii-v8). Weights of earlier systems are not released. Code: Apache 2.0. Reports and documentation: CC BY 4.0.

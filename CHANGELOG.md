@@ -5,6 +5,7 @@
 **Added**
 
 - [Live demo](https://huggingface.co/spaces/kazimammad/azerbaijani-pii) of the current system on Hugging Face.
+- [Model weights](https://huggingface.co/kazimammad/azerbaijani-pii-v8) of v8 under CC BY 4.0.
 
 ## 2.0.0 (2026-12-28)
 

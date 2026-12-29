@@ -8,8 +8,9 @@ Licensing of this repository:
   (LICENSE, https://www.apache.org/licenses/LICENSE-2.0).
 - Reports and documentation:
   Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
-- Trained model weights, datasets, name lists and evaluation texts are not released and are not part
-  of this repository.
+- Weights of the current model (v8): CC BY 4.0, distributed at
+  https://huggingface.co/kazimammad/azerbaijani-pii-v8
+- Weights of earlier models, datasets, name lists and evaluation texts are not released.
 
 The code downloads or builds on the following third-party works. They keep their own licences:
 

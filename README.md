@@ -11,8 +11,9 @@ evaluation harness that measures how much personal data is still visible after m
 
 [![Personal data in a form, a chat message and inflected names being masked](docs/demo/azerbaijani-pii-preview.webp)](#demo)
 
-> **[Try the live demo](https://huggingface.co/spaces/kazimammad/azerbaijani-pii)** with your own text (invented data only). Model weights, datasets and evaluation
-> texts are not released; this repository holds the code and documentation of the method and its measured results.
+> **[Try the live demo](https://huggingface.co/spaces/kazimammad/azerbaijani-pii)** (invented data only) or
+> **[download the model](https://huggingface.co/kazimammad/azerbaijani-pii-v8)** and run it on your own machine. Datasets and evaluation texts
+> are not released.
 
 ## Results at a glance
 
@@ -62,12 +63,15 @@ python -m src.pii_train.api --rules-only --text "FİN: 5ZK8L2P, tel. +994 50 123
 # FİN: [FIN], tel. [TELEPHONENUM], e-poçt [EMAIL]
 ```
 
-With a token classifier you trained yourself (command in [`docs/TRAINING.md`](docs/TRAINING.md)):
+With the [released model](https://huggingface.co/kazimammad/azerbaijani-pii-v8) (1.1 GB):
 
 ```bash
-python -m src.pii_train.api --v8 --model <dir> --text "..."
-python scripts/evaluate.py --model <dir> --data gold.jsonl   # leak, false masks and F1 on your labelled texts
+hf download kazimammad/azerbaijani-pii-v8 --local-dir model
+python -m src.pii_train.api --v8 --model model --text "..."
+python scripts/evaluate.py --model model --data gold.jsonl   # leak, false masks and F1 on your labelled texts
 ```
+
+To train your own, see [`docs/TRAINING.md`](docs/TRAINING.md).
 
 ## Examples
 
@@ -94,8 +98,8 @@ flowchart LR
 ```
 
 1. **Training data:** documents from this repository's generator (`src/gen2/`: contracts, forms, statements, chat, with
-   valid-checksum identifiers, all six grammatical cases and spelling noise), openly licensed external data and real
-   paragraphs. See [`DATA_CARD.md`](DATA_CARD.md); sources and licences are in [`NOTICE`](NOTICE).
+   valid-checksum identifiers, all six grammatical cases and spelling noise), real paragraphs, and openly licensed rows from LocalDoc,
+   which are about 62% of the last stage. See [`DATA_CARD.md`](DATA_CARD.md); sources and licences are in [`NOTICE`](NOTICE).
 2. **Model** (`src/pii_train/`): `microsoft/mdeberta-v3-base` fine-tuned as a token classifier. It decides first
    whether a token is PII and only then which label it has, so a token split between two labels is still masked.
    Thresholds are low for names and addresses ([`configs/pii_system_v8.json`](configs/pii_system_v8.json)).
@@ -151,7 +155,7 @@ material still needs a human check, and masking alone is not anonymisation. Deta
 | `data/` | Evaluation summaries, build statistics and checksums; no datasets |
 | `tests/` | Unit and regression tests: `pytest -m "not slow"` |
 
-Tests that need the unreleased data or weights are skipped.
+Tests that need the unreleased data or earlier models are skipped.
 
 ## Background
 
@@ -169,5 +173,6 @@ Contact: open a GitHub issue.
 ## Licence
 
 - Code: [Apache 2.0](LICENSE).
+- Model weights ([Hugging Face](https://huggingface.co/kazimammad/azerbaijani-pii-v8)): CC BY 4.0.
 - Reports and documentation: CC BY 4.0.
 - Third-party works keep their own licences, see [`NOTICE`](NOTICE).
