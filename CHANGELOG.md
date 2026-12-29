@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+**Added**
+
+- [Live demo](https://huggingface.co/spaces/kazimammad/azerbaijani-pii) of the current system on Hugging Face.
+
 ## 2.0.0 (2026-12-28)
 
 **Added**

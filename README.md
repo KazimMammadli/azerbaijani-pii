@@ -3,6 +3,7 @@
 [![tests](https://github.com/KazimMammadli/azerbaijani-pii/actions/workflows/tests.yml/badge.svg)](https://github.com/KazimMammadli/azerbaijani-pii/actions/workflows/tests.yml)
 [![licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue)](LICENSE)
 ![python 3.11](https://img.shields.io/badge/python-3.11-blue)
+[![live demo](https://img.shields.io/badge/live%20demo-Hugging%20Face-blue)](https://huggingface.co/spaces/kazimammad/azerbaijani-pii)
 
 Detection and masking of personal data (PII) in Azerbaijani text: names, ID and bank numbers, contact details and
 addresses. The repository holds the synthetic-data generator, training code, a rule layer and an
@@ -10,8 +11,8 @@ evaluation harness that measures how much personal data is still visible after m
 
 [![Personal data in a form, a chat message and inflected names being masked](docs/demo/azerbaijani-pii-preview.webp)](#demo)
 
-> **Model weights, datasets and evaluation texts are not released.** There is no model download and no hosted
-> service. This is code and documentation of the method and its measured results.
+> **[Try the live demo](https://huggingface.co/spaces/kazimammad/azerbaijani-pii)** with your own text (invented data only). Model weights, datasets and evaluation
+> texts are not released; this repository holds the code and documentation of the method and its measured results.
 
 ## Results at a glance
 
@@ -35,7 +36,9 @@ Median time end to end (PyTorch, RTX 3060 laptop GPU / Ryzen 9 5980HX CPU, 2026-
 
 ## Demo
 
-One minute, with sound:
+[Live demo on Hugging Face](https://huggingface.co/spaces/kazimammad/azerbaijani-pii): type a text and see it masked by the current system.
+
+Video, one minute, with sound:
 
 https://github.com/user-attachments/assets/c7000eaf-efc9-4eca-a853-273901ff053d
 

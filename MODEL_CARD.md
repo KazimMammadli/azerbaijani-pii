@@ -13,8 +13,8 @@ tags:
 
 # Model card: Azerbaijani PII redactor (mDeBERTa + rule layer, v8)
 
-**The model weights are not released.** There is no model download and no hosted service. This card documents the
-system and its measured behaviour so the reported numbers can be judged. Code is under Apache 2.0
+**The model weights are not released.** The system can be tried in a [live demo](https://huggingface.co/spaces/kazimammad/azerbaijani-pii).
+This card documents the system and its measured behaviour so the reported numbers can be judged. Code is under Apache 2.0
 (see [`LICENSE`](LICENSE)). Third-party attributions are in [`NOTICE`](NOTICE).
 
 ## Model details
