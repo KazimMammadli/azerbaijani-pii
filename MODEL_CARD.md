@@ -69,6 +69,8 @@ OOG-test5: 1,044 texts, 6,009 PII items, 392 texts without PII, scored once afte
 Most of the texts are LLM-written, the labels come from LLM annotators, and no human checked them. Construction,
 results per label and per text type: [`reports/17_oog_test5.md`](reports/17_oog_test5.md).
 
+Against seven other open PII models on the same set, v8 leaked least: [`reports/18_model_comparison.md`](reports/18_model_comparison.md).
+
 Smoke cases: `tests/test_smoke.py` has 32 author-written cases. 31 pass; the known error masks part of a metro
 station's name as a city. This is a regression check, not a benchmark.
 

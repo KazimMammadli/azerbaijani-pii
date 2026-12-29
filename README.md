@@ -35,6 +35,24 @@ built, results per label and text type: [`reports/17_oog_test5.md`](reports/17_o
 Median time end to end (PyTorch, RTX 3060 laptop GPU / Ryzen 9 5980HX CPU, 2026-12-28): 29 ms / 92 ms for 12 words,
 66 ms / 213 ms for 89 words.
 
+## Comparison with other open models
+
+On the same test set, each model is scored only on the label types it is meant to find, and v8 on the same items.
+
+| Model | Its leak | v8 leak, same items | Names leaked (v8: 0.09%) | Clean texts with a false mask (v8: 7.1%) |
+|---|---:|---:|---:|---:|
+| newmean-ai/pii-large | 10.1% | **1.8%** | 8.3% | 16.1% |
+| LocalDoc v4.1 | 12.1% | **1.9%** | 10.3% | 7.4% |
+| pii_mbert_az | 18.7% | **0.9%** | 18.8% | 27.8% |
+| gliner_multi_pii-v1 | 23.5% | **1.8%** | 5.4% | 32.9% |
+| LocalDoc v3 | 29.1% | **1.9%** | 21.4% | 49.2% |
+| OpenMed privacy-filter v2 | 34.6% | **1.9%** | 32.8% | 74.7% |
+| openai/privacy-filter | 41.7% | **2.0%** | 40.3% | 15.3% |
+
+The test set and its label rules are ours, and the GLiNER, OpenMed and OpenAI models do not list Azerbaijani. On
+LocalDoc's own benchmark v8 leaks less than LocalDoc v4.1 (1.57% against 8.20%) but masks more clean messages (17.3%
+against 11.4%). Method, intervals and settings: [`reports/18_model_comparison.md`](reports/18_model_comparison.md).
+
 ## Demo
 
 [Live demo on Hugging Face](https://huggingface.co/spaces/kazimammad/azerbaijani-pii): type a text and see it masked by the current system.
@@ -138,6 +156,7 @@ material still needs a human check, and masking alone is not anonymisation. Deta
 | [`DATA_CARD.md`](DATA_CARD.md) | Training and evaluation data |
 | [`docs/TRAINING.md`](docs/TRAINING.md) | Training runs, compute, choices, checks |
 | [`reports/17_oog_test5.md`](reports/17_oog_test5.md) | Final test, results per label and text type |
+| [`reports/18_model_comparison.md`](reports/18_model_comparison.md) | Comparison with seven open PII models |
 | [`reports/README.md`](reports/README.md) | Index of all reports, including earlier rounds |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versions |
 

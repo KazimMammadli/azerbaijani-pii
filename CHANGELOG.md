@@ -6,6 +6,7 @@
 
 - [Live demo](https://huggingface.co/spaces/kazimammad/azerbaijani-pii) of the current system on Hugging Face.
 - [Model weights](https://huggingface.co/kazimammad/azerbaijani-pii-v8) of v8 under CC BY 4.0.
+- Comparison with seven open PII models (`reports/18_model_comparison.md`).
 
 ## 2.0.0 (2026-12-28)
 
