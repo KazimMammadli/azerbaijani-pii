@@ -34,6 +34,7 @@ repository. Some early reports still refer to its tools (Tesseract, EasyOCR, `do
 | `12_final_evaluation.md` | Final evaluation of the GLiNER system, with disclosures |
 | `16_oog_test2.md`, `16_oog_test2_manifest.json` | Real-text test set of person names |
 | `17_oog_test5.md`, `17_oog_test5_manifest.json` | Final test of the current system (v8) |
+| `18_model_comparison.md` | v8 against seven open PII models |
 
 Script stages in `scripts/`: `00_*` name fetch and merge; `02` synthetic corpus;
 `05` detector comparisons, real-text set, name-origin probe; `06` real-text dev set and PII datasets; `07`-`08` v2
