@@ -53,6 +53,24 @@ The test set and its label rules are ours, and the GLiNER, OpenMed and OpenAI mo
 LocalDoc's own benchmark v8 leaks less than LocalDoc v4.1 (1.57% against 8.20%) but masks more clean messages (17.3%
 against 11.4%). Method, intervals and settings: [`reports/18_model_comparison.md`](reports/18_model_comparison.md).
 
+## Unusual spelling
+
+Chat messages are often typed without capitals or without Azerbaijani letters. To test this, the same development texts were
+rewritten in five ways and masked again.
+
+| Spelling | v8 leak | LocalDoc v4.1 leak | Clean texts with a false mask, v8 |
+|---|---:|---:|---:|
+| As written | **1.7%** | 26.0% | 7.9% |
+| ASCII letters (ə → e, ş → s) | **3.1%** | 27.2% | 9.8% |
+| Look-alike Cyrillic letters | **3.2%** | 34.4% | 7.5% |
+| Swapped letters | **3.3%** | 27.8% | 9.9% |
+| All upper case | **3.7%** | 38.8% | 22.9% |
+| All lower case | **9.5%** | 26.0% | 6.2% |
+
+v8 leaks more when a text is fully in lower case, mostly street and city names, and masks more clean texts when it is fully in
+capitals. These are 1,622 development texts (3,953 items of the 17 types LocalDoc covers), not the hidden test. Some of v8's
+settings were chosen on them, so the gap between the two models is smaller on the hidden test: 1.9% against 12.1%.
+
 ## Demo
 
 [Live demo on Hugging Face](https://huggingface.co/spaces/kazimammad/azerbaijani-pii): type a text and see it masked by the current system.

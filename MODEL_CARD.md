@@ -85,6 +85,9 @@ Latency, end to end, PyTorch, 60 runs after warm-up (2026-12-28; RTX 3060 Laptop
 
 - Building numbers (36 of 410), postcodes (18 of 119), cities (22 of 472), initials (15 of 359) and clock times
   (12 of 348) leak most. Short chat messages leak more (4.9%) than documents (0.9%).
+- Text fully in lower case leaks more: 9.5% against 1.7% for the same development texts as written, mostly streets and
+  cities. Fully in capitals, 22.9% of clean texts get a false mask instead of 7.9%
+  ([table](README.md#unusual-spelling)).
 - Codes that look like PII are the main source of false masks: an order or product number can be taken for a FIN or a
   tax number. Text full of such codes is masked by mistake more often than the 7.1% above.
 - Organisation names have no label.
