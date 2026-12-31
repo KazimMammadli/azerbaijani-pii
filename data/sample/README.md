@@ -7,6 +7,7 @@ looks like. **This is not the test set**; the reported results come from [`repor
 - The texts were written by LLMs. An LLM labelled them by the rules in [`docs/LABELLING.md`](../../docs/LABELLING.md) before v8 was run
   on them. No human checked the labels.
 - The texts share no 8-word sequence with the training data.
+- Licence: CC BY 4.0.
 
 | Texts | Personal-data items | Left visible | Texts without personal data | Of them masked by mistake |
 |---:|---:|---:|---:|---:|

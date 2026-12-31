@@ -151,4 +151,4 @@ Only the ground-truth text of these pages was used; text extracted from the page
 
 ## Weights and licence
 
-Weights of v8: CC BY 4.0, on [Hugging Face](https://huggingface.co/kazimammad/azerbaijani-pii-v8). Weights of earlier systems are not released. Code: Apache 2.0. Reports and documentation: CC BY 4.0.
+Weights of v8: CC BY 4.0, on [Hugging Face](https://huggingface.co/kazimammad/azerbaijani-pii-v8). Weights of earlier systems are not released. Code: Apache 2.0. Reports, documentation and the sample texts in `data/sample/`: CC BY 4.0.

@@ -6,7 +6,7 @@ Azerbaijani PII detection and redaction (code, synthetic-data generator, evaluat
 Licensing of this repository:
 - Source code (src/, scripts/, kaggle/, tests/, configs/): Apache License, Version 2.0
   (LICENSE, https://www.apache.org/licenses/LICENSE-2.0).
-- Reports and documentation:
+- Reports, documentation and the sample texts (data/sample/):
   Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
 - Weights of the current model (v8): CC BY 4.0, distributed at
   https://huggingface.co/kazimammad/azerbaijani-pii-v8

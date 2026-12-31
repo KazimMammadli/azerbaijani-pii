@@ -215,5 +215,5 @@ Contact: open a GitHub issue.
 
 - Code: [Apache 2.0](LICENSE).
 - Model weights ([Hugging Face](https://huggingface.co/kazimammad/azerbaijani-pii-v8)): CC BY 4.0.
-- Reports and documentation: CC BY 4.0.
+- Reports, documentation and the [sample texts](data/sample/README.md): CC BY 4.0.
 - Third-party works keep their own licences, see [`NOTICE`](NOTICE).

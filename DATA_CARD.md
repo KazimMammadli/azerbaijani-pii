@@ -19,7 +19,8 @@ This card describes how the training and evaluation data of the current PII reda
 datasets are not distributed, and neither are the name lists, the first-generation synthetic corpus or the source
 lists of the real-text evaluation sets.** What is in this repository: the generator code, build statistics and
 checksums. The v8 model weights are on [Hugging Face](https://huggingface.co/kazimammad/azerbaijani-pii-v8). See [`MODEL_CARD.md`](MODEL_CARD.md). The CC BY 4.0 licence in the
-front matter applies to the text of this card only; no data is released under it.
+front matter applies to the text of this card and to the 30 labelled sample texts in [`data/sample/`](data/sample/README.md), the only
+labelled data released here.
 
 ## Training data of the current system (v8)
 
@@ -209,7 +210,7 @@ snapshot or refetched Wikidata lists may give a different digest.
 
 ## 8. Licences
 
-- Reports and the text of this card: CC BY 4.0. No dataset is released under it.
+- Reports, the text of this card and the sample texts in `data/sample/`: CC BY 4.0. No other dataset is released.
 - Code: Apache 2.0 ([`LICENSE`](LICENSE)).
 - Any dataset rebuilt from the LocalDoc rows is a CC BY 4.0 derivative and needs attribution to LocalDoc.
 - Wikipedia text is CC BY-SA, FineWeb-2 is ODC-BY, GeoNames is CC BY 4.0. Wikidata content: CC0. Other third-party notices: [`NOTICE`](NOTICE).
