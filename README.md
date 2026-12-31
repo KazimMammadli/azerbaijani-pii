@@ -122,6 +122,8 @@ Outputs of the current system (persons and numbers invented, except the public f
 | 5 | `Prezident İlham Əliyev Bakıda Fransa səfiri ilə görüşüb. Görüşdə xarici işlər naziri Ceyhun Bayramov da iştirak edib.` | `Prezident [GIVENNAME] [SURNAME] [CITY] Fransa səfiri ilə görüşüb. Görüşdə xarici işlər naziri [GIVENNAME] [SURNAME] da iştirak edib.` |
 | 6 | `Sabah saat 15:30-da Gəncə şəhəri, Atatürk prospekti 45, mənzil 12 ünvanında görüşək. Sifariş kodu TR-48213907.` | `Sabah saat [TIME]-da [CITY] şəhəri, [STREET] [BUILDINGNUM], mənzil [BUILDINGNUM] ünvanında görüşək. Sifariş kodu TR-48213907.` |
 
+Thirty more texts with labels and full output, mistakes included: [`data/sample/`](data/sample/README.md).
+
 Names of public figures are masked like any other name. The order code in case 6 is not personal data and stays visible.
 
 ## How it works
@@ -173,6 +175,8 @@ material still needs a human check, and masking alone is not anonymisation. Deta
 | [`MODEL_CARD.md`](MODEL_CARD.md) | Intended use, results, limitations |
 | [`DATA_CARD.md`](DATA_CARD.md) | Training and evaluation data |
 | [`docs/TRAINING.md`](docs/TRAINING.md) | Training runs, compute, choices, checks |
+| [`docs/LABELLING.md`](docs/LABELLING.md) | What counts as personal data and how it is marked |
+| [`data/sample/`](data/sample/README.md) | 30 labelled texts with the system's output |
 | [`reports/17_oog_test5.md`](reports/17_oog_test5.md) | Final test, results per label and text type |
 | [`reports/18_model_comparison.md`](reports/18_model_comparison.md) | Comparison with seven open PII models |
 | [`reports/README.md`](reports/README.md) | Index of all reports, including earlier rounds |

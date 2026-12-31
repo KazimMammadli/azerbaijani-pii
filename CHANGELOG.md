@@ -8,6 +8,7 @@
 - [Model weights](https://huggingface.co/kazimammad/azerbaijani-pii-v8) of v8 under CC BY 4.0.
 - Comparison with seven open PII models (`reports/18_model_comparison.md`).
 - Leak under unusual spelling (lower case, capitals, ASCII letters, look-alikes, typos) in the README and model card.
+- Sample of 30 labelled texts with the system's output (`data/sample/`) and the labelling rules (`docs/LABELLING.md`).
 
 ## 2.0.0 (2026-12-28)
 
